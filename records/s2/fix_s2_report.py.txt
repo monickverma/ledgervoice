@@ -1,0 +1,27 @@
+"""Fix the line-count cell in records/s2/S2_REPORT.md and disclose the fix. Usage: fix_s2_report.py <project root>"""
+import hashlib
+import sys
+from pathlib import Path
+
+path = Path(sys.argv[1]) / "records/s2/S2_REPORT.md"
+old = path.read_bytes()
+assert hashlib.sha256(old).hexdigest() == "b7e6f40380b417b6beb4ec5d5989b3378b42119cfb547591364ebb2c5185a2ed"
+cases = (Path(sys.argv[1]) / "evals/frozen_v1/cases_s2.jsonl").read_bytes()
+assert cases.count(b"\n") == 48
+text = old.decode("utf-8")
+pairs = [
+    ("| `evals/frozen_v1/cases_s2.jsonl` | 87164 | 0 |", "| `evals/frozen_v1/cases_s2.jsonl` | 87164 | 48 |"),
+    ("**Stop.** I'm waiting",
+     "**Report correction.** The first version of this report (22875 bytes, SHA-256\n"
+     "`b7e6f40380b417b6beb4ec5d5989b3378b42119cfb547591364ebb2c5185a2ed`) printed 0 in the Lines cell of section 1.\n"
+     "That was an escaping bug in `make_s2_report.py`, which counted the two characters `\\n` instead of newlines.\n"
+     "Before it was sent, `fix_s2_report.py` changed that cell to 48 and added this note. Nothing else changed.\n"
+     "`s2_final_checks.py` had already counted 48 lines (`final_checks.out.txt`).\n\n"
+     "**Stop.** I'm waiting"),
+]
+for a, b in pairs:
+    assert text.count(a) == 1, a
+    text = text.replace(a, b)
+path.write_bytes(text.encode("utf-8"))
+new = path.read_bytes()
+print(path.name, len(new), hashlib.sha256(new).hexdigest())

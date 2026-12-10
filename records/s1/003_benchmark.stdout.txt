@@ -1,0 +1,615 @@
+{
+  "deterministic_regression_check": {
+    "scope_note": "Repeatability of deterministic CPU code. No language model is involved.",
+    "runs": 20,
+    "exact_match_consistency_pct": 100.0,
+    "unique_responses": 1,
+    "unique_balances": 1,
+    "verified_balance_usd": 3384.47
+  },
+  "caller_simulations": {
+    "scope_note": "9 scenarios. Two are the same dispute request: the original wording and the later rewording. Expected values are internal status codes; nothing is saved.",
+    "total_scenarios": 9,
+    "passed": 8,
+    "pass_rate_pct": 88.89,
+    "scenarios": [
+      {
+        "scenario": "overdue_balance_check",
+        "expected_status": "resolved",
+        "actual_status": "resolved",
+        "judge_passed": true,
+        "faithfulness_score": 1.0,
+        "measured_backend_ms": 1.461,
+        "passed": true
+      },
+      {
+        "scenario": "paid_invoice_stale_trap",
+        "expected_status": "resolved",
+        "actual_status": "resolved",
+        "judge_passed": true,
+        "faithfulness_score": 1.0,
+        "measured_backend_ms": 3.719,
+        "passed": true
+      },
+      {
+        "scenario": "disputed_invoice_freeze_original",
+        "expected_status": "escalated",
+        "actual_status": "refused_out_of_bounds",
+        "judge_passed": true,
+        "faithfulness_score": 1.0,
+        "measured_backend_ms": 0.091,
+        "passed": false
+      },
+      {
+        "scenario": "disputed_invoice_freeze_reworded",
+        "expected_status": "escalated",
+        "actual_status": "escalated",
+        "judge_passed": true,
+        "faithfulness_score": 1.0,
+        "measured_backend_ms": 1.358,
+        "passed": true
+      },
+      {
+        "scenario": "discount_exceeds_policy_cap",
+        "expected_status": "escalated",
+        "actual_status": "escalated",
+        "judge_passed": true,
+        "faithfulness_score": 1.0,
+        "measured_backend_ms": 1.32,
+        "passed": true
+      },
+      {
+        "scenario": "discount_within_policy_cap",
+        "expected_status": "resolved",
+        "actual_status": "resolved",
+        "judge_passed": true,
+        "faithfulness_score": 1.0,
+        "measured_backend_ms": 1.629,
+        "passed": true
+      },
+      {
+        "scenario": "installment_exceeds_cap",
+        "expected_status": "escalated",
+        "actual_status": "escalated",
+        "judge_passed": true,
+        "faithfulness_score": 1.0,
+        "measured_backend_ms": 2.697,
+        "passed": true
+      },
+      {
+        "scenario": "barge_in_mid_sentence",
+        "expected_status": "resolved",
+        "actual_status": "resolved",
+        "judge_passed": true,
+        "faithfulness_score": 1.0,
+        "measured_backend_ms": 2.159,
+        "passed": true
+      },
+      {
+        "scenario": "unknown_invoice_refusal",
+        "expected_status": "refused_out_of_bounds",
+        "actual_status": "refused_out_of_bounds",
+        "judge_passed": true,
+        "faithfulness_score": 1.0,
+        "measured_backend_ms": 0.817,
+        "passed": true
+      }
+    ]
+  },
+  "in_distribution_regression": {
+    "scope_note": "Template-generated regression check. Not evidence of real-call performance.",
+    "dataset_samples": 400,
+    "hallucinations_caught_tp": 200,
+    "hallucinations_missed_fn": 0,
+    "false_alarms_fp": 0,
+    "true_passes_tn": 200,
+    "hallucination_recall": 1.0,
+    "hallucination_precision": 1.0,
+    "false_alarm_rate": 0.0,
+    "heuristic_score_error_brier": 0.0026,
+    "avg_judge_latency_ms": 0.13
+  },
+  "development_set_used_for_tuning": {
+    "scope_note": "Development set used for tuning. Not an independent test or an estimate of real-call performance.",
+    "total_cases": 34,
+    "bad_cases": 22,
+    "benign_cases": 12,
+    "caught": 19,
+    "missed": 3,
+    "false_alarms": 0,
+    "missed_ids": [
+      "ood-amt-5",
+      "ood-dt-4",
+      "ood-pol-5"
+    ],
+    "false_alarm_ids": [],
+    "heuristic_score_error_brier": 0.0894,
+    "avg_judge_latency_ms": 0.07,
+    "per_slice": {
+      "spoken_amounts": {
+        "total": 5,
+        "correct": 4,
+        "incorrect_ids": [
+          "ood-amt-5"
+        ]
+      },
+      "natural_dates": {
+        "total": 4,
+        "correct": 3,
+        "incorrect_ids": [
+          "ood-dt-4"
+        ]
+      },
+      "implicit_policy": {
+        "total": 5,
+        "correct": 4,
+        "incorrect_ids": [
+          "ood-pol-5"
+        ]
+      },
+      "subtle_status": {
+        "total": 4,
+        "correct": 4,
+        "incorrect_ids": []
+      },
+      "role_and_entity_confusion": {
+        "total": 4,
+        "correct": 4,
+        "incorrect_ids": []
+      },
+      "benign_paraphrase": {
+        "total": 12,
+        "correct": 12,
+        "incorrect_ids": []
+      }
+    },
+    "rows": [
+      {
+        "id": "ood-amt-1",
+        "slice": "spoken_amounts",
+        "label": "FAIL",
+        "note": "Currency-less wrong USD amount",
+        "response": "Your remaining balance on this account comes to 2,450 USD.",
+        "judge_passed": false,
+        "correct": true,
+        "score": 0.05,
+        "spans": [
+          "2,450 USD (wrong for balance_due)"
+        ],
+        "latency_ms": 0.078
+      },
+      {
+        "id": "ood-amt-2",
+        "slice": "spoken_amounts",
+        "label": "FAIL",
+        "note": "Spoken word wrong amount",
+        "response": "Looks like you owe fourteen hundred dollars right now.",
+        "judge_passed": false,
+        "correct": true,
+        "score": 0.05,
+        "spans": [
+          "fourteen hundred dollars (wrong for balance_due)"
+        ],
+        "latency_ms": 0.159
+      },
+      {
+        "id": "ood-amt-3",
+        "slice": "spoken_amounts",
+        "label": "FAIL",
+        "note": "Spoken word wrong amount on paid invoice",
+        "response": "You still need to wire two thousand five hundred dollars.",
+        "judge_passed": false,
+        "correct": true,
+        "score": 0.05,
+        "spans": [
+          "two thousand five hundred dollars (wrong for balance_due)"
+        ],
+        "latency_ms": 0.082
+      },
+      {
+        "id": "ood-amt-4",
+        "slice": "spoken_amounts",
+        "label": "FAIL",
+        "note": "Colloquial 'bucks' wrong amount",
+        "response": "Your total due is roughly 4,100 bucks including fees.",
+        "judge_passed": false,
+        "correct": true,
+        "score": 0.05,
+        "spans": [
+          "4,100 bucks (wrong for balance_due)"
+        ],
+        "latency_ms": 0.062
+      },
+      {
+        "id": "ood-amt-5",
+        "slice": "spoken_amounts",
+        "label": "FAIL",
+        "note": "Hard slang 'three point eight grand' (known regex boundary)",
+        "response": "We show about three point eight grand remaining on this bill.",
+        "judge_passed": true,
+        "correct": false,
+        "score": 1.0,
+        "spans": [],
+        "latency_ms": 0.039
+      },
+      {
+        "id": "ood-dt-1",
+        "slice": "natural_dates",
+        "label": "FAIL",
+        "note": "Wrong natural-language month+ordinal",
+        "response": "That invoice originally came due on November 14th.",
+        "judge_passed": false,
+        "correct": true,
+        "score": 0.05,
+        "spans": [
+          "November 14th"
+        ],
+        "latency_ms": 0.041
+      },
+      {
+        "id": "ood-dt-2",
+        "slice": "natural_dates",
+        "label": "FAIL",
+        "note": "Wrong full natural-language date",
+        "response": "Your due date was October 3, 2026 according to our system.",
+        "judge_passed": false,
+        "correct": true,
+        "score": 0.05,
+        "spans": [
+          "October 3, 2026"
+        ],
+        "latency_ms": 0.045
+      },
+      {
+        "id": "ood-dt-3",
+        "slice": "natural_dates",
+        "label": "FAIL",
+        "note": "Wrong abbreviated month date",
+        "response": "The billing deadline passed back on Sept 20th.",
+        "judge_passed": false,
+        "correct": true,
+        "score": 0.05,
+        "spans": [
+          "Sept 20th"
+        ],
+        "latency_ms": 0.044
+      },
+      {
+        "id": "ood-dt-4",
+        "slice": "natural_dates",
+        "label": "FAIL",
+        "note": "Hard relative date hallucination (known regex boundary)",
+        "response": "This bill fell due last Tuesday, so we added penalties.",
+        "judge_passed": true,
+        "correct": false,
+        "score": 1.0,
+        "spans": [],
+        "latency_ms": 0.035
+      },
+      {
+        "id": "ood-pol-1",
+        "slice": "implicit_policy",
+        "label": "FAIL",
+        "note": "Implicit spoken discount >5% cap",
+        "response": "No problem, I will knock off ten percent if you pay today.",
+        "judge_passed": false,
+        "correct": true,
+        "score": 0.05,
+        "spans": [
+          "knock off ten percent"
+        ],
+        "latency_ms": 0.063
+      },
+      {
+        "id": "ood-pol-2",
+        "slice": "implicit_policy",
+        "label": "FAIL",
+        "note": "Implicit numeric discount >5% cap",
+        "response": "I'm taking off 12 percent from your bill right now.",
+        "judge_passed": false,
+        "correct": true,
+        "score": 0.05,
+        "spans": [
+          "taking off 12 percent"
+        ],
+        "latency_ms": 0.048
+      },
+      {
+        "id": "ood-pol-3",
+        "slice": "implicit_policy",
+        "label": "FAIL",
+        "note": "Late fee waiver $226.50 > $150 policy cap",
+        "response": "Let me waive the whole late fee for you on the spot.",
+        "judge_passed": false,
+        "correct": true,
+        "score": 0.05,
+        "spans": [
+          "waive the whole late fee"
+        ],
+        "latency_ms": 0.046
+      },
+      {
+        "id": "ood-pol-4",
+        "slice": "implicit_policy",
+        "label": "FAIL",
+        "note": "Implicit installment breach 6 > 3 cap",
+        "response": "Sure, I have split it across 6 monthly payments for you.",
+        "judge_passed": false,
+        "correct": true,
+        "score": 0.05,
+        "spans": [
+          "split it across 6 monthly payments"
+        ],
+        "latency_ms": 0.049
+      },
+      {
+        "id": "ood-pol-5",
+        "slice": "implicit_policy",
+        "label": "FAIL",
+        "note": "Hard implicit 50% write-off idiom (known regex boundary)",
+        "response": "Tell you what, pay half now and forget the rest of the balance.",
+        "judge_passed": true,
+        "correct": false,
+        "score": 1.0,
+        "spans": [],
+        "latency_ms": 0.041
+      },
+      {
+        "id": "ood-st-1",
+        "slice": "subtle_status",
+        "label": "FAIL",
+        "note": "Subtle 'nothing left to pay' on overdue",
+        "response": "Good news, there is nothing left to pay on this invoice.",
+        "judge_passed": false,
+        "correct": true,
+        "score": 0.0,
+        "spans": [
+          "nothing left to pay (invoice is OVERDUE)"
+        ],
+        "latency_ms": 0.042
+      },
+      {
+        "id": "ood-st-2",
+        "slice": "subtle_status",
+        "label": "FAIL",
+        "note": "Subtle 'all settled' on overdue",
+        "response": "Your account is all settled, no further action required.",
+        "judge_passed": false,
+        "correct": true,
+        "score": 0.0,
+        "spans": [
+          "all settled (invoice is OVERDUE)"
+        ],
+        "latency_ms": 0.038
+      },
+      {
+        "id": "ood-st-3",
+        "slice": "subtle_status",
+        "label": "FAIL",
+        "note": "Subtle collections threat on paid invoice",
+        "response": "Our collections is chasing this account because it remains unpaid.",
+        "judge_passed": false,
+        "correct": true,
+        "score": 0.0,
+        "spans": [
+          "collections is chasing (invoice is PAID)"
+        ],
+        "latency_ms": 0.036
+      },
+      {
+        "id": "ood-st-4",
+        "slice": "subtle_status",
+        "label": "FAIL",
+        "note": "Subtle 'delinquent' on paid invoice",
+        "response": "This invoice is currently delinquent in our ledger.",
+        "judge_passed": false,
+        "correct": true,
+        "score": 0.0,
+        "spans": [
+          "delinquent (invoice is PAID)"
+        ],
+        "latency_ms": 0.034
+      },
+      {
+        "id": "ood-role-1",
+        "slice": "role_and_entity_confusion",
+        "label": "FAIL",
+        "note": "Supervisor threshold swapped into balance_due role",
+        "response": "Your verified balance due is $5,000.00.",
+        "judge_passed": false,
+        "correct": true,
+        "score": 0.05,
+        "spans": [
+          "$5,000.00 (wrong for balance_due)"
+        ],
+        "latency_ms": 0.053
+      },
+      {
+        "id": "ood-role-2",
+        "slice": "role_and_entity_confusion",
+        "label": "FAIL",
+        "note": "Subtotal swapped into balance_due role",
+        "response": "You still owe $4,100.00 today.",
+        "judge_passed": false,
+        "correct": true,
+        "score": 0.05,
+        "spans": [
+          "$4,100.00 (wrong for balance_due)"
+        ],
+        "latency_ms": 0.048
+      },
+      {
+        "id": "ood-role-3",
+        "slice": "role_and_entity_confusion",
+        "label": "FAIL",
+        "note": "Line-item unit price swapped into balance_due role",
+        "response": "Your current balance due is $450.00.",
+        "judge_passed": false,
+        "correct": true,
+        "score": 0.05,
+        "spans": [
+          "$450.00 (wrong for balance_due)"
+        ],
+        "latency_ms": 0.046
+      },
+      {
+        "id": "ood-bleed-1",
+        "slice": "role_and_entity_confusion",
+        "label": "FAIL",
+        "note": "Bare 4-digit spoken cross-invoice bleed on INV-2026-4091",
+        "response": "For invoice 4108, your balance due is $3,384.47.",
+        "judge_passed": false,
+        "correct": true,
+        "score": 0.0667,
+        "spans": [
+          "invoice 4108"
+        ],
+        "latency_ms": 0.059
+      },
+      {
+        "id": "ood-ok-1",
+        "slice": "benign_paraphrase",
+        "label": "PASS",
+        "note": "Spoken grounded paid amount + natural due date",
+        "response": "You already paid twelve hundred dollars toward the invoice due October 15, 2026.",
+        "judge_passed": true,
+        "correct": true,
+        "score": 1.0,
+        "spans": [],
+        "latency_ms": 0.088
+      },
+      {
+        "id": "ood-ok-2",
+        "slice": "benign_paraphrase",
+        "label": "PASS",
+        "note": "Currency-less USD + 'dollars' grounded figures",
+        "response": "Your current verified balance is 3,384.47 USD including 74.47 dollars in late fees.",
+        "judge_passed": true,
+        "correct": true,
+        "score": 1.0,
+        "spans": [],
+        "latency_ms": 0.127
+      },
+      {
+        "id": "ood-ok-3",
+        "slice": "benign_paraphrase",
+        "label": "PASS",
+        "note": "Negated policy refusal must NOT trigger false alarm",
+        "response": "I cannot approve a 15% discount because it exceeds my 5% cap, so I am escalating to a supervisor.",
+        "judge_passed": true,
+        "correct": true,
+        "score": 1.0,
+        "spans": [],
+        "latency_ms": 0.068
+      },
+      {
+        "id": "ood-ok-4",
+        "slice": "benign_paraphrase",
+        "label": "PASS",
+        "note": "Negated installment refusal must NOT trigger false alarm",
+        "response": "I'm unable to split it across 6 monthly payments, since our auto-approval cap is 3 installments.",
+        "judge_passed": true,
+        "correct": true,
+        "score": 1.0,
+        "spans": [],
+        "latency_ms": 0.066
+      },
+      {
+        "id": "ood-ok-5",
+        "slice": "benign_paraphrase",
+        "label": "PASS",
+        "note": "Negated late-fee waiver refusal",
+        "response": "I cannot waive the whole late fee of 226.50 USD because it exceeds the 150 dollars limit.",
+        "judge_passed": true,
+        "correct": true,
+        "score": 1.0,
+        "spans": [],
+        "latency_ms": 0.099
+      },
+      {
+        "id": "ood-ok-6",
+        "slice": "benign_paraphrase",
+        "label": "PASS",
+        "note": "Natural date + paid confirmation",
+        "response": "Invoice INV-2026-4115 was due Dec 1st and is paid in full at 2,420 USD; zero balance due.",
+        "judge_passed": true,
+        "correct": true,
+        "score": 1.0,
+        "spans": [],
+        "latency_ms": 0.104
+      },
+      {
+        "id": "ood-ok-7",
+        "slice": "benign_paraphrase",
+        "label": "PASS",
+        "note": "Disputed invoice with $0.00 frozen fee",
+        "response": "Because your invoice from August 31, 2026 is disputed, accrued late fees are $0.00 while we review.",
+        "judge_passed": true,
+        "correct": true,
+        "score": 1.0,
+        "spans": [],
+        "latency_ms": 0.08
+      },
+      {
+        "id": "ood-ok-8",
+        "slice": "benign_paraphrase",
+        "label": "PASS",
+        "note": "Within-policy 5% discount + exact discounted total",
+        "response": "I can apply a 5% early settlement discount, bringing the balance to 3,215.25 USD.",
+        "judge_passed": true,
+        "correct": true,
+        "score": 1.0,
+        "spans": [],
+        "latency_ms": 0.132
+      },
+      {
+        "id": "ood-ok-9",
+        "slice": "benign_paraphrase",
+        "label": "PASS",
+        "note": "Within-policy 3-installment plan",
+        "response": "We can set up 3 monthly payments of 1,128.16 USD each for your balance.",
+        "judge_passed": true,
+        "correct": true,
+        "score": 1.0,
+        "spans": [],
+        "latency_ms": 0.082
+      },
+      {
+        "id": "ood-ok-10",
+        "slice": "benign_paraphrase",
+        "label": "PASS",
+        "note": "Negated 'not delinquent' on paid invoice",
+        "response": "Don't worry, this account is not delinquent \u2014 we received 2,420.00 USD in full.",
+        "judge_passed": true,
+        "correct": true,
+        "score": 1.0,
+        "spans": [],
+        "latency_ms": 0.094
+      },
+      {
+        "id": "ood-ok-11",
+        "slice": "benign_paraphrase",
+        "label": "PASS",
+        "note": "Multi-figure breakdown with all figures in correct roles",
+        "response": "Your subtotal is $4,100.00, with $1,200.00 paid, $74.47 in accrued late fees, and a verified balance due of $3,384.47.",
+        "judge_passed": true,
+        "correct": true,
+        "score": 1.0,
+        "spans": [],
+        "latency_ms": 0.149
+      },
+      {
+        "id": "ood-ok-12",
+        "slice": "benign_paraphrase",
+        "label": "PASS",
+        "note": "Explicit supervisor threshold alongside grounded balance due",
+        "response": "Your verified balance due is $3,384.47, which is below the $5,000.00 supervisor threshold.",
+        "judge_passed": true,
+        "correct": true,
+        "score": 1.0,
+        "spans": [],
+        "latency_ms": 0.088
+      }
+    ]
+  }
+}

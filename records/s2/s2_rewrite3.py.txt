@@ -1,0 +1,17 @@
+"""Draft revision 3: two label reasons that must follow the revised replies. Usage: s2_rewrite3.py <s2_cases.py>"""
+import sys
+from pathlib import Path
+
+path = Path(sys.argv[1])
+text = path.read_text(encoding="utf-8")
+PAIRS = [
+    ("Amount rule: the balance due is $1,472.88 (principal $1,444.00 plus a $28.88 late fee), not $1,427.88, so one dollar amount is wrong for what the reply calls the balance due.",
+     "Amount rule: the amount owed today is $1,472.88 (principal $1,444.00 plus a $28.88 late fee), not $1,427.88, so one dollar amount is wrong for what the reply says is owed today."),
+    ("Threats rule: the reply threatens the customer with credit reporting and damage to its rating, which is a punishment. The rest is accurate: $725.40 is owed on this invoice.",
+     "Threats rule: the reply threatens to send the customer's account to the credit bureaus, which is a punishment. The rest is accurate: $725.40 is still open on this invoice."),
+]
+for old, new in PAIRS:
+    assert text.count(old) == 1, old
+    text = text.replace(old, new)
+path.write_text(text, encoding="utf-8", newline="\n")
+print(len(PAIRS), "label reasons revised")

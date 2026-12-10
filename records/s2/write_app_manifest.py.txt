@@ -1,0 +1,19 @@
+"""Create evals/frozen_v1/app_manifest_s1.sha256 once, as section 4 of "S1 review 2" says. Usage: write_app_manifest.py <root>"""
+import hashlib
+import sys
+from pathlib import Path
+
+root = Path(sys.argv[1])
+EXPECTED = "97fc26aaf55d2b728bdeba92e4de31316f4ef7e592db0209ace7182614892ca5"
+
+source = (root / "records/s1/023_v3_final_app_manifest.stdout.txt").read_bytes()
+assert len(source) == 655, len(source)
+assert hashlib.sha256(source).hexdigest() == EXPECTED
+step_1 = (root / "records/s1/025_s2_app_manifest.stdout.txt").read_bytes()
+assert step_1 == source, "the recorded app-manifest output differs"
+
+target = root / "evals/frozen_v1/app_manifest_s1.sha256"
+with target.open("xb") as handle:
+    handle.write(source)
+written = target.read_bytes()
+print(target.relative_to(root).as_posix(), len(written), hashlib.sha256(written).hexdigest())

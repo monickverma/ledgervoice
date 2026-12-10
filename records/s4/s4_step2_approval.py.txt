@@ -1,0 +1,47 @@
+"""S4 step 2: create evals/frozen_v1/approval_attempt_2.json from the code block in the verdict's "S3 review",
+section 3. Standard library only. Usage: s4_step2_approval.py <project root> <judge_verdict.md>"""
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+root, verdict_path = Path(sys.argv[1]), Path(sys.argv[2])
+
+
+def sha(b: bytes) -> str:
+    return hashlib.sha256(b).hexdigest()
+
+
+verdict = verdict_path.read_bytes()
+# The verdict now ends with the "S4 step 1 clarification" (110692 bytes). The S3 review is bytes 93028 to 107208.
+assert len(verdict) == 110692 and sha(verdict) == "66eb0e0a670e89a035dd67262c99eb694f46d6b500ce6c3b327c4a64120b8535"
+assert sha(verdict[:107208]) == "ee07603bf2f31522d12c08342c17b3ef008ddeb25612ebcc5292ca0d2c55974f"
+assert sha(verdict[93028:107208]) == "574898478282a4ca9cd20417ef2a62c6c39081015e4ce8ddd73e451e9579a716"
+section = verdict[93028:107208].decode("utf-8")
+assert section.startswith("\n## S3 review\n")
+blocks = section.split("\n```\n")
+assert len(blocks) == 3, len(blocks)  # exactly one code block in the section
+block = blocks[1]
+assert "\n" not in block
+data = (block + "\n").encode("utf-8")
+
+obj = json.loads(block)
+assert json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=True) == block
+assert obj == {
+    "attempt": 2, "attempts_log_sha256": "c6d59a7b6555500f68480555f45340c40a9e4152bb77cb19aab06469f09a008d",
+    "command": "run", "manifest_sha256": "6fbbdeeb4b847d4f3ca538f3eaf6fb9275cf4e8f3efd1f673298c20396bc2953", "version": "v1",
+}
+frozen = root / "evals/frozen_v1"
+assert sha((frozen / "attempts.jsonl").read_bytes()) == obj["attempts_log_sha256"]
+assert sha((frozen / "manifest.json").read_bytes()) == obj["manifest_sha256"]
+if (len(data), sha(data)) != (219, "cf508d615a8869f8796ade88159340f6f84f083c98040188ac581ba0cba19802"):
+    print("BUILT BYTES DIFFER, nothing written:", len(data), sha(data))
+    sys.exit(1)
+
+target = frozen / "approval_attempt_2.json"
+with target.open("xb") as f:
+    f.write(data)
+back = target.read_bytes()
+ok = (len(back), sha(back)) == (219, "cf508d615a8869f8796ade88159340f6f84f083c98040188ac581ba0cba19802")
+print("approval_attempt_2.json", len(back), sha(back), "OK" if ok else "MISMATCH")
+sys.exit(0 if ok else 1)

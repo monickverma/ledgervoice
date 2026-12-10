@@ -1,0 +1,3 @@
+listed 146, live 146, missing [], extra [], differ []
+attempts.jsonl 1081 c6d59a7b6555500f68480555f45340c40a9e4152bb77cb19aab06469f09a008d
+start state OK; 146 files copied to the snapshot

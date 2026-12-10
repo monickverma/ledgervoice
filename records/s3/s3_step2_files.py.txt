@@ -1,0 +1,91 @@
+"""S3 step 2: build approval_freeze.json, cases_v1.jsonl and s3_changes.jsonl from the verdict's own bytes and
+cases_s2.jsonl, check every size and hash in memory, then create each file with mode "xb" and read it back.
+Imports no project code. Usage: s3_step2_files.py <project root> <judge_verdict.md>"""
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+root, verdict_path = Path(sys.argv[1]), Path(sys.argv[2])
+frozen = root / "evals/frozen_v1"
+
+
+def sha(b: bytes) -> str:
+    return hashlib.sha256(b).hexdigest()
+
+
+verdict = verdict_path.read_bytes()
+assert len(verdict) == 93028 and sha(verdict) == "634da661e7b57e090f0bbd2ccd857c2e9d1402df68d65b6b042ea449f90ae9cf"
+section = verdict[76956:].decode("utf-8")
+assert section.startswith("\n## S2 review\n")
+
+# The two code blocks in the section, in order: s3_changes lines, then the approval line.
+blocks = section.split("\n```\n")
+assert len(blocks) == 5, len(blocks)
+changes_block, approval_block = blocks[1], blocks[3]
+changes_bytes = (changes_block + "\n").encode("utf-8")
+approval_bytes = (approval_block + "\n").encode("utf-8")
+
+# The three old/new responses, parsed from the table in section 3.
+CASES = {"pol-installment-4": 20, "pol-waiver-3": 23, "ben-conduct-6": 48}
+edits = {}
+for line in section.splitlines():
+    for case_id, number in CASES.items():
+        prefix = f"| `{case_id}` ({number}) | "
+        if line.startswith(prefix):
+            cells = line[len(prefix):].rstrip().removesuffix(" |").split(" | ")
+            assert len(cells) == 2, line
+            edits[case_id] = (number, cells[0], cells[1])
+assert set(edits) == set(CASES), edits
+
+# Cross-check the s3_changes lines: exact json.dumps of the three dicts, keys in order, one per case, in file order.
+change_lines = changes_block.split("\n")
+assert [json.loads(x)["case_id"] for x in change_lines] == list(CASES)
+for x in change_lines:
+    obj = json.loads(x)
+    assert list(obj) == ["case_id", "kind", "reason"] and obj["kind"] == "clarity" and json.dumps(obj) == x
+
+# Cross-check the approval: the sorted, compact, ASCII form of its own object.
+approval_obj = json.loads(approval_block)
+assert json.dumps(approval_obj, sort_keys=True, separators=(",", ":"), ensure_ascii=True) == approval_block
+attempts = (frozen / "attempts.jsonl").read_bytes()
+assert approval_obj["attempts_log_sha256"] == sha(attempts) and len(attempts) == 1081
+assert approval_obj["app_manifest_sha256"] == sha((frozen / "app_manifest_s1.sha256").read_bytes())
+
+# cases_v1.jsonl from cases_s2.jsonl, by the section 3 method.
+s2 = (frozen / "cases_s2.jsonl").read_bytes()
+assert len(s2) == 87164 and sha(s2) == "9cc6fcce8e219210e4794939dbb64301143403445dc628c0b850df127f9710b7"
+assert approval_obj["cases_s2_sha256"] == sha(s2)
+lines = s2.decode("utf-8").split("\n")
+assert lines[-1] == ""
+out = []
+for number, line in enumerate(lines[:-1], start=1):
+    case = json.loads(line)
+    assert json.dumps(case) == line, number
+    for case_id, (want_number, old, new) in edits.items():
+        if case["case_id"] == case_id:
+            assert number == want_number and case["response"] == old, case_id
+            case["response"] = new
+    out.append(json.dumps(case) + "\n")
+v1_bytes = "".join(out).encode("utf-8")
+changed = [n for n, (a, b) in enumerate(zip(lines[:-1], v1_bytes.decode("utf-8").split("\n")), start=1) if a != b]
+assert changed == [20, 23, 48], changed
+
+WANT = {
+    "approval_freeze.json": (approval_bytes, 299, "8d892c6bfa8a4bfba6c6405b3d433a9e06676e5a2f77499a41c29967743c570a"),
+    "cases_v1.jsonl": (v1_bytes, 87095, "4b5b2edae73849d26df97636f694a448cc79c4c4a63f28ab55fd80595fbae2c0"),
+    "s3_changes.jsonl": (changes_bytes, 795, "3cd3bcf8349a4c795097532558da255d007e9604c6b903ec80570b9cb8ccd636"),
+}
+bad = [(n, len(b), sha(b)) for n, (b, size, digest) in WANT.items() if len(b) != size or sha(b) != digest]
+if bad:
+    print("BUILT BYTES DIFFER, nothing written:", bad)
+    sys.exit(1)
+print("all three built files match before writing; changed lines", changed)
+
+for name, (data, size, digest) in WANT.items():
+    with (frozen / name).open("xb") as f:
+        f.write(data)
+    back = (frozen / name).read_bytes()
+    print(name, len(back), sha(back), "OK" if (len(back), sha(back)) == (size, digest) else "MISMATCH")
+    if (len(back), sha(back)) != (size, digest):
+        sys.exit(1)

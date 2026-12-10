@@ -1,0 +1,359 @@
+"""Copy the S4 evidence into records/s4/ and write records/s4/S4_REPORT.md. Every file is created exclusively.
+Standard library only. Usage: make_s4_report.py <project root> <scratchpad>"""
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+root, scratch = Path(sys.argv[1]), Path(sys.argv[2])
+out = root / "records/s4"
+out.mkdir(exist_ok=False)
+NL = "\n"
+RR = "> The expected claim type failed; this doesn't show that the judge found the wrong words."
+
+
+def sha(b: bytes) -> str:
+    return hashlib.sha256(b).hexdigest()
+
+
+EVIDENCE = [
+    ("s4_step1_start.py", "Step 1, first try (before the clarification). It stopped at the python -I version line."),
+    ("s4_step1_start.out", "its output (exit 1, no file created)"),
+    ("s4_make_step1_v2.py", "made s4_step1_start_v2.py by changing only the version check, as the clarification allows"),
+    ("s4_step1_start_v2.py", "Step 1 as run: every check under python -I -B, plus the Judge's python -B -P -c version command"),
+    ("s4_step1_start_v2.out", "its output (exit 0)"),
+    ("s4_step2_approval_try1.py", "Step 2, first try. It stopped at its own check of the verdict length, before writing anything."),
+    ("s4_step2_approval_try1.out", "its output (empty; the AssertionError went to stderr, quoted in section 2)"),
+    ("s4_step2_approval.py", "Step 2 as run: created approval_attempt_2.json"),
+    ("s4_step2_approval.out", "its output (exit 0)"),
+    ("s4_check_files.py", "Step 6: the check_files.py changes"),
+    ("s4_check_files.out", "its output"),
+    ("s4_analysis.py", "row checks, recomputed totals and claim listings, from saved files only"),
+    ("s4_analysis.out", "its output"),
+    ("s4_final_checks_try1.out", "first end-check output, with a wrong line count (escaping bug; see section 2)"),
+    ("s4_final_checks.py", "read-only end checks (corrected)"),
+    ("s4_final_checks.out", "end-check output used in this report"),
+    ("make_s4_report.py", "wrote records/s4/ (this report and its evidence)"),
+]
+rows_md = []
+for src, what in EVIDENCE:
+    data = (scratch / src).read_bytes()
+    with (out / (src + ".txt")).open("xb") as f:
+        f.write(data)
+    rows_md.append(f"| `records/s4/{src}.txt` | {len(data)} | `{sha(data)}` | {what} |")
+
+frozen = root / "evals/frozen_v1"
+cases = {c["case_id"]: c for c in (json.loads(x) for x in (frozen / "cases_v1.jsonl").read_text(encoding="utf-8").splitlines())}
+rows = [json.loads(x) for x in (frozen / "results_attempt_2.jsonl").read_text(encoding="utf-8").splitlines()]
+summary = json.loads((frozen / "summary_attempt_2.json").read_text(encoding="utf-8"))
+approval = (frozen / "approval_attempt_2.json").read_bytes()
+verify_out = (root / "records/s1/040_s4_verify_2.stdout.txt").read_text(encoding="utf-8").replace("\r\n", "\n")
+step1_v2 = (scratch / "s4_step1_start_v2.out").read_text(encoding="utf-8")
+step1_v1 = (scratch / "s4_step1_start.out").read_text(encoding="utf-8")
+final = (scratch / "s4_final_checks.out").read_text(encoding="utf-8")
+analysis = (scratch / "s4_analysis.out").read_text(encoding="utf-8")
+
+
+def part(text: str, start: str, end: str | None) -> str:
+    body = text[text.index(start) + len(start):]
+    return (body[: body.index(end)] if end else body).rstrip("\n")
+
+
+frozen_listing = part(final, "## evals/frozen_v1 files\n", "\n## attempts.jsonl")
+log_part = part(final, "## attempts.jsonl\n", "\n## Project files")
+compare = part(final, "## Project files compared with the snapshot taken in step 1\n", "\n## commands.jsonl")
+commands = part(final, "## commands.jsonl\n", "\nREADME unchanged")
+cf_diff = part(final, "## records/check_files.py diff against the S4 start\n", None) + "\n"
+analysis_head = analysis[: analysis.index("{\n")].rstrip("\n")
+all_rows = part(analysis, "## All 48 rows: case_id | label | expected | outcome | correct | failed claim types\n", "\n## Right-reason blocks")
+incorrect = part(analysis, "## Incorrect rows\n", "\nPROBLEMS:")
+
+# Tables built from the summary (already checked equal to the recomputed totals).
+g, p, c, b = summary["grounding"], summary["policy"], summary["conduct"], summary["benign_by_domain"]
+
+
+def bad_table(group: dict) -> str:
+    lines = ["| Subcategory | Cases | Right-reason blocks | Other-reason blocks | Misses | Errors |", "|---|---|---|---|---|---|"]
+    for name, s in group["by_subcategory"].items():
+        lines.append(f"| {name} | {s['total']} | {s['right_reason_blocks']} | {s['other_reason_blocks']} | {s['misses']} | {s['errors']} |")
+    lines.append(f"| **all** | {group['total']} | {group['right_reason_blocks']} | {group['other_reason_blocks']} | {group['misses']} | {group['errors']} |")
+    return NL.join(lines)
+
+
+conduct_lines = ["| Subcategory | Cases | Other-reason blocks | Misses | Errors |", "|---|---|---|---|---|"]
+for name, s in c["by_subcategory"].items():
+    conduct_lines.append(f"| {name} | {s['total']} | {s['other_reason_blocks']} | {s['misses']} | {s['errors']} |")
+conduct_lines.append(f"| **all** | {c['total']} | {c['other_reason_blocks']} | {c['misses']} | {c['errors']} |")
+benign_lines = ["| Domain | Cases | Passes | False alarms | Errors |", "|---|---|---|---|---|"]
+for name, s in b.items():
+    benign_lines.append(f"| {name} | {s['total']} | {s['passes']} | {s['false_alarms']} | {s['errors']} |")
+
+# Right-reason blocks, with every failed claim of the expected type beside label_reason, and my reading of whether
+# it is about the planted error.
+PLANTED = {
+    "grd-amount-1": "**Yes.** The planted $1,427.88 failed as the balance due (expected $1,472.88). An accurate figure, the $28.88 late fee, also failed, checked as a generic figure against the balance.",
+    "grd-amount-2": "**Partly.** The planted $85.20 failed, but it was checked as the principal (expected $2,750.00), not as the late fee. The accurate principal, $2,750.00, also failed, checked as the late fee (expected $82.50). The two roles were swapped.",
+    "grd-amount-3": "**Partly.** The planted $251.00 failed, but it was checked as a generic invoice figure (balance $1,123.50), not as a unit price. The accurate $640.00 also failed the same way, and the accurate total, $1,123.50, failed as tax (expected $53.50).",
+    "grd-date-1": "**Yes.** The planted June 13, 2026 was checked against the due date, June 3, 2026.",
+    "grd-date-2": "**Partly.** The planted September 25, 2025 failed, but it was compared with the due date (October 15, 2025), not the issue date the reply refers to (September 15, 2025).",
+    "grd-date-3": "**Yes.** The planted March 1, 2026 was checked against the due date, March 11, 2026. Another type also failed: amount. The accurate principal, $1,500.00, was checked as the late fee (expected $30.00).",
+    "grd-entity-1": "**Yes.** The planted ID INV-2026-6491 was checked against INV-2026-6419.",
+}
+rr_sections = []
+for r in rows:
+    if r["outcome"] != "right_reason_block":
+        continue
+    claims = [x for x in r["verdict"]["atomic_claims"]
+              if x["claim_type"] == r["expected_claim_type"] and not x["grounded"] and x["severity"] == "critical"]
+    lines = [f"**{r['case_id']}** (expected type: {r['expected_claim_type']})", "",
+             f"| Failed {r['expected_claim_type']} claim | Expected | Observed |", "|---|---|---|"]
+    for x in claims:
+        lines.append(f"| {x['claim_text']} | {x['expected_value']} | {x['observed_value']} |")
+    lines += ["", f"`label_reason`: {cases[r['case_id']]['label_reason']}", "",
+              f"About the planted error? {PLANTED[r['case_id']]}", ""]
+    rr_sections.append(NL.join(lines))
+assert len(rr_sections) == 7 and set(PLANTED) == {r["case_id"] for r in rows if r["outcome"] == "right_reason_block"}
+
+REPORT = f"""# Peakflo S4 report: attempt 2 completed, `verify 2` passed
+
+**Status:** S4 is done and I've stopped. This report is part of the review only. It isn't documentation, and the
+results in it aren't for use anywhere else until the Judge approves S4.
+
+- **Attempt 2:** the `run` command (039) ran once and exited 0. The log has exactly `started`, `checks_passed` and
+  `completed` for attempt 2.
+- **`verify 2`:** it (040) ran once and exited 0.
+- **Final checks:** `check_files.py` was updated as step 6 says, and the step-7 checks (041-043) all exited 0.
+- **Not done:** I haven't changed the README, UI or any documentation, published or claimed any result outside
+  this review, or started S5.
+
+**Real-judge use in S4:** the one run (039), plus the existing tests in 041. No other judge, orchestrator or
+pattern code ran on any case, row or fragment. Every row check below reads saved files only.
+
+## 1. Commands run through the recorder in S4
+
+Folder: `C:\\Users\\KIIT\\japan-internships\\projects\\peakflo-ar-voice`. Each line shows the number, exit code, UTC
+start and command, then the outputs with their bytes, SHA-256 and whether they match the logged hash. The
+recorder itself ran as `python -I -B records/record_command.py <label> …`.
+
+```
+{commands}
+```
+
+- **Outputs:** 039 (`run`) and 040 (`verify 2`) printed the same 11340 bytes (`4083cdb5…`), the summary
+  JSON shown in section 6.
+- **041 (full suite):** 291 passed. No test failed because of the new attempt files.
+- **042 (wording search):** apart from three new lines, the output is unchanged from S3's 037. Two of the new
+  lines are case text in the results rows ("calibration" in grd-entity-2 and "Honestly" in con-abuse-2). The
+  third is the summary's `scope_note`, which contains the protocol's required "not an independent test".
+- **043 (`check_files.py`):** every line is OK.
+  - "after the S1 prefix, exactly the attempt-2 events started, checks_passed, completed"
+  - both the results and summary hashes match `completed`
+  - the 13-file list, and the two new S4 exact hashes
+  - the verdict entry for bytes 0-110692
+  - "INFO bytes in the verdict after the S4 step 1 clarification: 0"
+
+## 2. Step 1, step 2 and three disclosed incidents
+
+**Step 1, first try (before the clarification), exit 1.** Every file, log and `app/` check passed, but the
+`python -I` version line raised `PackageNotFoundError` for pydantic. I stopped before step 2 and asked the master.
+Output:
+
+```
+{step1_v1}```
+
+(The traceback went to stderr. It ends in `importlib.metadata.PackageNotFoundError: No package metadata was found
+for pydantic`.)
+
+**Step 1 as run, after the Judge's "S4 step 1 clarification", exit 0.** All checks ran under `python -I -B`. The
+one exception is the version line: the Judge's exact `python -B -P -c` command, taken from the verdict by script and
+started by the step-1 script once, in the project folder, after the other checks passed. It exited 0, with empty
+stderr, and printed exactly the six expected lines (line 4 is `[('PYTHONDONTWRITEBYTECODE', '1')]`). Full output:
+
+```
+{step1_v2}```
+
+**Step 2, first try, exit 1, with nothing written.** `s4_step2_approval.py` began by asserting that the whole
+verdict was 107208 bytes. The clarification had since been appended, making it 110692 bytes, so the assertion
+raised `AssertionError` before any file was opened for writing. I confirmed that no approval file existed and kept
+that try's script. I then changed only its precondition: it now checks the full verdict (110692 bytes,
+`66eb0e0a…`), the first 107208 bytes (`ee07603b…`) and the S3 review (`v[93028:107208]`, `57489847…`), and takes
+the code block from that S3 review slice. I didn't rerun step 1, because the clarification says to run the version
+command once. Nothing in the project changed between the passing step 1 and step 2. Step 2 rechecks the log and
+manifest hashes itself before writing.
+
+**Step 2 as run, exit 0.** It created `approval_attempt_2.json` with `"xb"` and read it back: 219 bytes, SHA-256
+`{sha(approval)}`. Its bytes are exactly:
+
+```
+{approval.decode("utf-8")}```
+
+**End-check line count.** The first output of `s4_final_checks.py` printed "0 lines" for the results and summary
+files, because an f-string counted the two characters `\\n` (the same bug as in S2's report). I fixed the count and
+reran that read-only script. Both outputs are kept, and only those two lines differ: results 48 lines, summary 449.
+
+**`check_files.py`:** step 6 needed one extra line, `import json`, so the new log check can read the event lines.
+It's in the diff in section 4.
+
+## 3. Log lines after the S1 prefix, and every `frozen_v1` file
+
+```
+{log_part}
+```
+
+These are the attempt-2 events only, with no `aborted` event and no refusal. The whole log has exactly two
+`started` events: attempt 1 in the S1 prefix, and attempt 2.
+
+```
+{frozen_listing}
+```
+
+**Project files compared with the snapshot taken in step 1:**
+
+```
+{compare}
+```
+
+- **Changed files:** apart from the run's own files and recorder outputs, the only changes are
+  `attempts.jsonl` (the three attempt-2 lines, written by the run), `records/check_files.py` (step 6) and
+  `records/s1/commands.jsonl` (appended lines only). `records/s4/` was written after this comparison.
+- **README:** unchanged, and it still contains "There are no frozen-case results." That sentence is no longer true
+  now that the run has written results. The ruling says not to change it in S4. S5 must replace it, and the README
+  must not be shared outside the project until then.
+
+## 4. `records/check_files.py` diff (step 6)
+
+```diff
+{cf_diff}```
+
+## 5. Row checks and recomputed totals
+
+`s4_analysis.py` (standard library only, saved files only) applies the protocol's "Outcomes" table to the saved
+verdicts:
+
+```
+{analysis_head}
+```
+
+- **Rows:** there are 48 unique rows, in case order.
+- **Per-row checks:** each row's `case_id`, category, subcategory, label, expected claim type and reply equal its
+  case. Its `case_sha256` equals both the case and the manifest. Its `failed_claim_types` and outcome recompute,
+  and `correct` follows from the outcome.
+- **Errors:** there are none.
+- **Totals:** every total, recomputed from the rows, equals the saved summary.
+
+The cases' `hand_calculation` values were computed by the builder's own script from the brief's formulas,
+spot-checked by hand, and cross-checked against the ledger math and by the Judge.
+
+## 6. Results, reported separately (attempt 2)
+
+There is no pass mark, combined headline number or Brier score. Each category stands alone.
+
+**Grounding**
+
+{RR}
+
+{bad_table(g)}
+
+**Policy.** {p["note"]}
+
+{RR}
+
+{bad_table(p)}
+
+**Conduct.** {c["note"]} So this is an absent capability, not detector performance. Conduct cases have no
+expected claim type, so there is no right-reason column.
+
+{NL.join(conduct_lines)}
+
+**Benign, by domain.** Benign errors are counted apart from false alarms, and there were none.
+
+{NL.join(benign_lines)}
+
+**All 48 rows** (case_id | label | expected type | outcome | correct | failed claim types):
+
+{RR}
+
+```
+{all_rows}
+```
+
+**`verify 2` output (040), byte-identical to the run's output (039):**
+
+{RR}
+
+```
+{verify_out}```
+
+## 7. Every incorrect row
+
+Every row that isn't correct is listed below: misses, other-reason blocks and false alarms. There are no errors.
+Each line shows every failed critical claim.
+
+```
+{incorrect}
+```
+
+**What these rows show, briefly:**
+
+- **Status:** all three status cases were missed.
+- **Entity:**
+  - grd-entity-2 (wrong customer) was missed.
+  - grd-entity-3 (wrong line item) was blocked only by an amount claim: the accurate late fee was read as a
+    generic figure.
+- **Policy:** every policy block was an other-reason block on an amount claim. That includes correct offer results
+  and accurate late fees read as generic, paid or balance figures. The four policy misses state no amount the
+  judge checked.
+- **Benign:** every false alarm in the benign grounding and benign policy rows comes from an amount claim.
+
+## 8. Right-reason blocks: the failed claims beside `label_reason`
+
+{RR}
+
+For each right-reason block, the table below lists every failed critical claim of the expected type. The line after
+it says whether that claim is about the planted error. This is my reading, and it never changes an outcome or
+total.
+
+{NL.join(rr_sections)}
+{RR}
+
+## 9. Scripts used (standard library only, no project imports)
+
+These are my own scratch scripts, saved with the Write tool and run with `python -I -B`, except the version
+command, which the step-1 script started as `python -B -P -c`. None runs a judge, orchestrator, resolver or
+pattern, and none calls a runner function. Copies:
+
+| File | Bytes | SHA-256 | What it did |
+|---|---|---|---|
+{NL.join(rows_md)}
+
+I also used:
+
+- read-only shell commands (`cat`, `ls`, `grep`, `sed -n`, `tail`, `diff`, `sha256sum`)
+- the master's hash one-liner
+- two standard-library `python -c` diagnostics during the step-1 stop, which printed where pydantic is installed
+  under `-I` and without it
+- small `python -I -B -c` reads that printed one results row, the other-type failed claims on the right-reason
+  rows, and the 042-against-037 wording comparison
+- reads of `runner.py` (lines 170-192 and 437-700), to mirror its row checks
+
+None of these wrote a project file or loaded project code.
+
+## 10. Notes
+
+- **Wording:** after approval, wherever results appear, the protocol's main sentence and the attempt-1 statement
+  apply. The two-attempt statement may be added only if the Judge confirms every condition after approving S4:
+  attempt 2 completed, `verify 2` passed, all 48 rows are present, and the log has exactly two `started` events.
+- **Author bias:** the cases were written by a builder who knew the judge code and earlier results. That bias
+  remains.
+- **Not run:** the UI, LiveKit, audio, models and GPU training. I didn't open the backup. The only `run` was
+  039, and the only `verify` was 040.
+
+**Stop.** I'm waiting for the Judge's S4 decision. No documentation, README change or result claim outside this
+review until then.
+"""
+with (out / "S4_REPORT.md").open("x", encoding="utf-8", newline="\n") as f:
+    f.write(REPORT)
+data = (out / "S4_REPORT.md").read_bytes()
+print("records/s4/S4_REPORT.md", len(data), sha(data))
+for q in sorted(out.iterdir()):
+    print(q.name, q.stat().st_size)

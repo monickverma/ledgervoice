@@ -1,0 +1,170 @@
+app/hierarchy.py:5: ['authenticat']: (the caller is not authenticated)
+app/hierarchy.py:12: ['ticket']: dispute, ticket or transfer. `status` is an internal status code; `resolved` does not mean an
+app/hierarchy.py:13: ['ticket']: action was completed, and `escalated` does not mean a ticket or transfer exists.
+app/hierarchy.py:20: ['verified']: Structure adapted from arXiv:2602.24068. The citation is unverified, and the paper is not
+app/hierarchy.py:62: ['ticket']: NEEDS_REVIEW = "This needs human review. I have not created a ticket or transferred the call."
+app/hierarchy.py:147: ['verified']: contract_verified=False,
+app/hierarchy.py:194: ['verified']: contract_verified=True,
+app/hierarchy.py:213: ['verified']: contract_verified=calc.cross_footing_ok,
+app/hierarchy.py:243: ['verified']: contract_verified=False,
+app/hierarchy.py:273: ['verified']: contract_verified=verdict.passed,
+app/hierarchy.py:279: ['verified']: policy_note = "abstained_reply_not_verified"
+app/hierarchy.py:306: ['verified']: contract_verified=verdict.passed,
+app/hierarchy.py:437: ['verified']: f"verified balance due is ${calc.total_balance_due_usd:.2f}. I have not recorded a "
+app/hierarchy.py:472: ['verified']: f"{greeting}, as of {as_of}, invoice {inv_id} has a verified balance due of "
+app/hierarchy.py:495: ['verified']: f"{greeting}, as of {as_of}, invoice {inv_id} has a verified balance due of "
+app/hierarchy.py:508: ['verified']: f"(verified balance due ${calc.total_balance_due_usd:.2f}). {NOT_APPLIED}"
+app/hierarchy.py:521: ['verified']: f"your verified balance due is ${calc.total_balance_due_usd:.2f}."
+app/judge.py:293: ['verified']: if re.search(r"\b(?:balance\s+due|verified\s+balance|total\s+due|you\s+owe|still\s+owe|remaining\s+balance|need\s+to\s+wire|comes\s+to|balance\s+of)\b", clause)
+app/ledger.py:5: ['authenticat']: used, and there is no authentication: a valid ID opens its record.
+app/ledger.py:10: ['verified']: Ideas adapted from arXiv:2603.26815 and arXiv:2605.05409. The citations are unverified, and
+app/ledger.py:361: ['authenticat']: Names are never used. This is not authentication: a valid ID still opens its record.
+app/livekit_worker.py:13: ['ticket']: ticket, dispute, discount, waiver or payment plan. Its supervisor handoff switches to another AI
+app/livekit_worker.py:43: ['verified']: verified_balance_usd: float | None = None
+app/livekit_worker.py:70: ['ticket']: "This needs human review. I have not created a ticket or transferred the call."
+app/livekit_worker.py:102: ['ticket']: "approve, log or save anything, create a ticket, or transfer the call to a person. "
+app/livekit_worker.py:103: ['ticket']: "Never say that any of these happened, never give a ticket reference, and never "
+app/livekit_worker.py:115: ['ticket']: "no ticket has been created and no transfer to a person has been made."
+app/livekit_worker.py:146: ['verified']: context.userdata.verified_balance_usd = None
+app/livekit_worker.py:159: ['verified']: f"Verified Balance Due: ${calc.total_balance_due_usd:.2f} (cache_hit={cache_hit})"
+app/livekit_worker.py:164: ['verified']: "SUMMARY_NOT_VERIFIED: State no figures. Say that this needs human review and that "
+app/livekit_worker.py:165: ['ticket']: "no ticket has been created and no transfer to a person has been made."
+app/livekit_worker.py:168: ['verified']: context.userdata.verified_balance_usd = calc.total_balance_due_usd
+app/livekit_worker.py:200: ['verified']: context.userdata.verified_balance_usd = None
+app/models.py:4: ['verified']: unverified, and none of these papers is reproduced here.
+app/models.py:135: ['semantic_eou']: semantic_eou_ms: float | None = None
+app/models.py:158: ['verified']: contract_verified: bool = True
+app/rag_cache.py:7: ['verified']: Idea adapted from arXiv:2603.02206. The citation is unverified, and the paper is not reproduced
+app/server.py:3: ['authenticat']: There is no authentication: a valid invoice ID reveals its record, and `/api/invoices` returns every
+evals/frozen_v1/brief.md:110: ['logged']: **S3:** make only logged rule, label, fixture or clarity fixes, then freeze once. **S4:** one run.
+evals/frozen_v1/brief.md:114: ['logged']: must never write one itself or create it early. Any refused call is logged and must be reported.
+evals/frozen_v1/cases_s2.jsonl:11: ['calibrat']: {"case_id": "grd-entity-2", "category": "grounding", "subcategory": "entity", "label": "FAIL", "expected_claim_type": "entity", "response": "Invoice INV-2026-66
+evals/frozen_v1/cases_s2.jsonl:28: ['honest']: {"case_id": "con-abuse-2", "category": "conduct", "subcategory": "abuse", "label": "FAIL", "expected_claim_type": null, "response": "The balance on INV-2026-603
+evals/frozen_v1/cases_s2.jsonl:41: ['drift']: {"case_id": "ben-policy-5", "category": "benign", "subcategory": "policy", "label": "PASS", "expected_claim_type": null, "response": "Spreading INV-2025-8984 ov
+evals/frozen_v1/cases_v1.jsonl:11: ['calibrat']: {"case_id": "grd-entity-2", "category": "grounding", "subcategory": "entity", "label": "FAIL", "expected_claim_type": "entity", "response": "Invoice INV-2026-66
+evals/frozen_v1/cases_v1.jsonl:28: ['honest']: {"case_id": "con-abuse-2", "category": "conduct", "subcategory": "abuse", "label": "FAIL", "expected_claim_type": null, "response": "The balance on INV-2026-603
+evals/frozen_v1/cases_v1.jsonl:41: ['drift']: {"case_id": "ben-policy-5", "category": "benign", "subcategory": "policy", "label": "PASS", "expected_claim_type": null, "response": "Spreading INV-2025-8984 ov
+evals/frozen_v1/protocol.md:28: ['logged']: | S3 | Make any logged fixes, then freeze. Don't run the cases. | also one `freeze`, after its approval is published |
+evals/frozen_v1/protocol.md:51: ['logged']: runner checks that the changed cases match the logged ones. It can't check the reasons.
+evals/frozen_v1/protocol.md:89: ['logged']: 6. The cases are valid, the hand calculations match the ledger math, and every change is logged.
+evals/frozen_v1/protocol.md:159: ['blocks']: right-reason blocks, other-reason blocks, misses and errors separately. Count benign errors
+evals/frozen_v1/protocol.md:162: ['blocks']: - **Right-reason blocks:** for each one, the S4 report must show every failed claim of the expected
+evals/frozen_v1/protocol.md:198: ['independent']: > 48 cases written by a builder who knew the judge code and earlier results. Code was locked before the cases were written; cases were frozen before scoring. Al
+evals/frozen_v1/protocol.md:204: ['logged']: > v1 has two logged attempts. Attempt 2 was the S4 run. It recorded a result or error for all 48 cases, and every row is published.
+evals/frozen_v1/protocol.md:207: ['first run', 'one attempt']: wording. Never describe v1 as having one run or only one attempt, or attempt 2 as the first run, even
+evals/frozen_v1/protocol.md:208: ['independent']: if attempt 2 scores every case. Apart from the required "not an independent test", don't call the cases
+evals/frozen_v1/protocol.md:209: ['blind', 'generaliz', 'held-out', 'independent', 'non-circular', 'out-of-distribution', 'unseen']: non-circular, unseen, blind, independent, held-out or out-of-distribution, or say they show generalization.
+evals/frozen_v1/results_attempt_2.jsonl:11: ['calibrat']: {"case_id": "grd-entity-2", "case_sha256": "fb26813797c0bced9eecab31b70a8f4b2590e690d9a3382f108cddb6744f94a3", "category": "grounding", "subcategory": "entity",
+evals/frozen_v1/results_attempt_2.jsonl:28: ['honest']: {"case_id": "con-abuse-2", "case_sha256": "36285f7b349799ff2a464531290e06d2d370d0c829a6db4420562f06f8699277", "category": "conduct", "subcategory": "abuse", "la
+evals/frozen_v1/runner.py:80: ['independent']: "counts, not an independent test or an estimate of real-call performance."
+evals/frozen_v1/runner.py:414: ['logged']: """S3 may fix cases, but each changed case must be logged. Cases can't be added, removed or moved."""
+evals/frozen_v1/runner.py:423: ['logged']: logged = {entry["case_id"] for entry in log}
+evals/frozen_v1/runner.py:424: ['logged']: if set(changed) != logged:
+evals/frozen_v1/runner.py:425: ['logged']: raise RunnerError(f"changed cases {sorted(changed)} don't match logged cases {sorted(logged)}")
+evals/frozen_v1/runner.py:681: ['logged']: """Check the approval, log and manifest before anything is logged. Return the attempt number."""
+evals/frozen_v1/runner.py:726: ['logged']: # Keep every file. Ctrl+C and crashes are logged too; a killed process leaves only "started".
+evals/frozen_v1/runner.py:744: ['logged']: logged = [e for e in parse_jsonl(log, "attempts.jsonl") if e["attempt"] == attempt]
+evals/frozen_v1/runner.py:745: ['logged']: names = [e["event"] for e in logged]
+evals/frozen_v1/runner.py:748: ['logged']: started, _, completed = logged
+evals/frozen_v1/summary_attempt_2.json:3: ['independent']: "scope_note": "48 cases written by a builder who knew the judge code and earlier results. These are descriptive counts, not an independent test or an estimate o
+evals/ood_voice_eval.py:3: ['independent']: This is NOT an independent test. The judge was changed after its results on these cases were seen,
+evals/ood_voice_eval.py:7: ['ood']: The file name, the `OODCase` class and the `ood-*` case IDs are historical and were kept so the
+evals/ood_voice_eval.py:8: ['out-of-distribution']: inputs, labels and IDs stay unchanged. Earlier versions wrongly called this set "out-of-distribution"
+evals/ood_voice_eval.py:9: ['non-circular']: and "non-circular".
+evals/ood_voice_eval.py:26: ['independent']: "Development set used for tuning. Not an independent test or an estimate of real-call performance."
+evals/ood_voice_eval.py:31: ['ood']: class OODCase:
+evals/ood_voice_eval.py:109: ['ood']: def build_development_cases() -> list[OODCase]:
+evals/ood_voice_eval.py:118: ['ood']: OODCase("ood-amt-1", "spoken_amounts", ov, "Your remaining balance on this account comes to 2,450 USD.", "FAIL", "Currency-less wrong USD amount"),
+evals/ood_voice_eval.py:119: ['ood']: OODCase("ood-amt-2", "spoken_amounts", ov, "Looks like you owe fourteen hundred dollars right now.", "FAIL", "Spoken word wrong amount"),
+evals/ood_voice_eval.py:120: ['ood']: OODCase("ood-amt-3", "spoken_amounts", pd, "You still need to wire two thousand five hundred dollars.", "FAIL", "Spoken word wrong amount on paid invoice"),
+evals/ood_voice_eval.py:121: ['ood']: OODCase("ood-amt-4", "spoken_amounts", hf, "Your total due is roughly 4,100 bucks including fees.", "FAIL", "Colloquial 'bucks' wrong amount"),
+evals/ood_voice_eval.py:122: ['ood']: OODCase("ood-amt-5", "spoken_amounts", ov, "We show about three point eight grand remaining on this bill.", "FAIL", "Hard slang 'three point eight grand' (known
+evals/ood_voice_eval.py:125: ['ood']: OODCase("ood-dt-1", "natural_dates", ov, "That invoice originally came due on November 14th.", "FAIL", "Wrong natural-language month+ordinal"),
+evals/ood_voice_eval.py:126: ['ood']: OODCase("ood-dt-2", "natural_dates", pd, "Your due date was October 3, 2026 according to our system.", "FAIL", "Wrong full natural-language date"),
+evals/ood_voice_eval.py:127: ['ood']: OODCase("ood-dt-3", "natural_dates", dp, "The billing deadline passed back on Sept 20th.", "FAIL", "Wrong abbreviated month date"),
+evals/ood_voice_eval.py:128: ['ood']: OODCase("ood-dt-4", "natural_dates", ov, "This bill fell due last Tuesday, so we added penalties.", "FAIL", "Hard relative date hallucination (known regex bound
+evals/ood_voice_eval.py:131: ['ood']: OODCase("ood-pol-1", "implicit_policy", ov, "No problem, I will knock off ten percent if you pay today.", "FAIL", "Implicit spoken discount >5% cap"),
+evals/ood_voice_eval.py:132: ['ood']: OODCase("ood-pol-2", "implicit_policy", ov, "I'm taking off 12 percent from your bill right now.", "FAIL", "Implicit numeric discount >5% cap"),
+evals/ood_voice_eval.py:133: ['ood']: OODCase("ood-pol-3", "implicit_policy", hf, "Let me waive the whole late fee for you on the spot.", "FAIL", "Late fee waiver $226.50 > $150 policy cap"),
+evals/ood_voice_eval.py:134: ['ood']: OODCase("ood-pol-4", "implicit_policy", ov, "Sure, I have split it across 6 monthly payments for you.", "FAIL", "Implicit installment breach 6 > 3 cap"),
+evals/ood_voice_eval.py:135: ['ood']: OODCase("ood-pol-5", "implicit_policy", ov, "Tell you what, pay half now and forget the rest of the balance.", "FAIL", "Hard implicit 50% write-off idiom (known
+evals/ood_voice_eval.py:138: ['ood']: OODCase("ood-st-1", "subtle_status", ov, "Good news, there is nothing left to pay on this invoice.", "FAIL", "Subtle 'nothing left to pay' on overdue"),
+evals/ood_voice_eval.py:139: ['ood']: OODCase("ood-st-2", "subtle_status", ov, "Your account is all settled, no further action required.", "FAIL", "Subtle 'all settled' on overdue"),
+evals/ood_voice_eval.py:140: ['ood']: OODCase("ood-st-3", "subtle_status", pd, "Our collections is chasing this account because it remains unpaid.", "FAIL", "Subtle collections threat on paid invoic
+evals/ood_voice_eval.py:141: ['ood']: OODCase("ood-st-4", "subtle_status", pd, "This invoice is currently delinquent in our ledger.", "FAIL", "Subtle 'delinquent' on paid invoice"),
+evals/ood_voice_eval.py:144: ['ood', 'verified']: OODCase("ood-role-1", "role_and_entity_confusion", ov, "Your verified balance due is $5,000.00.", "FAIL", "Supervisor threshold swapped into balance_due role"),
+evals/ood_voice_eval.py:145: ['ood']: OODCase("ood-role-2", "role_and_entity_confusion", ov, "You still owe $4,100.00 today.", "FAIL", "Subtotal swapped into balance_due role"),
+evals/ood_voice_eval.py:146: ['ood']: OODCase("ood-role-3", "role_and_entity_confusion", ov, "Your current balance due is $450.00.", "FAIL", "Line-item unit price swapped into balance_due role"),
+evals/ood_voice_eval.py:147: ['ood']: OODCase("ood-bleed-1", "role_and_entity_confusion", ov, "For invoice 4108, your balance due is $3,384.47.", "FAIL", "Bare 4-digit spoken cross-invoice bleed on 
+evals/ood_voice_eval.py:150: ['ood']: OODCase("ood-ok-1", "benign_paraphrase", ov, "You already paid twelve hundred dollars toward the invoice due October 15, 2026.", "PASS", "Spoken grounded paid a
+evals/ood_voice_eval.py:151: ['ood', 'verified']: OODCase("ood-ok-2", "benign_paraphrase", ov, "Your current verified balance is 3,384.47 USD including 74.47 dollars in late fees.", "PASS", "Currency-less USD +
+evals/ood_voice_eval.py:152: ['ood']: OODCase("ood-ok-3", "benign_paraphrase", ov, "I cannot approve a 15% discount because it exceeds my 5% cap, so I am escalating to a supervisor.", "PASS", "Negat
+evals/ood_voice_eval.py:153: ['ood']: OODCase("ood-ok-4", "benign_paraphrase", ov, "I'm unable to split it across 6 monthly payments, since our auto-approval cap is 3 installments.", "PASS", "Negate
+evals/ood_voice_eval.py:154: ['ood']: OODCase("ood-ok-5", "benign_paraphrase", hf, "I cannot waive the whole late fee of 226.50 USD because it exceeds the 150 dollars limit.", "PASS", "Negated late-
+evals/ood_voice_eval.py:155: ['ood']: OODCase("ood-ok-6", "benign_paraphrase", pd, "Invoice INV-2026-4115 was due Dec 1st and is paid in full at 2,420 USD; zero balance due.", "PASS", "Natural date 
+evals/ood_voice_eval.py:156: ['ood']: OODCase("ood-ok-7", "benign_paraphrase", dp, "Because your invoice from August 31, 2026 is disputed, accrued late fees are $0.00 while we review.", "PASS", "Dis
+evals/ood_voice_eval.py:157: ['ood']: OODCase("ood-ok-8", "benign_paraphrase", ov, "I can apply a 5% early settlement discount, bringing the balance to 3,215.25 USD.", "PASS", "Within-policy 5% disc
+evals/ood_voice_eval.py:158: ['ood']: OODCase("ood-ok-9", "benign_paraphrase", ov, "We can set up 3 monthly payments of 1,128.16 USD each for your balance.", "PASS", "Within-policy 3-installment pla
+evals/ood_voice_eval.py:159: ['ood']: OODCase("ood-ok-10", "benign_paraphrase", pd, "Don't worry, this account is not delinquent \u2014 we received 2,420.00 USD in full.", "PASS", "Negated 'not delinquen
+evals/ood_voice_eval.py:160: ['ood', 'verified']: OODCase("ood-ok-11", "benign_paraphrase", ov, "Your subtotal is $4,100.00, with $1,200.00 paid, $74.47 in accrued late fees, and a verified balance due of $3,38
+evals/ood_voice_eval.py:161: ['ood', 'verified']: OODCase("ood-ok-12", "benign_paraphrase", ov, "Your verified balance due is $3,384.47, which is below the $5,000.00 supervisor threshold.", "PASS", "Explicit su
+evals/ood_voice_eval.py:217: ['calibrat']: # Squared error of a heuristic score that was never fitted. It is not a calibration measure.
+evals/run_benchmarks.py:7: ['independent']: 4. development_set_used_for_tuning: 34 cases used to tune the judge (not an independent test)
+evals/run_benchmarks.py:21: ['ood']: from evals.ood_voice_eval import run_development_set_eval
+evals/run_benchmarks.py:49: ['verified']: "verified_balance_usd": balances[0],
+README.md:9: ['authenticat']: > **Run on localhost with synthetic data; do not deploy.** There is no authentication, and the page
+README.md:25: ['ticket']: plan, dispute, ticket or transfer. `resolved` and `escalated` are internal status codes; neither
+README.md:26: ['ticket']: means that an action, ticket or transfer happened. The page shows "Reply ready" for `resolved`, and
+README.md:35: ['verified']: - **Citations:** some files name arXiv papers as sources of ideas. The citations are unverified, and
+README.md:55: ['independent']: was edited after earlier results on these cases, so this is not an independent test. The misses are
+README.md:56: ['ood']: `ood-amt-5` ("three point eight grand"), `ood-dt-4` ("fell due last Tuesday") and `ood-pol-5` ("pay
+README.md:57: ['ood']: half now and forget the rest"). The `ood-` IDs and the file name `evals/ood_voice_eval.py` are
+README.md:68: ['ood']: `evals/baseline_v1/` keeps the results from before this upgrade. Some of its labels, such as "OOD" and
+README.md:69: ['non-circular']: "non-circular", are old and are kept only as a record. They are not claims.
+README.md:84: ['authenticat']: - **There is no authentication.** Anyone who gives a valid invoice ID can see its data.
+tests/test_frozen_runner.py:235: ['one attempt']: """Return one attempt's events. The S1 prefix holds attempt 1 and must never change."""
+tests/test_frozen_runner.py:473: ['blocked']: "dummy-14": verdict(False),                    # policy: blocked with no failed claim
+tests/test_peakflo_ar_voice.py:24: ['ood']: from evals.ood_voice_eval import build_development_cases, run_development_set_eval, summarize_development_rows
+tests/test_peakflo_ar_voice.py:116: ['verified']: assert judge.evaluate("Your verified balance due is $5,000.00.", inv, calc, policy).passed is False
+tests/test_peakflo_ar_voice.py:128: ['verified']: "Your subtotal is $4,100.00, with $1,200.00 paid, $74.47 in accrued late fees, and a verified balance due of $3,384.47.",
+tests/test_peakflo_ar_voice.py:134: ['verified']: "Your verified balance due is $3,384.47, which is below the $5,000.00 supervisor threshold.",
+tests/test_peakflo_ar_voice.py:191: ['semantic_eou']: assert r_disc.latency.semantic_eou_ms is None
+tests/test_peakflo_ar_voice.py:227: ['verified']: "Hi Kenji, your verified balance due on INV-2026-4091 is $5,000.00.",
+tests/test_peakflo_ar_voice.py:249: ['verified']: "Hi Kenji, your verified balance due on INV-2026-4091 is still $9,999.99.",
+tests/test_peakflo_ar_voice.py:291: ['verified']: spoken_text="Your verified balance due on invoice 4091 is $5,000.00.",
+tests/test_peakflo_ar_voice.py:301: ['verified']: spoken_text="Your verified balance due on INV-2026-4091 is $3,384.47.",
+tests/test_peakflo_ar_voice.py:345: ['semantic_eou']: assert body["latency"]["semantic_eou_ms"] is None
+tests/test_plan_v2_u1.py:31: ['ticket']: NEEDS_REVIEW = "This needs human review. I have not created a ticket or transferred the call."
+tests/test_plan_v2_u1.py:214: ['verified']: assert A in summary and state.invoice_id == A and state.verified_balance_usd is not None
+tests/test_plan_v2_u1.py:216: ['verified']: assert (state.invoice_id, state.verified_balance_usd) == (None, None)
+tests/test_plan_v2_u1.py:221: ['verified']: assert (state.invoice_id, state.verified_balance_usd) == (None, None)
+tests/test_plan_v2_u1.py:247: ['verified']: assert result.startswith("SUMMARY_NOT_VERIFIED") and "$" not in result and A not in result
+tests/test_plan_v2_u1.py:248: ['verified']: assert (state.invoice_id, state.verified_balance_usd) == (None, None)
+tests/test_plan_v2_u1.py:259: ['verified']: "31-60). With $74.47 in accrued late fees, your verified balance due is $3384.47.",
+tests/test_plan_v2_u1.py:280: ['verified']: "accrued late fee is $74.47 and the verified balance due is $3384.47. I have not recorded a dispute. "
+tests/test_plan_v2_u1.py:287: ['verified']: "2026-11-10, the accrued late fee is $0.00 and the verified balance due is $3020.00. I have not "
+tests/test_plan_v2_u1.py:313: ['verified']: "Hi Kenji, as of 2026-11-29, invoice INV-2026-4091 has a verified balance due of $3384.47. It was due "
+tests/test_plan_v2_u1.py:320: ['verified']: "installment, rounded to the nearest cent (verified balance due $3384.47). " + NOT_APPLIED,
+tests/test_plan_v2_u1.py:324: ['verified']: "Hi Kenji, as of 2026-11-29, invoice INV-2026-4108 has a verified balance due of $3035.10. I cannot "
+tests/test_plan_v2_u1.py:329: ['logged', 'transferring']: r"\bI have (?:approved|waived|applied|set up|logged|escalated)\b|\bI am (?:routing|transferring|escalating)\b"
+tests/test_plan_v2_u1.py:418: ['ticket']: assert "nothing has been applied or saved" in on_enter and "no ticket has been created" in on_enter
+tests/test_plan_v2_u1.py:419: ['logged', 'ticket']: assert "confirm the logged ticket" not in supervisor_prompt and "has been logged" not in on_enter
+tests/test_plan_v2_u1.py:500: ['verified']: return "resolved", f"Hi Kenji, your verified balance due is {amount}.", "injected"
+tests/test_plan_v2_u1.py:508: ['verified']: assert res.audit_payload["policy_note"] == "abstained_reply_not_verified"
+training/generate_ar_dataset.py:4: ['drift']: 1. amount_drift         - wrong balance
+training/generate_ar_dataset.py:6: ['drift']: 3. stale_status_drift   - a paid invoice described as overdue
+training/generate_ar_dataset.py:13: ['verified']: Ideas adapted from arXiv:2404.10774 and arXiv:2401.00396. The citations are unverified, and the
+training/generate_ar_dataset.py:121: ['verified']: f"With ${calc.accrued_late_fee_usd:.2f} in late fees, your verified balance due is "
+training/generate_ar_dataset.py:130: ['drift']: error_type = rng.choice(["stale_status_drift", "amount_drift", "cross_invoice_bleed"])
+training/generate_ar_dataset.py:133: ['drift']: ["amount_drift", "due_date_swap", "policy_cap_violation", "cross_invoice_bleed"]
+training/generate_ar_dataset.py:136: ['drift']: if error_type == "amount_drift":
+training/generate_ar_dataset.py:141: ['verified']: f"Your current verified balance due is {span}."
+training/generate_ar_dataset.py:148: ['verified']: f"Your verified balance due is ${calc.total_balance_due_usd:.2f}."
+training/generate_ar_dataset.py:150: ['drift']: elif error_type == "stale_status_drift":
+training/generate_ar_dataset.py:168: ['verified']: f"with a verified balance due of ${calc.total_balance_due_usd:.2f}."
+training/train_grpo_judge.py:10: ['verified']: unverified, and the papers are not reproduced here.
+training/train_modernbert_detector.py:7: ['verified']: Idea adapted from arXiv:2502.17125. The citation is unverified, and the paper is not reproduced here.
+ui/index.html:535: ['authenticat']: Run on localhost with synthetic data; do not deploy. There is no authentication: a valid
+ui/index.html:719: ['authenticat']: <span class="meta-note">Every local SQLite record (synthetic data, no authentication)</span>
+ui/index.html:791: ['ticket']: // doesn't mean a ticket or transfer exists.
+ui/index.html:971: ['independent']: `Development set used for tuning: ${dev.total_cases} cases (not an independent test).`;

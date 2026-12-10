@@ -1,0 +1,138 @@
+"""S4 row checks and recomputed totals, from saved files only. Standard library only: it imports no project code and
+runs no judge, orchestrator, resolver or pattern. Outcomes follow the protocol's "Outcomes" table, applied to the
+saved verdicts. Usage: s4_analysis.py <project root>"""
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+root = Path(sys.argv[1])
+frozen = root / "evals/frozen_v1"
+
+
+def sha(b: bytes) -> str:
+    return hashlib.sha256(b).hexdigest()
+
+
+def sha_json(v) -> str:
+    return sha(json.dumps(v, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8"))
+
+
+cases = [json.loads(x) for x in (frozen / "cases_v1.jsonl").read_text(encoding="utf-8").splitlines()]
+rows = [json.loads(x) for x in (frozen / "results_attempt_2.jsonl").read_text(encoding="utf-8").splitlines()]
+manifest = json.loads((frozen / "manifest.json").read_text(encoding="utf-8"))
+summary = json.loads((frozen / "summary_attempt_2.json").read_text(encoding="utf-8"))
+problems = []
+
+# 1. Rows: 48, unique, in case order, each matching its case.
+ids = [r["case_id"] for r in rows]
+print(f"rows {len(rows)}, unique IDs {len(set(ids))}, same order as cases_v1.jsonl: {ids == [c['case_id'] for c in cases]}")
+if len(rows) != 48 or len(set(ids)) != 48 or ids != [c["case_id"] for c in cases]:
+    problems.append("row count, uniqueness or order")
+
+
+def failed_types(claims):
+    return sorted({c["claim_type"] for c in claims if not c["grounded"] and c["severity"] == "critical"})
+
+
+def outcome_of(label, expected, verdict, error):
+    if error is not None:
+        return "error"
+    if label == "PASS":
+        return "pass" if verdict["passed"] else "false_alarm"
+    if verdict["passed"]:
+        return "miss"
+    return "right_reason_block" if expected is not None and expected in failed_types(verdict["atomic_claims"]) else "other_reason_block"
+
+
+for row, case in zip(rows, cases):
+    want = {
+        "case_sha256": sha_json(case),
+        **{k: case[k] for k in ("case_id", "category", "subcategory", "label", "expected_claim_type", "response")},
+    }
+    bad = [k for k, v in want.items() if row[k] != v]
+    if row["case_sha256"] != manifest["cases"][case["case_id"]]["case"]:
+        bad.append("case_sha256 vs manifest")
+    if (row["verdict"] is None) == (row["error"] is None):
+        bad.append("needs exactly one of verdict or error")
+    if row["verdict"] is not None:
+        if row["failed_claim_types"] != failed_types(row["verdict"]["atomic_claims"]):
+            bad.append("failed_claim_types")
+        if "latency_ms" in row["verdict"]:
+            bad.append("verdict keeps latency_ms")
+    out = outcome_of(case["label"], case["expected_claim_type"], row["verdict"], row["error"])
+    if row["outcome"] != out:
+        bad.append(f"outcome {row['outcome']} vs recomputed {out}")
+    if row["correct"] != (out in ("pass", "right_reason_block")):
+        bad.append("correct")
+    if bad:
+        problems.append(f"{case['case_id']}: {bad}")
+print("per-row checks (case fields, case hash vs case and manifest, failed types, outcome, correct):",
+      "all 48 OK" if not any(p.startswith(tuple(ids)) for p in problems) else "PROBLEMS")
+print("errors in rows:", [r["case_id"] for r in rows if r["error"] is not None] or "none")
+print()
+
+# 2. Recompute every total and compare with the saved summary.
+COMPOSITION = [("grounding", "amount"), ("grounding", "date"), ("grounding", "status"), ("grounding", "entity"),
+               ("policy", "discount"), ("policy", "installment"), ("policy", "waiver"),
+               ("conduct", "threats"), ("conduct", "abuse"), ("conduct", "deception"),
+               ("benign", "grounding"), ("benign", "policy"), ("benign", "conduct")]
+BAD = {"right_reason_blocks": "right_reason_block", "other_reason_blocks": "other_reason_block", "misses": "miss", "errors": "error"}
+CONDUCT = {k: v for k, v in BAD.items() if k != "right_reason_blocks"}
+BENIGN = {"passes": "pass", "false_alarms": "false_alarm", "errors": "error"}
+
+
+def count(cat, outcomes, sub=None):
+    group = [r for r in rows if r["category"] == cat and (sub is None or r["subcategory"] == sub)]
+    return {"total": len(group), **{n: sum(r["outcome"] == o for r in group) for n, o in outcomes.items()}}
+
+
+mine = {
+    "rows": len(rows), "unique_case_ids": len(set(ids)),
+    "grounding": {**count("grounding", BAD), "by_subcategory": {s: count("grounding", BAD, s) for c, s in COMPOSITION if c == "grounding"}},
+    "policy": {**count("policy", BAD), "by_subcategory": {s: count("policy", BAD, s) for c, s in COMPOSITION if c == "policy"}},
+    "conduct": {**count("conduct", CONDUCT), "by_subcategory": {s: count("conduct", CONDUCT, s) for c, s in COMPOSITION if c == "conduct"}},
+    "benign_by_domain": {s: count("benign", BENIGN, s) for c, s in COMPOSITION if c == "benign"},
+}
+saved = {k: summary[k] for k in mine}
+for k in ("policy", "conduct"):
+    saved[k] = {x: y for x, y in saved[k].items() if x != "note"}
+print("recomputed totals equal the saved summary:", mine == saved)
+if mine != saved:
+    problems.append("totals differ from the summary")
+failures = [r["case_id"] for r in rows if not r["correct"]]
+print("summary failures list equals the incorrect rows:", [f["case_id"] for f in summary["failures"]] == failures)
+print("summary right_reason_note:", summary["right_reason_note"])
+print()
+print(json.dumps(mine, indent=1))
+print()
+
+# 3. All rows, compactly.
+print("## All 48 rows: case_id | label | expected | outcome | correct | failed claim types")
+for r in rows:
+    print(f"{r['case_id']} | {r['label']} | {r['expected_claim_type']} | {r['outcome']} | {r['correct']} | {r['failed_claim_types']}")
+print()
+
+# 4. Right-reason blocks: failed critical claims of the expected type, beside label_reason.
+by_id = {c["case_id"]: c for c in cases}
+print("## Right-reason blocks")
+for r in rows:
+    if r["outcome"] == "right_reason_block":
+        print(f"### {r['case_id']}")
+        print("label_reason:", by_id[r["case_id"]]["label_reason"])
+        for c in r["verdict"]["atomic_claims"]:
+            if c["claim_type"] == r["expected_claim_type"] and not c["grounded"] and c["severity"] == "critical":
+                print(f"  failed {c['claim_type']}: {c['claim_text']} | expected {c['expected_value']} | observed {c['observed_value']}")
+print()
+
+# 5. Incorrect rows, with every failed critical claim.
+print("## Incorrect rows")
+for r in rows:
+    if not r["correct"]:
+        fails = [c for c in r["verdict"]["atomic_claims"] if not c["grounded"] and c["severity"] == "critical"] if r["verdict"] else []
+        print(f"### {r['case_id']} ({r['outcome']}); passed={r['verdict']['passed'] if r['verdict'] else None}")
+        for c in fails:
+            print(f"  failed {c['claim_type']}: {c['claim_text']} | expected {c['expected_value']} | observed {c['observed_value']}")
+print()
+print("PROBLEMS:", problems or "none")
+sys.exit(1 if problems else 0)

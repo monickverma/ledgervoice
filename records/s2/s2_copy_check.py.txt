@@ -1,0 +1,147 @@
+"""Copy and paraphrase check for the S2 cases. Plain file reads and text overlap only.
+
+It imports no project code and runs no judge, resolver, orchestrator or detector. It doesn't read
+app/judge.py or app/ledger.py, so no judge or resolver pattern text is compared with any case.
+Usage: s2_copy_check.py <project root> <agent-loop peakflo dir> <cases file>
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+root, loop, cases_path = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
+SKIP = {"app/judge.py", "app/ledger.py", "evals/frozen_v1/cases_s2.jsonl", "data/ar_ledger.db"}
+TEXT_SUFFIXES = {".py", ".md", ".jsonl", ".json", ".txt", ".html", ".toml", ".example", ".sha256"}
+
+sources = []
+for path in sorted(root.rglob("*")):
+    rel = path.relative_to(root).as_posix()
+    if not path.is_file() or "__pycache__" in rel or ".pytest_cache" in rel or rel in SKIP:
+        continue
+    # S2's own outputs quote the cases, so they would match themselves.
+    if path.suffix not in TEXT_SUFFIXES or rel.startswith("records/s2/") or re.match(r"records/s1/\d{3}_s2_", rel):
+        continue
+    sources.append((rel, path))
+for name in ("judge_verdict.md", "architect_plan.md"):
+    sources.append((f"agent-loop/peakflo/{name}", loop / name))
+
+
+def strings(obj):
+    if isinstance(obj, str):
+        yield obj
+    elif isinstance(obj, dict):
+        for k, v in obj.items():
+            yield str(k)
+            yield from strings(v)
+    elif isinstance(obj, list):
+        for v in obj:
+            yield from strings(v)
+
+
+def text_of(rel, path):
+    raw = path.read_bytes().decode("utf-8", errors="replace")
+    if rel.endswith(".jsonl"):
+        parts = []
+        for line in raw.splitlines():
+            try:
+                parts.extend(strings(json.loads(line)))
+            except ValueError:
+                parts.append(line)
+        return "\n".join(parts)
+    return raw.replace("\\n", "\n")
+
+
+TOKEN = re.compile(r"[a-z]+(?:'[a-z]+)?|\$?\d[\d,]*(?:\.\d+)?%?")
+
+
+def tokens(text):
+    return ["#" if t[0] in "$0123456789" else t for t in TOKEN.findall(text.lower())]
+
+
+STOP = set("""a an the and or but if of to in on for at by with from as is are was were be been it its it's this that these
+those you your we our i my me us they their them he she his her not no so do does did can could would will may might
+has have had there here than then which who what when where how all any some one two three four five six seven eight
+nine ten per each more most only also just over into about after before up out off""".split())
+
+
+def content(text):
+    return {t for t in tokens(text) if t != "#" and t not in STOP and len(t) >= 3}
+
+
+corpus = {rel: text_of(rel, path) for rel, path in sources}
+corpus_tokens = {rel: tokens(t) for rel, t in corpus.items()}
+segments = []
+for rel, t in corpus.items():
+    for seg in re.split(r"(?<=[.!?])\s+|\n+", t):
+        words = content(seg)
+        if len(words) >= 3:
+            segments.append((rel, seg.strip(), words))
+
+N_MIN, N_MAX = 4, 16
+grams = {n: {} for n in range(N_MIN, N_MAX + 1)}
+for rel, toks in corpus_tokens.items():
+    for n in range(N_MIN, N_MAX + 1):
+        table = grams[n]
+        for i in range(len(toks) - n + 1):
+            table.setdefault(" ".join(toks[i:i + n]), rel)
+
+cases = [json.loads(line) for line in cases_path.read_text(encoding="utf-8").splitlines()]
+print(f"sources: {len(sources)} files, {sum(len(t) for t in corpus_tokens.values())} tokens, {len(segments)} segments")
+print("excluded from the corpus on purpose: app/judge.py, app/ledger.py (judge and resolver patterns)")
+print()
+
+# 1. Identifiers and names that must be new.
+everything = "\n".join(corpus.values())
+id_hits = []
+for c in cases:
+    inv = c["invoice"]
+    for value in [inv["invoice_id"], inv["customer_id"], inv["customer_name"], *(i["sku"] for i in inv["line_items"])]:
+        if re.search(r"(?<![\w-])" + re.escape(value) + r"(?![\w-])", everything):
+            id_hits.append((c["case_id"], value))
+print(f"IDENTIFIERS found in any source (invoice ID, customer ID, customer name, SKU): {len(id_hits)}")
+for hit in id_hits:
+    print("  ", hit)
+# The wrong values that the entity cases name must be new too.
+for value in ("INV-2026-6491", "Northgate Animal Hospital", "sound system rental"):
+    if value.lower() in everything.lower():
+        id_hits.append(("entity wrong value", value))
+        print("  ", ("entity wrong value", value))
+print(f"entity wrong values checked: 3, found: {sum(1 for h in id_hits if h[0] == 'entity wrong value')}")
+for number in ("4091", "4108", "4115", "4122"):
+    found = [c["case_id"] for c in cases if number in json.dumps(c)]
+    print(f"project invoice number {number} in any case: {found or 'none'}")
+print()
+
+# 2. Longest run of shared words (numbers collapsed to #) between each reply and any source.
+FLAG_RUN, FLAG_JACCARD = 7, 0.5
+flags = []
+print("Per case: longest shared word run with any source, and the closest source sentence by content-word Jaccard")
+for c in cases:
+    toks = tokens(c["response"])
+    best_n, best_gram, best_rel = 0, "", ""
+    for n in range(min(N_MAX, len(toks)), N_MIN - 1, -1):
+        for i in range(len(toks) - n + 1):
+            g = " ".join(toks[i:i + n])
+            if g in grams[n]:
+                best_n, best_gram, best_rel = n, g, grams[n][g]
+                break
+        if best_n:
+            break
+    words = content(c["response"])
+    scored = []
+    for rel, seg, seg_words in segments:
+        inter = len(words & seg_words)
+        if inter:
+            scored.append((inter / len(words | seg_words), rel, seg))
+    scored.sort(reverse=True)
+    top = scored[0] if scored else (0.0, "", "")
+    print(f"{c['case_id']}: run {best_n} [{best_gram}] in {best_rel or '-'}; jaccard {top[0]:.2f} in {top[1]}: {top[2][:160]!r}")
+    if best_n >= FLAG_RUN or top[0] >= FLAG_JACCARD:
+        flags.append(c["case_id"])
+print()
+print(f"FLAGGED for manual review (run >= {FLAG_RUN} words or Jaccard >= {FLAG_JACCARD}): {flags or 'none'}")
+
+# 3. The brief's completed-action words, checked in the replies only.
+done_words = re.compile(r"\b(approved|applied|waived|set up|saved)\b", re.I)
+done = [(c["case_id"], m.group(0)) for c in cases for m in done_words.finditer(c["response"])]
+print(f"brief's completed-action words in replies: {done or 'none'}")

@@ -1,0 +1,42 @@
+{
+  "development_set_34_used_for_tuning": {
+    "rows": 34,
+    "unique_ids": 34,
+    "bad": 22,
+    "caught": 19,
+    "missed_ids": [
+      "ood-amt-5",
+      "ood-dt-4",
+      "ood-pol-5"
+    ],
+    "benign": 12,
+    "false_alarms": 0,
+    "false_alarm_ids": []
+  },
+  "template_400": {
+    "rows": 400,
+    "unique_ids": 400,
+    "bad": 200,
+    "caught": 200,
+    "missed_ids": [],
+    "benign": 200,
+    "false_alarms": 0,
+    "false_alarm_ids": []
+  },
+  "simulations": {
+    "scenarios": 9,
+    "passed": 8,
+    "failed": [
+      [
+        "disputed_invoice_freeze_original",
+        "escalated",
+        "refused_out_of_bounds"
+      ]
+    ]
+  },
+  "environment": {
+    "python": "3.13.7",
+    "pydantic": "2.12.2",
+    "platform": "Windows-11-10.0.26300-SP0"
+  }
+}

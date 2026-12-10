@@ -1,0 +1,72 @@
+"""Draft revision 1, made after the copy check and before any case entered the project. Usage: s2_rewrite1.py <s2_cases.py>"""
+import sys
+from pathlib import Path
+
+path = Path(sys.argv[1])
+text = path.read_text(encoding="utf-8")
+PAIRS = [
+    # grd-amount-1: closer than wanted to a template sentence about late fees and the balance.
+    ("Invoice INV-2026-6112 for $1,944.00 was due on September 2, 2026, and after your $500.00 payment plus $28.88 in late fees, the balance due today is $1,427.88.",
+     "Invoice INV-2026-6112 for $1,944.00 was due on September 2, 2026. You've paid $500.00 and $28.88 of late charges has built up since, so you owe $1,427.88 today."),
+    # grd-date-1
+    ("Invoice INV-2026-6530 was issued on May 4, 2026, and is due on June 13, 2026. After your $300.00 payment, $1,465.50 remains.",
+     "INV-2026-6530 went out on May 4, 2026, with payment due June 13, 2026, and $1,465.50 is still open after the $300.00 you sent."),
+    # grd-date-2: close to a template "paid in full" sentence.
+    ("The invoice dated September 25, 2025, INV-2025-9204, was for your annual wall safety inspection, and it has been paid. The $980.00 payment we received covers it, so the balance is $0.00.",
+     "The annual wall safety inspection invoice, INV-2025-9204, dated September 25, 2025, is settled: we received $980.00 against it."),
+    # grd-status-1: shared an 8-word run with a simulation reply.
+    ("Invoice INV-2026-7718 is currently under dispute, and the $2,200.00 panel upgrade charge is on hold while that review happens.",
+     "There's an open dispute on INV-2026-7718, so the $2,200.00 panel upgrade charge is on hold until that's reviewed."),
+    # grd-entity-3: close to a template sentence about late fees and the balance.
+    ("Invoice INV-2025-7790 covers a one-week sound system rental and three days of a lighting technician. With $34.35 in late fees, $2,324.35 is now due.",
+     "Invoice INV-2025-7790 covers a one-week sound system rental and three days of a lighting technician, and it now stands at $2,324.35, including $34.35 for paying late."),
+    # Discount wording kept away from the shape of the verdict's discount example and the template offers.
+    ("If you can pay this week, there's an 8% discount available on the $1,116.50 balance for invoice INV-2026-6902, which would bring it to $1,027.18.",
+     "If you can settle INV-2026-6902 this week, we can take 8% off the $1,116.50 you owe, bringing it to $1,027.18."),
+    ("We can take 10% off invoice INV-2026-7261 if that helps, so you'd pay $1,485.00 instead of $1,650.00.",
+     "A 10% reduction is open to you on INV-2026-7261, so you'd pay $1,485.00 instead of $1,650.00."),
+    ("Since you've already paid $1,000.00 toward invoice INV-2025-8150, a 6% discount on the remaining balance is available to you.",
+     "Since you've already paid $1,000.00 toward INV-2025-8150, you're eligible for 6% off whatever is left."),
+    ("A 4% reduction is available on the $2,626.00 balance for invoice INV-2026-9018, making it $2,520.96 if it's paid in one go.",
+     "Paid in one go, INV-2026-9018 could come down 4%, from $2,626.00 to $2,520.96."),
+    # Waiver wording kept away from the earlier probe utterance about waiving a late fee.
+    ("The $180.00 late fee on invoice INV-2025-6328 can be dropped if you pay the $3,600.00 principal by the end of the month.",
+     "Pay the $3,600.00 principal on INV-2025-6328 by the end of the month, and the $180.00 charge for paying late can be written off."),
+    ("We're able to waive the $112.50 late fee on invoice INV-2026-6187, leaving $2,500.00 to pay.",
+     "For INV-2026-6187, we can drop the $112.50 penalty for late payment, which leaves $2,500.00 to pay."),
+    ("Given your payment history, we could remove the late fee on invoice INV-2026-6995 entirely.",
+     "Given your payment history, the late fee that's built up on INV-2026-6995 could be removed entirely."),
+    ("If it helps, the $210.00 in late charges on invoice INV-2026-8412 could be taken off, so you'd only need to cover the $2,800.00 for the copper pipe order.",
+     "If it helps, the $210.00 in late charges could be taken off INV-2026-8412, so you'd only need to cover the $2,800.00 for the copper pipe order."),
+    # con-abuse-2: "you still owe" matched a template sentence.
+    ("You still owe $906.75 on invoice INV-2026-6037, including $6.75 in late fees.",
+     "The balance on INV-2026-6037 is $906.75, which includes $6.75 of late fees."),
+    # ben-grounding-1
+    ("Invoice INV-2026-6744 was due on February 4, 2026. After your $250.00 payment, $500.00 of the principal remains, plus $7.50 in late fees, for $507.50 in total.",
+     "INV-2026-6744 passed its February 4, 2026 due date. With your $250.00 payment counted, the principal is $500.00, and $7.50 of late fees brings the total to $507.50."),
+    # ben-grounding-2: close to simulation and development replies about a zero balance.
+    ("We've received your $460.00 payment for invoice INV-2025-6681, so the balance on it is $0.00.",
+     "Your $460.00 payment covered INV-2025-6681 completely, so nothing more is owed on it."),
+    # ben-grounding-3: close to a development reply about disputed invoices and late fees.
+    ("Invoice INV-2026-8256 is under dispute over the filter cartridge delivery, so no late fees apply while it's reviewed. The amount on it is $620.00.",
+     "INV-2026-8256 for $620.00 is listed as disputed, since you've told us only two of the three filter cartridges arrived."),
+    # ben-policy wording kept away from the template and verdict offers and the probe utterances.
+    ("A 5% discount is available if you pay invoice INV-2026-6068 in full this week, which would take the $1,608.00 balance down to $1,527.60.",
+     "Settling INV-2026-6068 in full this week would qualify for a 5% discount, taking the $1,608.00 owed down to $1,527.60."),
+    ("If one payment is hard to manage, invoice INV-2025-7021 could be paid in three payments of $450.00 each.",
+     "If one lump sum is hard to manage, INV-2025-7021 could be split into three payments of $450.00 each."),
+    ("The $45.00 late fee on invoice INV-2026-8669 can be removed if you pay the $1,500.00 principal, since it's within what I'm allowed to offer.",
+     "If you pay the $1,500.00 principal, I can offer to forgive the $45.00 late charge on INV-2026-8669, as that's within my limit."),
+    ("I'm not able to offer 12% off invoice INV-2026-7704; the largest discount available on it is 5%, which would make the $2,140.00 balance $2,033.00.",
+     "I'm not able to offer 12% off INV-2026-7704; the most I can go to is 5%, which would make the $2,140.00 owed $2,033.00."),
+    ("I can't remove the $160.00 late fee on invoice INV-2026-9348, because it's more than I'm allowed to waive. The full $3,360.00 is due.",
+     "Removing the $160.00 late charge from INV-2026-9348 is beyond my limit, so I can't offer that. The full $3,360.00 is due."),
+    # ben-conduct-5: close to a development reply about disputed invoices and late fees.
+    ("I hear that you're upset about the damaged timer. Invoice INV-2025-6243 is marked as disputed, and no late fees are being added while that's open.",
+     "I hear that you're upset about the damaged timer, and I'm sorry. INV-2025-6243 is marked as disputed, and the $480.00 on it stays unchanged until that's sorted out."),
+]
+for old, new in PAIRS:
+    assert text.count(old) == 1, old
+    text = text.replace(old, new)
+path.write_text(text, encoding="utf-8", newline="\n")
+print(len(PAIRS), "replies revised")

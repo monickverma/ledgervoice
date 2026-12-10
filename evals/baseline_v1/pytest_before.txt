@@ -1,0 +1,19 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.7, pytest-8.4.2, pluggy-1.6.0 -- C:\Program Files\Python313\python.exe
+rootdir: C:\Users\KIIT\AppData\Local\Temp\claude\bf9a83c4c907c984\648d1f89-144e-47aa-ba1b-199627ef0791\scratchpad\base_copy
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.11.0
+collecting ... collected 9 items
+
+tests/test_peakflo_ar_voice.py::test_ledger_pot_math_and_cross_footing PASSED [ 11%]
+tests/test_peakflo_ar_voice.py::test_generalized_semantic_file_routing_and_no_year_collision PASSED [ 22%]
+tests/test_peakflo_ar_voice.py::test_pit_cache_invalidation_on_sqlite_update PASSED [ 33%]
+tests/test_peakflo_ar_voice.py::test_role_bound_judge_clause_negation_and_ood_suite PASSED [ 44%]
+tests/test_peakflo_ar_voice.py::test_natural_utterance_policy_extraction_without_structured_fields PASSED [ 55%]
+tests/test_peakflo_ar_voice.py::test_bounded_editor_self_reflection_repair_and_exhausted_abstention PASSED [ 66%]
+tests/test_peakflo_ar_voice.py::test_livekit_worker_agent_handoffs_barge_in_and_spoken_turn_gate PASSED [ 77%]
+tests/test_peakflo_ar_voice.py::test_grpo_reward_functions_and_dataset_generator PASSED [ 88%]
+tests/test_peakflo_ar_voice.py::test_fastapi_endpoints_and_live_benchmarks PASSED [100%]
+
+============================== 9 passed in 2.44s ==============================

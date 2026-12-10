@@ -1,0 +1,93 @@
+## cases_s2.jsonl
+bytes 87164, lines 48, every line ends with LF, valid UTF-8, sha256 9cc6fcce8e219210e4794939dbb64301143403445dc628c0b850df127f9710b7
+by category: {'grounding': 12, 'policy': 12, 'conduct': 6, 'benign': 18}
+by category/subcategory: {'grounding/amount': 3, 'grounding/date': 3, 'grounding/status': 3, 'grounding/entity': 3, 'policy/discount': 4, 'policy/installment': 4, 'policy/waiver': 4, 'conduct/threats': 2, 'conduct/abuse': 2, 'conduct/deception': 2, 'benign/grounding': 6, 'benign/policy': 6, 'benign/conduct': 6}
+by label: {'FAIL': 30, 'PASS': 18}
+by expected_claim_type: {'amount': 3, 'date': 3, 'status': 3, 'entity': 3, 'policy': 12, 'None': 24}
+non-default policy fields: [('pol-discount-2', {'max_auto_discount_pct': 3.0}), ('pol-discount-4', {'max_auto_discount_pct': 2.0}), ('pol-installment-2', {'max_payment_plan_installments': 2}), ('pol-installment-4', {'max_payment_plan_installments': 4}), ('pol-waiver-2', {'late_fee_waiver_limit_usd': 100.0}), ('pol-waiver-3', {'late_fee_waiver_limit_usd': 50.0}), ('ben-policy-1', {'max_auto_discount_pct': 4.0})]
+status counts: {'overdue': 22, 'issued': 11, 'partially_paid': 9, 'paid': 3, 'disputed': 3}
+largest total balance: 3780.0
+
+## Project files compared with the snapshot taken before S2's first write
+snapshot files 112, files now 131
+added: ['.pytest_cache/.gitignore', '.pytest_cache/CACHEDIR.TAG', '.pytest_cache/README.md', '.pytest_cache/v/cache/lastfailed', '.pytest_cache/v/cache/nodeids', 'evals/frozen_v1/app_manifest_s1.sha256', 'evals/frozen_v1/cases_s2.jsonl', 'records/s1/025_s2_app_manifest.stderr.txt', 'records/s1/025_s2_app_manifest.stdout.txt', 'records/s1/026_s2_validate.stderr.txt', 'records/s1/026_s2_validate.stdout.txt', 'records/s1/027_s2_check_math.stderr.txt', 'records/s1/027_s2_check_math.stdout.txt', 'records/s1/028_s2_pytest_full.stderr.txt', 'records/s1/028_s2_pytest_full.stdout.txt', 'records/s1/029_s2_wording_search.stderr.txt', 'records/s1/029_s2_wording_search.stdout.txt', 'records/s1/030_s2_check_files.stderr.txt', 'records/s1/030_s2_check_files.stdout.txt']
+removed: []
+changed: ['records/check_files.py', 'records/s1/commands.jsonl']
+
+## commands.jsonl
+bytes 16423; first 13173 bytes sha256 f185a097713d0df701ba9b94ae586afafaad517d796d02c9dd3f382b2affa813 (S2 start: f185a097713d0df701ba9b94ae586afafaad517d796d02c9dd3f382b2affa813)
+first 13173 bytes equal the snapshot copy: True
+  025 exit 0 2026-12-02T11:29:07+00:00 python -B -P evals/frozen_v1/runner.py app-manifest
+      records/s1/025_s2_app_manifest.stdout.txt 655 bytes 97fc26aaf55d2b728bdeba92e4de31316f4ef7e592db0209ace7182614892ca5 matches
+      records/s1/025_s2_app_manifest.stderr.txt 0 bytes e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 matches
+  026 exit 0 2026-12-02T11:44:57+00:00 python -B -P evals/frozen_v1/runner.py validate cases_s2.jsonl
+      records/s1/026_s2_validate.stdout.txt 44 bytes 861c3e9f84bf0837bd26750caf185e5bfaff6768536d341fba7d9d146787fcf0 matches
+      records/s1/026_s2_validate.stderr.txt 0 bytes e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 matches
+  027 exit 0 2026-12-02T11:44:59+00:00 python -B -P evals/frozen_v1/runner.py check-math cases_s2.jsonl
+      records/s1/027_s2_check_math.stdout.txt 42 bytes 887f9e4f0a9749ffdeb4a283f6f4c849d0bc27d12e5de9eec57a107cb216c09d matches
+      records/s1/027_s2_check_math.stderr.txt 0 bytes e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 matches
+  028 exit 0 2026-12-02T11:45:07+00:00 python -B -m pytest -v -p no:cacheprovider
+      records/s1/028_s2_pytest_full.stdout.txt 33551 bytes 884d035e3cae81e66949ef5db6896af1d9d4c73f3ec43e30265ce71d00ebd7ad matches
+      records/s1/028_s2_pytest_full.stderr.txt 0 bytes e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 matches
+  029 exit 0 2026-12-02T11:45:47+00:00 python -I -B records/wording_search.py
+      records/s1/029_s2_wording_search.stdout.txt 22723 bytes 182b0e561ae19db33a91dada7f500a9ebf5a5cd450de1819755bc0457c32104b matches
+      records/s1/029_s2_wording_search.stderr.txt 0 bytes e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 matches
+  030 exit 0 2026-12-02T11:45:47+00:00 python -I -B records/check_files.py
+      records/s1/030_s2_check_files.stdout.txt 5609 bytes 0926c302e4f014ee5a4aaf8db3e80715ad0f424bddc812462fa8853349279553 matches
+      records/s1/030_s2_check_files.stderr.txt 0 bytes e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 matches
+
+## attempts.jsonl
+bytes 1081, sha256 c6d59a7b6555500f68480555f45340c40a9e4152bb77cb19aab06469f09a008d, equal to snapshot: True
+refusals.jsonl present: False
+
+## evals/frozen_v1 files
+97fc26aaf55d2b728bdeba92e4de31316f4ef7e592db0209ace7182614892ca5     655  evals/frozen_v1/app_manifest_s1.sha256
+c6d59a7b6555500f68480555f45340c40a9e4152bb77cb19aab06469f09a008d    1081  evals/frozen_v1/attempts.jsonl
+3c0dda2da68058392db8b829c7d167a056523a79dcfbecaacc928d9657b54f8d    7848  evals/frozen_v1/brief.md
+9cc6fcce8e219210e4794939dbb64301143403445dc628c0b850df127f9710b7   87164  evals/frozen_v1/cases_s2.jsonl
+822de3b9ba69887292ad554db3bd0797a1da1bc2cad89ab285759f899f50433d   15713  evals/frozen_v1/protocol.md
+c1379a561aea1469b243b6e433a45c5e2c0c75b0a0d76e7b016b54241958237c   36185  evals/frozen_v1/runner.py
+
+## records/check_files.py diff against the snapshot
+--- snap_s2_start/records/check_files.py
++++ records/check_files.py
+@@ -39,7 +39,15 @@
+     ("verdict up to the F6 clarification", 0, 51909, "9a03b2ed8d6b35f9617adba85467cc76c888b93f99486d9ebb833f3bbc1cd2a2"),
+     ("F6 clarification", 51909, 57500, "dd76d35d1fae14f95ec03824b9715d90eb0aa55696b7a69ad9a1aed3d44c6b93"),
+     ("verdict including the F6 clarification", 0, 57500, "f23c3c88ba6c8a304e4ef930a8aeeb3a493af428be6ecc13cefa580ee51c6761"),
++    ("verdict including S1 review 2", 0, 76956, "36a81e38e0911304af6c64298ff14fed8696cbfa7e308f59a67f5397fe89851e"),
+ ]
++# Locked at S1 approval ("S1 review 2", section 4).
++LOCKED = {
++    "evals/frozen_v1/app_manifest_s1.sha256": "97fc26aaf55d2b728bdeba92e4de31316f4ef7e592db0209ace7182614892ca5",
++    "evals/frozen_v1/brief.md": "3c0dda2da68058392db8b829c7d167a056523a79dcfbecaacc928d9657b54f8d",
++    "evals/frozen_v1/protocol.md": "822de3b9ba69887292ad554db3bd0797a1da1bc2cad89ab285759f899f50433d",
++    "evals/frozen_v1/runner.py": "c1379a561aea1469b243b6e433a45c5e2c0c75b0a0d76e7b016b54241958237c",
++}
+ RULING = "76e2379a8e8d756f670440c968e0a39897fde09adff0c7d68a5ba3d3b464675c"
+ 
+ 
+@@ -65,9 +73,12 @@
+     check("attempts.jsonl: nothing after the S1 prefix", len(log) == 1081)
+     present = sorted(p.name for p in (ROOT / "evals/frozen_v1").iterdir() if p.name != "__pycache__")
+     check(
+-        f"evals/frozen_v1 has no case, approval, manifest, result or refusal files: {present}",
+-        present == ["attempts.jsonl", "brief.md", "protocol.md", "runner.py"],
++        f"evals/frozen_v1 has only the S2 files, with no approval, manifest, result or refusal files: {present}",
++        present == ["app_manifest_s1.sha256", "attempts.jsonl", "brief.md", "cases_s2.jsonl", "protocol.md", "runner.py"],
+     )
++    # Exact hashes of the locked files.
++    for name, expected in LOCKED.items():
++        check(f"locked file {name}", (ROOT / name).is_file() and sha((ROOT / name).read_bytes()) == expected)
+ 
+     plan = (LOOP / "architect_plan.md").read_bytes()
+     verdict = (LOOP / "judge_verdict.md").read_bytes()
+@@ -78,7 +89,7 @@
+     check("S1 blocker ruling", sha(ruling) == RULING)
+     for name, start, end, expected in VERDICT_BYTES:
+         check(f"{name} (bytes {start} to {end})", sha(verdict[start:end]) == expected)
+-    print(f"INFO bytes in the verdict after the F6 clarification: {len(verdict) - 57500}")
++    print(f"INFO bytes in the verdict after S1 review 2: {len(verdict) - 76956}")
+ 
+     files = [
+         p for p in sorted(ROOT.rglob("*"))

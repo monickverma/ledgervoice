@@ -1,0 +1,210 @@
+"""Copy the S5 evidence into records/s5/ and write records/s5/S5_REPORT.md. Every file is created exclusively.
+Standard library only. Usage: make_s5_report.py <project root> <scratchpad> <judge_verdict.md>"""
+import hashlib
+import sys
+from pathlib import Path
+
+root, scratch, verdict_path = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
+out = root / "records/s5"
+out.mkdir(exist_ok=False)
+NL = "\n"
+
+
+def sha(b: bytes) -> str:
+    return hashlib.sha256(b).hexdigest()
+
+
+v = verdict_path.read_bytes()
+assert len(v) == 130776 and sha(v) == "9df15d747f2fa733ad3b6cc1167584c3cb98716263f40f6f306013f1dfb030d3"
+review = v[110692:130776].decode("utf-8")
+a = review.index("**Correction A (report section 7).**")
+end_marker = "Neither correction changes any outcome or total."
+b = review.index(end_marker) + len(end_marker)
+corrections = review[a:b]
+assert corrections.count("**Correction B (report section 8).**") == 1
+
+EVIDENCE = [
+    ("s5_step0_verdict.py", "checked the three verdict hashes and printed the S4 review"),
+    ("s5_step1_start.py", "Step 1: start-state check, then a scratch snapshot"),
+    ("s5_step1_start.out", "its output"),
+    ("s5_step2_readme.py", "Step 2: the README changes, taken from the verdict's bytes"),
+    ("s5_step2_readme.out", "its output, including the removed block"),
+    ("s5_readme.diff", "README diff against the step-1 snapshot"),
+    ("s5_check_files.py", "Step 3: the check_files.py changes"),
+    ("s5_check_files.out", "its output"),
+    ("s5_check_files.diff", "check_files.py diff against the step-1 snapshot"),
+    ("s5_compare.py", "benchmark comparison, wording-search difference and scope comparison"),
+    ("s5_compare.out", "its output"),
+    ("make_s5_report.py", "wrote records/s5/ (this report and its evidence)"),
+]
+rows_md = []
+for src, what in EVIDENCE:
+    data = (scratch / src).read_bytes()
+    with (out / (src + ".txt")).open("xb") as f:
+        f.write(data)
+    rows_md.append(f"| `records/s5/{src}.txt` | {len(data)} | `{sha(data)}` | {what} |")
+
+step1 = (scratch / "s5_step1_start.out").read_text(encoding="utf-8").rstrip("\n")
+readme_diff = (scratch / "s5_readme.diff").read_text(encoding="utf-8")
+cf_diff = (scratch / "s5_check_files.diff").read_text(encoding="utf-8")
+compare = (scratch / "s5_compare.out").read_text(encoding="utf-8")
+
+
+def part(text: str, start: str, end: str | None) -> str:
+    body = text[text.index(start) + len(start):]
+    return (body[: body.index(end)] if end else body).rstrip("\n")
+
+
+bench = part(compare, "## Benchmark output (045) against the README figures\n", "\n## Wording search")
+wording = part(compare, "## Wording search: 046 against S4's 042\n", "\n## Project files")
+scope = part(compare, "## Project files compared with the snapshot taken in step 1\n", "\nPROBLEMS:")
+readme = (root / "README.md").read_bytes()
+
+REPORT = f"""# Peakflo S5 report: README updated with the Judge's exact wording, checks passed
+
+**Status:** S5 is done and I've stopped. The README now has the "S4 review" section 5 replacement and the two
+Limits additions, copied from the verdict by script. `records/check_files.py` has the step-3 changes. The suite,
+benchmarks, wording search and `check_files.py` each ran once through the recorder and exited 0, and every
+benchmark figure matches the README.
+
+**Not done:**
+- No runner command of any kind ran in S5.
+- I didn't change the UI, `app/`, tests, `data/`, `evals/` (including `frozen_v1/` and `baseline_v1/`) or
+  `training/`, and I created no `docs/` folder.
+- No application file, message outside this review, push or upload.
+- The README must not be shared until the Judge approves S5.
+
+README.md is now {len(readme)} bytes, SHA-256 `{sha(readme)}`.
+
+## 1. Start state (step 1)
+
+The verdict was 130776 bytes, `9df15d74…`. Its first 110692 bytes hash to `66eb0e0a…`, and the S4 review
+(bytes 110692-130776) to `c2fe44d2…`. Output of `s5_step1_start.py`:
+
+```
+{step1}
+```
+
+## 2. README (step 2)
+
+**Sources:** the replacement block is the bytes between the section-5 `````markdown` fence and its closing
+fence. The two Limits additions are the two backtick-quoted lines in section 5. All three were sliced from the
+verdict by `s5_step2_readme.py` and not retyped.
+
+**What changed:**
+- The script replaced everything from `### Frozen cases: no results` through
+  `The log is [attempts.jsonl](evals/frozen_v1/attempts.jsonl).`
+- It added the "Known judge misses" bullet as that list's last bullet.
+- It added the "Accurate amounts can be rejected." paragraph directly after "**There are no conduct checks.** …
+  both pass."
+- Nothing else changed.
+
+**Sentences removed because results now exist:** both were inside the replaced range, and I found no other
+README sentence that is untrue only because results exist.
+- the heading `### Frozen cases: no results` (old line 71)
+- "There are no frozen-case results." (old line 73)
+
+**The rest of the removed range was replaced by the Judge's block:**
+- The brief/protocol sentence (old lines 73-75) and the attempt-1 statement (old line 77) appear again,
+  reflowed, inside it.
+- "The log is [attempts.jsonl](…)." (old line 79) is replaced by the block's sentence that links the results,
+  summary and log.
+
+Full diff:
+
+```diff
+{readme_diff}```
+
+## 3. `records/check_files.py` diff (step 3)
+
+```diff
+{cf_diff}```
+
+## 4. Commands (step 4) and the scope comparison
+
+Folder: `C:\\Users\\KIIT\\japan-internships\\projects\\peakflo-ar-voice`. Each was run once as
+`python -I -B records/record_command.py <label> …`, and each exited 0 with empty stderr. The listing below shows
+each command's number, exit code and UTC start, then its outputs with their bytes, SHA-256 and whether they
+match the logged hash.
+
+```
+{scope}
+```
+
+- **Files:** compared with the 208-file S4 list (the step-1 snapshot), nothing was removed. The only changed
+  files are `README.md`, `records/check_files.py` and `records/s1/commands.jsonl`, and `commands.jsonl` only had
+  lines appended. The only added files are outputs 044-047. `records/s5/` was written after this comparison.
+  `frozen_v1/` and `data/` are unchanged.
+- **044, the full suite:** 291 passed.
+- **047, `check_files.py`:** every line is OK. That includes the four new S5 exact hashes, the verdict entry for
+  bytes 0-130776 and "INFO bytes in the verdict after the S4 review: 0".
+
+**Benchmark comparison (045 against every README benchmark figure):**
+
+```
+{bench}
+```
+
+Every figure matches, so nothing was stopped or edited.
+
+**Wording search (046 against S4's 042):**
+
+```
+{wording}
+```
+
+What each new hit is:
+- **README:73 `independent`:** the protocol's main sentence, which contains the required "not an independent test".
+  It's the Judge's exact block.
+- **README:77 `logged`:** the Judge's two-attempt statement.
+- **README:85, 92, 100 and 106 `blocks`:** the protocol's outcome names ("right-reason blocks", "other-reason
+  blocks") in the Judge's exact block. The S4 review says only the README keeps these names.
+- **README:129 `authenticat`:** the existing line "**There is no authentication.** …". It moved from line 84 to
+  129 because the block above it got longer, so it's the only "no longer present" line too.
+
+## 5. Real-judge use and runner commands
+
+**Real-judge use in S5:** only the existing tests (044) and the benchmark (045). No case, row or fragment went
+through any judge code or pattern outside those two commands.
+
+**No runner command ran in S5.** `evals/frozen_v1/runner.py` was never called in any form, and I made no direct
+runner-function call.
+
+## 6. Corrections to the S4 report
+
+`records/s4/S4_REPORT.md` itself is unchanged (`58161f40…`, now checked by `check_files.py`). The Judge's
+corrections, quoted exactly from the "S4 review", section 3:
+
+{corrections}
+
+## 7. Scripts used (standard library only, no project imports)
+
+These are my own scratch scripts, saved with the Write tool and run with `python -I -B`. None runs a judge,
+orchestrator, resolver or pattern, and none calls a runner function. Copies:
+
+| File | Bytes | SHA-256 | What it did |
+|---|---|---|---|
+{NL.join(rows_md)}
+
+I also used:
+- read-only shell commands (`grep`, `sed -n`, `head`, `wc`, `ls`, `sha256sum`, `diff`)
+- one `Read` of `README.md`
+- one `python -I -c` read that printed the benchmark output's top-level keys
+
+None of these wrote a project file or loaded project code.
+
+## 8. Notes
+
+- **The `hand_calculation` values** were computed by the builder's own script from the brief's formulas,
+  spot-checked by hand, and cross-checked against the ledger math and by the Judge.
+- **Not checked:** the UI, LiveKit, audio, models and GPU training. I didn't open the backup.
+
+**Stop.** I'm waiting for the Judge's S5 review. No application text, sharing of the README, message, push or
+upload until then.
+"""
+with (out / "S5_REPORT.md").open("x", encoding="utf-8", newline="\n") as f:
+    f.write(REPORT)
+data = (out / "S5_REPORT.md").read_bytes()
+print("records/s5/S5_REPORT.md", len(data), sha(data))
+for q in sorted(out.iterdir()):
+    print(q.name, q.stat().st_size)

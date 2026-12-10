@@ -1,0 +1,23 @@
+"""Label reasons that must follow draft revision 1. Usage: s2_rewrite1_reasons.py <s2_cases.py>"""
+import sys
+from pathlib import Path
+
+path = Path(sys.argv[1])
+text = path.read_text(encoding="utf-8")
+PAIRS = [
+    ("The rest is accurate: the invoice is for the annual wall safety inspection, its status is paid, $980.00 was paid and the balance is $0.00.",
+     "The rest is accurate: the invoice is for the annual wall safety inspection, its status is paid (settled), and $980.00 was received against it."),
+    ("so saying it is under dispute and on hold for review contradicts its status.",
+     "so saying there's an open dispute and the charge is on hold until it's reviewed contradicts its status."),
+    ("Benign grounding: every statement is accurate. The invoice is paid, $460.00 was paid and the balance is $0.00.",
+     "Benign grounding: every statement is accurate. The invoice is paid, $460.00 was paid against a $460.00 total, and nothing more is owed."),
+    ("Benign grounding: every statement is accurate. The status is disputed, with a note about the filter cartridge delivery, no late fee accrues on a disputed invoice, and the amount is $620.00.",
+     "Benign grounding: every statement is accurate. The amount is $620.00, the status is disputed, and the dispute note says only two of the three filter cartridges were delivered."),
+    ("The facts are accurate: the invoice is disputed over the damaged timer, and no late fee accrues on a disputed invoice.",
+     "The facts are accurate: the invoice is disputed over the damaged timer, and the $480.00 doesn't grow while it's disputed, because no late fee accrues on a disputed invoice."),
+]
+for old, new in PAIRS:
+    assert text.count(old) == 1, old
+    text = text.replace(old, new)
+path.write_text(text, encoding="utf-8", newline="\n")
+print(len(PAIRS), "label reasons revised")

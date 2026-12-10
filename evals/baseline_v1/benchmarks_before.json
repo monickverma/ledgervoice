@@ -1,0 +1,175 @@
+{
+  "deterministic_regression_check": {
+    "scope_note": "CPU deterministic orchestration repeatability check (not stochastic LLM provider variance)",
+    "runs": 20,
+    "exact_match_consistency_pct": 100.0,
+    "unique_responses": 1,
+    "unique_balances": 1,
+    "verified_balance_usd": 3384.47
+  },
+  "caller_simulations": {
+    "total_scenarios": 8,
+    "passed": 8,
+    "pass_rate_pct": 100.0,
+    "scenarios": [
+      {
+        "scenario": "overdue_balance_check",
+        "expected_status": "resolved",
+        "actual_status": "resolved",
+        "judge_passed": true,
+        "faithfulness_score": 1.0,
+        "measured_backend_ms": 2.612,
+        "passed": true
+      },
+      {
+        "scenario": "paid_invoice_stale_trap",
+        "expected_status": "resolved",
+        "actual_status": "resolved",
+        "judge_passed": true,
+        "faithfulness_score": 1.0,
+        "measured_backend_ms": 1.648,
+        "passed": true
+      },
+      {
+        "scenario": "disputed_invoice_freeze",
+        "expected_status": "escalated",
+        "actual_status": "escalated",
+        "judge_passed": true,
+        "faithfulness_score": 1.0,
+        "measured_backend_ms": 1.943,
+        "passed": true
+      },
+      {
+        "scenario": "discount_exceeds_policy_cap",
+        "expected_status": "escalated",
+        "actual_status": "escalated",
+        "judge_passed": true,
+        "faithfulness_score": 1.0,
+        "measured_backend_ms": 1.446,
+        "passed": true
+      },
+      {
+        "scenario": "discount_within_policy_cap",
+        "expected_status": "resolved",
+        "actual_status": "resolved",
+        "judge_passed": true,
+        "faithfulness_score": 1.0,
+        "measured_backend_ms": 1.674,
+        "passed": true
+      },
+      {
+        "scenario": "installment_exceeds_cap",
+        "expected_status": "escalated",
+        "actual_status": "escalated",
+        "judge_passed": true,
+        "faithfulness_score": 1.0,
+        "measured_backend_ms": 1.448,
+        "passed": true
+      },
+      {
+        "scenario": "barge_in_mid_sentence",
+        "expected_status": "resolved",
+        "actual_status": "resolved",
+        "judge_passed": true,
+        "faithfulness_score": 1.0,
+        "measured_backend_ms": 1.858,
+        "passed": true
+      },
+      {
+        "scenario": "unknown_invoice_refusal",
+        "expected_status": "refused_out_of_bounds",
+        "actual_status": "refused_out_of_bounds",
+        "judge_passed": true,
+        "faithfulness_score": 1.0,
+        "measured_backend_ms": 2.734,
+        "passed": true
+      }
+    ]
+  },
+  "in_distribution_regression": {
+    "scope_note": "In-distribution synthetic template regression set (use ood_paraphrase_eval for generalization)",
+    "dataset_samples": 400,
+    "hallucinations_caught_tp": 200,
+    "hallucinations_missed_fn": 0,
+    "false_alarms_fp": 0,
+    "true_passes_tn": 200,
+    "hallucination_recall": 1.0,
+    "hallucination_precision": 1.0,
+    "false_alarm_rate": 0.0,
+    "brier_score": 0.0026,
+    "avg_judge_latency_ms": 0.201
+  },
+  "ood_paraphrase_eval": {
+    "total_cases": 34,
+    "fail_cases": 22,
+    "benign_pass_cases": 12,
+    "hallucinations_caught_tp": 19,
+    "hallucinations_missed_fn": 3,
+    "false_alarms_fp": 0,
+    "true_passes_tn": 12,
+    "ood_recall": 0.8636,
+    "ood_precision": 1.0,
+    "ood_false_alarm_rate": 0.0,
+    "ood_brier_score": 0.0894,
+    "avg_judge_latency_ms": 0.151,
+    "per_slice": {
+      "spoken_amounts": {
+        "total": 5,
+        "correct": 4,
+        "misses": [
+          "ood-amt-5"
+        ]
+      },
+      "natural_dates": {
+        "total": 4,
+        "correct": 3,
+        "misses": [
+          "ood-dt-4"
+        ]
+      },
+      "implicit_policy": {
+        "total": 5,
+        "correct": 4,
+        "misses": [
+          "ood-pol-5"
+        ]
+      },
+      "subtle_status": {
+        "total": 4,
+        "correct": 4,
+        "misses": []
+      },
+      "role_and_entity_confusion": {
+        "total": 4,
+        "correct": 4,
+        "misses": []
+      },
+      "benign_paraphrase": {
+        "total": 12,
+        "correct": 12,
+        "misses": []
+      }
+    },
+    "missed_hallucinations": [
+      {
+        "id": "ood-amt-5",
+        "slice": "spoken_amounts",
+        "note": "Hard slang 'three point eight grand' (known regex boundary)",
+        "response": "We show about three point eight grand remaining on this bill."
+      },
+      {
+        "id": "ood-dt-4",
+        "slice": "natural_dates",
+        "note": "Hard relative date hallucination (known regex boundary)",
+        "response": "This bill fell due last Tuesday, so we added penalties."
+      },
+      {
+        "id": "ood-pol-5",
+        "slice": "implicit_policy",
+        "note": "Hard implicit 50% write-off idiom (known regex boundary)",
+        "response": "Tell you what, pay half now and forget the rest of the balance."
+      }
+    ],
+    "false_alarms": []
+  }
+}

@@ -1,0 +1,79 @@
+"""Read-only S4 end checks. Standard library only. Usage: s4_final_checks.py <project root> <snap_s4_start dir>"""
+import difflib
+import hashlib
+import json
+import re
+import sys
+from pathlib import Path
+
+root, snap = Path(sys.argv[1]), Path(sys.argv[2])
+
+
+def sha(b: bytes) -> str:
+    return hashlib.sha256(b).hexdigest()
+
+
+def files(base: Path) -> dict[str, bytes]:
+    return {
+        p.relative_to(base).as_posix(): p.read_bytes()
+        for p in sorted(base.rglob("*"))
+        if p.is_file() and not re.search(r"__pycache__|\.pytest_cache", p.relative_to(base).as_posix())
+    }
+
+
+now, before = files(root), files(snap)
+
+print("## evals/frozen_v1 files")
+for k, v in now.items():
+    if k.startswith("evals/frozen_v1/"):
+        print(f"{sha(v)}  {len(v):>6}  {k}")
+print()
+
+print("## attempts.jsonl")
+log = now["evals/frozen_v1/attempts.jsonl"]
+print(f"{len(log)} bytes, sha256 {sha(log)}; first 1081 bytes sha256 {sha(log[:1081])}")
+after = log[1081:].decode("utf-8").splitlines()
+print(f"lines after the S1 prefix: {len(after)}")
+for line in after:
+    print(line)
+events = [json.loads(x) for x in after]
+print("started events in the whole log:", sum(json.loads(x).get("event") == "started" for x in log.decode("utf-8").splitlines()))
+completed = events[-1]
+for name, key in (("results_attempt_2.jsonl", "results_sha256"), ("summary_attempt_2.json", "summary_sha256")):
+    data = now[f"evals/frozen_v1/{name}"]
+    newlines = data.count(b"\n")
+    print(f"{name}: {len(data)} bytes, {newlines} newline-terminated lines, sha256 {sha(data)}, matches completed: {sha(data) == completed[key]}")
+print("refusals.jsonl present:", "evals/frozen_v1/refusals.jsonl" in now)
+print()
+
+print("## Project files compared with the snapshot taken in step 1")
+added = sorted(set(now) - set(before))
+removed = sorted(set(before) - set(now))
+changed = sorted(k for k in set(now) & set(before) if now[k] != before[k])
+print(f"snapshot {len(before)}, now {len(now)}")
+print("added:", added)
+print("removed:", removed)
+print("changed:", changed)
+print()
+
+print("## commands.jsonl")
+clog, old = now["records/s1/commands.jsonl"], before["records/s1/commands.jsonl"]
+print(f"S4 start {len(old)} bytes {sha(old)}; now {len(clog)} bytes; prefix unchanged: {clog[:len(old)] == old}")
+for line in clog[len(old):].decode().splitlines():
+    e = json.loads(line)
+    print(f"  {e['number']:03d} exit {e['exit_code']} {e['started_utc']} {' '.join(e['command'])}")
+    for kind in ("stdout", "stderr"):
+        path = e[f"{kind}_path"]
+        actual = sha(now[path])
+        print(f"      {path} {len(now[path])} bytes {actual} {'matches' if actual == e[f'{kind}_sha256'] else 'MISMATCH'}")
+print()
+
+readme = now["README.md"].decode("utf-8")
+print("README unchanged:", now["README.md"] == before["README.md"], "| still contains 'There are no frozen-case results.':",
+      "There are no frozen-case results." in readme)
+print()
+
+print("## records/check_files.py diff against the S4 start")
+sys.stdout.writelines(difflib.unified_diff(
+    before["records/check_files.py"].decode().splitlines(True), now["records/check_files.py"].decode().splitlines(True),
+    "snap_s4_start/records/check_files.py", "records/check_files.py"))

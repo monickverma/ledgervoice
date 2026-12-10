@@ -1,0 +1,31 @@
+"""Fix three wording points in records/s4/S4_REPORT.md before it is sent, and disclose the fix in the report.
+Usage: fix_s4_report.py <project root>"""
+import hashlib
+import sys
+from pathlib import Path
+
+path = Path(sys.argv[1]) / "records/s4/S4_REPORT.md"
+old = path.read_bytes()
+OLD_SHA = "dbd4cdfd4398c6fad0c8f077d4f4b7708bf787e4bb4f2198005159ecf71393db"
+assert hashlib.sha256(old).hexdigest() == OLD_SHA
+text = old.decode("utf-8")
+pairs = [
+    ("**Real-judge use in S4:** the one run (039), plus", "**Real-judge use in S4:** the run (039), plus"),
+    ("A block here can only be for another reason. So this is an absent capability, not detector performance. Conduct cases have no\nexpected claim type,",
+     "A block here can only be for another reason. Conduct cases have no\nexpected claim type,"),
+    ("`python -B -P -c`. None runs a judge, orchestrator, resolver or",
+     "`python -B -P -c`. No script runs a judge, orchestrator, resolver or"),
+    ("**Stop.** I'm waiting for the Judge's S4 decision.",
+     "**Report correction.** The first version of this report (52796 bytes, SHA-256\n"
+     f"`{OLD_SHA}`) said \"the one run (039)\" in its status section, which comes too close to wording the\n"
+     "protocol bans for v1. It also repeated the conduct note's \"absent capability, not detector performance\", and said\n"
+     "\"None runs\" in section 9. Before it was sent, `fix_s4_report.py` changed these to \"the run (039)\", removed the\n"
+     "repeated sentence, and changed \"None runs\" to \"No script runs\". It also added this note. Nothing else changed.\n\n"
+     "**Stop.** I'm waiting for the Judge's S4 decision."),
+]
+for a, b in pairs:
+    assert text.count(a) == 1, a
+    text = text.replace(a, b)
+path.write_bytes(text.encode("utf-8"))
+new = path.read_bytes()
+print(path.name, len(new), hashlib.sha256(new).hexdigest())

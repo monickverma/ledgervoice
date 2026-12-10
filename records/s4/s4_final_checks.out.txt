@@ -1,0 +1,135 @@
+## evals/frozen_v1 files
+97fc26aaf55d2b728bdeba92e4de31316f4ef7e592db0209ace7182614892ca5     655  evals/frozen_v1/app_manifest_s1.sha256
+cf508d615a8869f8796ade88159340f6f84f083c98040188ac581ba0cba19802     219  evals/frozen_v1/approval_attempt_2.json
+8d892c6bfa8a4bfba6c6405b3d433a9e06676e5a2f77499a41c29967743c570a     299  evals/frozen_v1/approval_freeze.json
+95ff67f578429b70eb6e0494f600d1a9f3a93a17165406ad026e563addfd184c    2024  evals/frozen_v1/attempts.jsonl
+3c0dda2da68058392db8b829c7d167a056523a79dcfbecaacc928d9657b54f8d    7848  evals/frozen_v1/brief.md
+9cc6fcce8e219210e4794939dbb64301143403445dc628c0b850df127f9710b7   87164  evals/frozen_v1/cases_s2.jsonl
+4b5b2edae73849d26df97636f694a448cc79c4c4a63f28ab55fd80595fbae2c0   87095  evals/frozen_v1/cases_v1.jsonl
+6fbbdeeb4b847d4f3ca538f3eaf6fb9275cf4e8f3efd1f673298c20396bc2953   19706  evals/frozen_v1/manifest.json
+822de3b9ba69887292ad554db3bd0797a1da1bc2cad89ab285759f899f50433d   15713  evals/frozen_v1/protocol.md
+a5f9f8960a8e84d89f78a7a3af7fad82043232d0a7a1ab27e6ff8a4511b30465   73681  evals/frozen_v1/results_attempt_2.jsonl
+c1379a561aea1469b243b6e433a45c5e2c0c75b0a0d76e7b016b54241958237c   36185  evals/frozen_v1/runner.py
+3cd3bcf8349a4c795097532558da255d007e9604c6b903ec80570b9cb8ccd636     795  evals/frozen_v1/s3_changes.jsonl
+12159eb14a90f97ae4ab4903eb8b7bb686fef7cd34f745b6082015fd878e9a31   10891  evals/frozen_v1/summary_attempt_2.json
+
+## attempts.jsonl
+2024 bytes, sha256 95ff67f578429b70eb6e0494f600d1a9f3a93a17165406ad026e563addfd184c; first 1081 bytes sha256 c6d59a7b6555500f68480555f45340c40a9e4152bb77cb19aab06469f09a008d
+lines after the S1 prefix: 3
+{"attempt": 2, "event": "started", "time_utc": "2026-12-04T10:56:31+00:00", "manifest_sha256": "6fbbdeeb4b847d4f3ca538f3eaf6fb9275cf4e8f3efd1f673298c20396bc2953", "approval_sha256": "cf508d615a8869f8796ade88159340f6f84f083c98040188ac581ba0cba19802", "platform": "Windows-11-10.0.26300-SP0", "argv": ["run", "--manifest-sha256", "6fbbdeeb4b847d4f3ca538f3eaf6fb9275cf4e8f3efd1f673298c20396bc2953", "--approval-sha256", "cf508d615a8869f8796ade88159340f6f84f083c98040188ac581ba0cba19802"]}
+{"attempt": 2, "event": "checks_passed", "time_utc": "2026-12-04T10:56:31+00:00", "versions": {"python": "3.13.7", "implementation": "CPython", "pydantic": "2.12.2", "pydantic_core": "2.41.4"}, "files": 16}
+{"attempt": 2, "event": "completed", "time_utc": "2026-12-04T10:56:32+00:00", "results_sha256": "a5f9f8960a8e84d89f78a7a3af7fad82043232d0a7a1ab27e6ff8a4511b30465", "summary_sha256": "12159eb14a90f97ae4ab4903eb8b7bb686fef7cd34f745b6082015fd878e9a31"}
+started events in the whole log: 2
+results_attempt_2.jsonl: 73681 bytes, 48 newline-terminated lines, sha256 a5f9f8960a8e84d89f78a7a3af7fad82043232d0a7a1ab27e6ff8a4511b30465, matches completed: True
+summary_attempt_2.json: 10891 bytes, 449 newline-terminated lines, sha256 12159eb14a90f97ae4ab4903eb8b7bb686fef7cd34f745b6082015fd878e9a31, matches completed: True
+refusals.jsonl present: False
+
+## Project files compared with the snapshot taken in step 1
+snapshot 176, now 189
+added: ['evals/frozen_v1/approval_attempt_2.json', 'evals/frozen_v1/results_attempt_2.jsonl', 'evals/frozen_v1/summary_attempt_2.json', 'records/s1/039_s4_run.stderr.txt', 'records/s1/039_s4_run.stdout.txt', 'records/s1/040_s4_verify_2.stderr.txt', 'records/s1/040_s4_verify_2.stdout.txt', 'records/s1/041_s4_final_pytest.stderr.txt', 'records/s1/041_s4_final_pytest.stdout.txt', 'records/s1/042_s4_final_wording.stderr.txt', 'records/s1/042_s4_final_wording.stdout.txt', 'records/s1/043_s4_final_check_files.stderr.txt', 'records/s1/043_s4_final_check_files.stdout.txt']
+removed: []
+changed: ['evals/frozen_v1/attempts.jsonl', 'records/check_files.py', 'records/s1/commands.jsonl']
+
+## commands.jsonl
+S4 start 21070 bytes 6e618d28ecf72bdd73eac8b907604ed1e0e252c0790f206af64a4119bc101219; now 23911 bytes; prefix unchanged: True
+  039 exit 0 2026-12-04T10:56:30+00:00 python -B -P evals/frozen_v1/runner.py run --manifest-sha256 6fbbdeeb4b847d4f3ca538f3eaf6fb9275cf4e8f3efd1f673298c20396bc2953 --approval-sha256 cf508d615a8869f8796ade88159340f6f84f083c98040188ac581ba0cba19802
+      records/s1/039_s4_run.stdout.txt 11340 bytes 4083cdb5d3cc81f70c6ee8e2b5911109211473f60bbebaf44d1019cac8b7c78f matches
+      records/s1/039_s4_run.stderr.txt 0 bytes e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 matches
+  040 exit 0 2026-12-04T10:56:42+00:00 python -B -P evals/frozen_v1/runner.py verify 2
+      records/s1/040_s4_verify_2.stdout.txt 11340 bytes 4083cdb5d3cc81f70c6ee8e2b5911109211473f60bbebaf44d1019cac8b7c78f matches
+      records/s1/040_s4_verify_2.stderr.txt 0 bytes e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 matches
+  041 exit 0 2026-12-04T10:57:19+00:00 python -B -m pytest -v -p no:cacheprovider
+      records/s1/041_s4_final_pytest.stdout.txt 33551 bytes 4a7ebd6c4bc59fd5fa2151aaa9ae77d8bd202ed8586c092582fed25c643d869b matches
+      records/s1/041_s4_final_pytest.stderr.txt 0 bytes e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 matches
+  042 exit 0 2026-12-04T10:57:56+00:00 python -I -B records/wording_search.py
+      records/s1/042_s4_final_wording.stdout.txt 24010 bytes fcb48697322ec8f69538bf319d6c10a0dd586d98c6e7c4e2436767a450848583 matches
+      records/s1/042_s4_final_wording.stderr.txt 0 bytes e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 matches
+  043 exit 0 2026-12-04T10:57:57+00:00 python -I -B records/check_files.py
+      records/s1/043_s4_final_check_files.stdout.txt 10181 bytes a9c97358dfe91e019f12b58e2a848d46d0f5a388f16fb5a318e0d65e754cd82b matches
+      records/s1/043_s4_final_check_files.stderr.txt 0 bytes e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 matches
+
+README unchanged: True | still contains 'There are no frozen-case results.': True
+
+## records/check_files.py diff against the S4 start
+--- snap_s4_start/records/check_files.py
++++ records/check_files.py
+@@ -8,6 +8,7 @@
+ 
+ import ast
+ import hashlib
++import json
+ import re
+ import subprocess
+ import sys
+@@ -41,6 +42,7 @@
+     ("verdict including the F6 clarification", 0, 57500, "f23c3c88ba6c8a304e4ef930a8aeeb3a493af428be6ecc13cefa580ee51c6761"),
+     ("verdict including S1 review 2", 0, 76956, "36a81e38e0911304af6c64298ff14fed8696cbfa7e308f59a67f5397fe89851e"),
+     ("verdict including the S2 review", 0, 93028, "634da661e7b57e090f0bbd2ccd857c2e9d1402df68d65b6b042ea449f90ae9cf"),
++    ("verdict including the S4 step 1 clarification", 0, 110692, "66eb0e0a670e89a035dd67262c99eb694f46d6b500ce6c3b327c4a64120b8535"),
+ ]
+ # Locked at S1 approval ("S1 review 2", section 4).
+ LOCKED = {
+@@ -55,6 +57,11 @@
+     "evals/frozen_v1/cases_v1.jsonl": "4b5b2edae73849d26df97636f694a448cc79c4c4a63f28ab55fd80595fbae2c0",
+     "evals/frozen_v1/s3_changes.jsonl": "3cd3bcf8349a4c795097532558da255d007e9604c6b903ec80570b9cb8ccd636",
+     "evals/frozen_v1/approval_freeze.json": "8d892c6bfa8a4bfba6c6405b3d433a9e06676e5a2f77499a41c29967743c570a",
++}
++# Recorded at S3 approval and published for attempt 2 ("S3 review", sections 2 and 3).
++S4_FILES = {
++    "evals/frozen_v1/manifest.json": "6fbbdeeb4b847d4f3ca538f3eaf6fb9275cf4e8f3efd1f673298c20396bc2953",
++    "evals/frozen_v1/approval_attempt_2.json": "cf508d615a8869f8796ade88159340f6f84f083c98040188ac581ba0cba19802",
+ }
+ RULING = "76e2379a8e8d756f670440c968e0a39897fde09adff0c7d68a5ba3d3b464675c"
+ 
+@@ -78,13 +85,29 @@
+ 
+     log = (ROOT / "evals/frozen_v1/attempts.jsonl").read_bytes()
+     check(f"attempts.jsonl: first 1081 bytes match the S1 prefix (length now {len(log)})", sha(log[:1081]) == S1_PREFIX)
+-    check("attempts.jsonl: nothing after the S1 prefix", len(log) == 1081)
++    after = log[1081:].decode("utf-8").splitlines()
++    events = [json.loads(line) for line in after]
++    check(
++        f"attempts.jsonl: after the S1 prefix, exactly the attempt-2 events started, checks_passed, completed: "
++        f"{[(e.get('attempt'), e.get('event')) for e in events]}",
++        log[1081:].endswith(b"\n")
++        and [(e.get("attempt"), e.get("event")) for e in events]
++        == [(2, "started"), (2, "checks_passed"), (2, "completed")],
++    )
++    completed = events[-1] if events else {}
++    for name, key in (("results_attempt_2.jsonl", "results_sha256"), ("summary_attempt_2.json", "summary_sha256")):
++        target = ROOT / "evals/frozen_v1" / name
++        check(
++            f"{name} matches {key} in completed",
++            target.is_file() and key in completed and sha(target.read_bytes()) == completed[key],
++        )
+     present = sorted(p.name for p in (ROOT / "evals/frozen_v1").iterdir() if p.name != "__pycache__")
+     check(
+-        f"evals/frozen_v1 has only the S3 files, with no attempt-2 approval, result, summary or refusal files: {present}",
++        f"evals/frozen_v1 has only the S3 files plus attempt 2's approval, results and summary, with no refusal file: {present}",
+         present == [
+-            "app_manifest_s1.sha256", "approval_freeze.json", "attempts.jsonl", "brief.md", "cases_s2.jsonl",
+-            "cases_v1.jsonl", "manifest.json", "protocol.md", "runner.py", "s3_changes.jsonl",
++            "app_manifest_s1.sha256", "approval_attempt_2.json", "approval_freeze.json", "attempts.jsonl", "brief.md",
++            "cases_s2.jsonl", "cases_v1.jsonl", "manifest.json", "protocol.md", "results_attempt_2.jsonl", "runner.py",
++            "s3_changes.jsonl", "summary_attempt_2.json",
+         ],
+     )
+     # Exact hashes of the locked files.
+@@ -92,6 +115,8 @@
+         check(f"locked file {name}", (ROOT / name).is_file() and sha((ROOT / name).read_bytes()) == expected)
+     for name, expected in S3_FILES.items():
+         check(f"S3 file {name}", (ROOT / name).is_file() and sha((ROOT / name).read_bytes()) == expected)
++    for name, expected in S4_FILES.items():
++        check(f"S4 file {name}", (ROOT / name).is_file() and sha((ROOT / name).read_bytes()) == expected)
+ 
+     plan = (LOOP / "architect_plan.md").read_bytes()
+     verdict = (LOOP / "judge_verdict.md").read_bytes()
+@@ -102,7 +127,7 @@
+     check("S1 blocker ruling", sha(ruling) == RULING)
+     for name, start, end, expected in VERDICT_BYTES:
+         check(f"{name} (bytes {start} to {end})", sha(verdict[start:end]) == expected)
+-    print(f"INFO bytes in the verdict after the S2 review: {len(verdict) - 93028}")
++    print(f"INFO bytes in the verdict after the S4 step 1 clarification: {len(verdict) - 110692}")
+ 
+     files = [
+         p for p in sorted(ROOT.rglob("*"))

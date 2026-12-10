@@ -1,0 +1,36 @@
+"""S3 step 1: check the start state, then copy the project to a scratch snapshot. Imports no project code.
+Usage: s3_step1_start.py <project root> <master S2 list> <snapshot dir>"""
+import hashlib
+import re
+import shutil
+import sys
+from pathlib import Path
+
+root, listing, snap = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
+raw = listing.read_bytes()
+assert hashlib.sha256(raw).hexdigest() == "644657ee94dd73dacea15ded4dce125ca28efca8684ad22a286d783f2092cdb7"
+expected = {}
+for line in raw.decode("utf-8").splitlines():
+    digest, name = line.split("  ", 1)
+    expected[name] = digest
+live = {}
+for p in sorted(root.rglob("*")):
+    rel = p.relative_to(root).as_posix()
+    if p.is_file() and not re.search(r"__pycache__|\.pytest_cache", rel):
+        live[rel] = hashlib.sha256(p.read_bytes()).hexdigest()
+missing = sorted(set(expected) - set(live))
+extra = sorted(set(live) - set(expected))
+differ = sorted(k for k in set(expected) & set(live) if expected[k] != live[k])
+print(f"listed {len(expected)}, live {len(live)}, missing {missing}, extra {extra}, differ {differ}")
+log = (root / "evals/frozen_v1/attempts.jsonl").read_bytes()
+print("attempts.jsonl", len(log), hashlib.sha256(log).hexdigest())
+ok = not missing and not extra and not differ and len(log) == 1081 and \
+    hashlib.sha256(log).hexdigest() == "c6d59a7b6555500f68480555f45340c40a9e4152bb77cb19aab06469f09a008d"
+if not ok:
+    print("START STATE DOES NOT MATCH: stop")
+    sys.exit(1)
+for rel in live:
+    target = snap / rel
+    target.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(root / rel, target)
+print(f"start state OK; {len(live)} files copied to the snapshot")

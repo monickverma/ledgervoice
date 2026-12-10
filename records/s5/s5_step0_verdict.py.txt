@@ -1,0 +1,25 @@
+"""S5 start: check the three verdict hashes, then print the "## S4 review" section. Standard library only.
+Usage: s5_step0_verdict.py <judge_verdict.md>"""
+import hashlib
+import sys
+from pathlib import Path
+
+v = Path(sys.argv[1]).read_bytes()
+
+
+def sha(b: bytes) -> str:
+    return hashlib.sha256(b).hexdigest()
+
+
+checks = [
+    ("full file 130776 bytes", len(v) == 130776 and sha(v) == "9df15d747f2fa733ad3b6cc1167584c3cb98716263f40f6f306013f1dfb030d3"),
+    ("first 110692 bytes", sha(v[:110692]) == "66eb0e0a670e89a035dd67262c99eb694f46d6b500ce6c3b327c4a64120b8535"),
+    ("S4 review, bytes 110692-130776", sha(v[110692:130776]) == "c2fe44d21526d000cb614b57d8ae30c5515b38c5a3026959a9dbfe488370e36c"),
+]
+for name, ok in checks:
+    print("OK  " if ok else "FAIL", name)
+print(len(v), sha(v), sha(v[:110692]), sha(v[110692:]))
+if not all(ok for _, ok in checks):
+    sys.exit(1)
+sys.stdout.flush()
+sys.stdout.buffer.write(v[110692:])

@@ -1,0 +1,91 @@
+"""Read-only S3 end checks. Imports no project code. Usage: s3_final_checks.py <project root> <snap_s3_start dir>"""
+import difflib
+import hashlib
+import json
+import re
+import sys
+from pathlib import Path
+
+root, snap = Path(sys.argv[1]), Path(sys.argv[2])
+
+
+def sha(b: bytes) -> str:
+    return hashlib.sha256(b).hexdigest()
+
+
+def files(base: Path) -> dict[str, bytes]:
+    return {
+        p.relative_to(base).as_posix(): p.read_bytes()
+        for p in sorted(base.rglob("*"))
+        if p.is_file() and not re.search(r"__pycache__|\.pytest_cache", p.relative_to(base).as_posix())
+    }
+
+
+now, before = files(root), files(snap)
+frozen = {k: v for k, v in now.items() if k.startswith("evals/frozen_v1/")}
+
+print("## evals/frozen_v1 files")
+for k, v in frozen.items():
+    print(f"{sha(v)}  {len(v):>6}  {k}")
+print()
+
+print("## manifest.json")
+manifest = json.loads(now["evals/frozen_v1/manifest.json"])
+print("top-level keys:", list(manifest))
+print("cases_changed_in_s3:", manifest.get("cases_changed_in_s3"))
+print("versions:", json.dumps(manifest.get("versions"), indent=2))
+for key, value in manifest.items():
+    if key not in ("files", "versions", "cases_changed_in_s3"):
+        print(f"{key}: {json.dumps(value)[:300]}")
+listed = manifest.get("files", {})
+print(f"files listed in the manifest: {len(listed)}")
+wrong = [k for k, v in listed.items() if k not in now or sha(now[k]) != v]
+print("manifest file hashes that differ from the files now:", wrong or "none")
+print()
+
+print("## cases_v1.jsonl against cases_s2.jsonl, line by line")
+a = now["evals/frozen_v1/cases_s2.jsonl"].decode().split("\n")
+b = now["evals/frozen_v1/cases_v1.jsonl"].decode().split("\n")
+assert len(a) == len(b) == 49
+for n, (x, y) in enumerate(zip(a[:-1], b[:-1]), start=1):
+    if x != y:
+        cx, cy = json.loads(x), json.loads(y)
+        fields = [k for k in cx if cx[k] != cy[k]]
+        print(f"line {n} ({cx['case_id']}): fields changed {fields}")
+        print(f"  - {cx['response']}")
+        print(f"  + {cy['response']}")
+print()
+
+print("## Project files compared with the snapshot taken at the start of S3")
+added = sorted(set(now) - set(before))
+removed = sorted(set(before) - set(now))
+changed = sorted(k for k in set(now) & set(before) if now[k] != before[k])
+print(f"snapshot {len(before)}, now {len(now)}")
+print("added:", added)
+print("removed:", removed)
+print("changed:", changed)
+print()
+
+print("## commands.jsonl")
+log, old = now["records/s1/commands.jsonl"], before["records/s1/commands.jsonl"]
+print(f"S3 start {len(old)} bytes {sha(old)}; now {len(log)} bytes; prefix unchanged: {log[:len(old)] == old}")
+for line in log[len(old):].decode().splitlines():
+    e = json.loads(line)
+    print(f"  {e['number']:03d} exit {e['exit_code']} {e['started_utc']} {' '.join(e['command'])}")
+    for kind in ("stdout", "stderr"):
+        path = e[f"{kind}_path"]
+        actual = sha(now[path])
+        print(f"      {path} {len(now[path])} bytes {actual} {'matches' if actual == e[f'{kind}_sha256'] else 'MISMATCH'}")
+print()
+
+print("## attempts.jsonl and refusals")
+att = now["evals/frozen_v1/attempts.jsonl"]
+print(f"attempts.jsonl {len(att)} bytes {sha(att)}; S1 prefix: {len(att) == 1081 and sha(att) == 'c6d59a7b6555500f68480555f45340c40a9e4152bb77cb19aab06469f09a008d'}")
+print("refusals.jsonl present:", "evals/frozen_v1/refusals.jsonl" in now)
+print("approval_attempt_2.json present:", "evals/frozen_v1/approval_attempt_2.json" in now)
+print()
+
+print("## records/check_files.py diff against the S3 start")
+sys.stdout.writelines(difflib.unified_diff(
+    before["records/check_files.py"].decode().splitlines(True), now["records/check_files.py"].decode().splitlines(True),
+    "snap_s3_start/records/check_files.py", "records/check_files.py"))

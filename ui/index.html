@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LedgerVoice — local accounts receivable prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ground: #0e2a35;
+      --ground-elevated: #143846;
+      --paper: #f5f7f8;
+      --surface: #ffffff;
+      --ink: #132229;
+      --ink-muted: #4a5c66;
+      --rule: #cbd5db;
+      --enforced: #0f766e;
+      --enforced-bg: #e6f4f1;
+      --interrupt: #92400e;
+      --interrupt-bg: #fef3c7;
+      --refusal: #b3261e;
+      --refusal-bg: #fdecec;
+      --sans: "Schibsted Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Bold architectural header band (one memorable focal anchor) */
+    .hero-band {
+      background: var(--ground);
+      color: #f8fafb;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .hero-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 28px 24px 24px;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: clamp(26px, 3.2vw, 38px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      text-wrap: balance;
+    }
+
+    .hero-sub {
+      margin: 8px 0 0;
+      color: #b7ccd4;
+      font-size: 14px;
+      max-width: 64ch;
+    }
+
+    .hero-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 14px;
+      height: 44px;
+      background: var(--ground-elevated);
+      border: 1.5px solid #2b596a;
+      color: #e6f4f1;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background: #2dd4bf;
+    }
+
+    /* Four-stage rail inside hero */
+    .pipeline-rail {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1.5px solid #2b596a;
+      background: var(--ground-elevated);
+    }
+
+    @media (max-width: 780px) {
+      .pipeline-rail { grid-template-columns: 1fr 1fr; }
+    }
+
+    .rail-node {
+      padding: 12px 14px;
+      border-right: 1px solid #2b596a;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .rail-node:last-child { border-right: none; }
+
+    .rail-step {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: #8fb3c1;
+    }
+
+    .rail-name {
+      font-weight: 600;
+      font-size: 14px;
+      color: #ffffff;
+    }
+
+    .rail-meta {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: #5eead4;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Tactile square controls (44px height) */
+    button {
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 0;
+      min-height: 44px;
+      padding: 0 16px;
+      transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid #0f766e;
+      outline-offset: 2px;
+    }
+
+    .btn-hero {
+      background: #ffffff;
+      color: var(--ink);
+      border: 1.5px solid #ffffff;
+    }
+
+    .btn-hero:hover { background: #e6f4f1; border-color: #e6f4f1; }
+    .btn-hero:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .btn-ink {
+      background: var(--ground);
+      color: #ffffff;
+      border: 1.5px solid var(--ink);
+      width: 100%;
+    }
+
+    .btn-ink:hover { background: #143846; }
+    .btn-ink:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    /* Main workspace */
+    main {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 28px 24px 48px;
+      display: grid;
+      gap: 28px;
+    }
+
+    .error-banner {
+      display: none;
+      padding: 12px 16px;
+      background: var(--refusal-bg);
+      color: var(--refusal);
+      border: 1.5px solid var(--refusal);
+      font-weight: 600;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 390px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (min-width: 981px) {
+      .simulator-sheet {
+        position: sticky;
+        top: 20px;
+      }
+    }
+
+    @media (max-width: 980px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+
+    /* Flat architectural sheets — zero blurry SaaS shadows */
+    .sheet {
+      background: var(--surface);
+      border: 1.5px solid var(--ink);
+      padding: 22px;
+    }
+
+    .sheet-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .sheet-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .meta-note {
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .mono-num {
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Quick scenario buttons */
+    .preset-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .preset-btn {
+      min-height: 44px;
+      padding: 8px 10px;
+      text-align: left;
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--rule);
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.25;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--ink);
+      background: var(--enforced-bg);
+      color: var(--enforced);
+    }
+
+    .preset-btn[aria-pressed="true"] {
+      border: 1.5px solid var(--ink);
+      background: var(--ground);
+      color: #ffffff;
+    }
+
+    /* Form controls */
+    .field { margin-bottom: 14px; }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--ink);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--rule);
+      border-radius: 0;
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 14px;
+    }
+
+    .field input:hover,
+    .field select:hover,
+    .field textarea:hover {
+      border-color: var(--ink-muted);
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 14px 0 18px;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+
+    .check-row input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--ground);
+    }
+
+    /* Verdict & Transcript Receipt (hard 4px architectural offset) */
+    .receipt-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+
+    .tag-ok { background: var(--enforced-bg); color: var(--enforced); border-color: #99d5cc; }
+    .tag-warn { background: var(--interrupt-bg); color: var(--interrupt); border-color: #fcd34d; }
+    .tag-bad { background: var(--refusal-bg); color: var(--refusal); border-color: #f5b5b2; }
+
+    .transcript-receipt {
+      background: var(--paper);
+      border: 1.5px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--ink);
+      padding: 16px 18px;
+      margin-bottom: 22px;
+    }
+
+    .transcript-caption {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .transcript-text {
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.55;
+      color: var(--ink);
+      max-width: 72ch;
+    }
+
+    /* Key-figure ledger strip */
+    .figure-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--rule);
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 680px) {
+      .figure-strip { grid-template-columns: 1fr 1fr; }
+    }
+
+    .figure-cell {
+      padding: 12px 14px;
+      border-right: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .figure-cell:last-child { border-right: none; }
+
+    .figure-label {
+      font-size: 12px;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .figure-value {
+      font-family: var(--mono);
+      font-size: 19px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+
+    .subhead {
+      margin: 20px 0 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* Four-stage trace (numbered because it IS a real sequence) */
+    .sequence-list {
+      border-top: 1px solid var(--rule);
+      margin-bottom: 20px;
+    }
+
+    .sequence-row {
+      display: grid;
+      grid-template-columns: 28px 140px 1fr auto;
+      gap: 12px;
+      align-items: baseline;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--rule);
+      font-size: 13.5px;
+    }
+
+    @media (max-width: 680px) {
+      .sequence-row { grid-template-columns: 24px 1fr; }
+    }
+
+    .seq-num {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .seq-tier {
+      font-weight: 700;
+      color: var(--ground);
+    }
+
+    /* Clean tabular data */
+    .table-wrap { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    th {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: var(--paper);
+    }
+
+    .num-col {
+      text-align: right;
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Benchmark strip */
+    .bench-strip {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      border: 1px solid var(--rule);
+    }
+
+    @media (max-width: 960px) {
+      .bench-strip { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 560px) {
+      .bench-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .bench-cell {
+      padding: 14px;
+      border-right: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .empty-prompt {
+      padding: 40px 16px;
+      text-align: center;
+      color: var(--ink-muted);
+      border: 1px dashed var(--rule);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero-band">
+    <div class="hero-inner">
+      <div class="hero-top">
+        <div>
+          <h1 class="hero-title">LedgerVoice</h1>
+          <p class="hero-sub">
+            Local text prototype: four deterministic stages, Python invoice math and a
+            pattern-based reply judge. It uses no language model or audio, and it saves no actions.
+          </p>
+          <p class="hero-sub">
+            Synthetic demo data, no authentication: a valid invoice ID shows its record, and
+            <code>/api/invoices</code> returns every record. This page's default as-of date is
+            2026-11-29; the LiveKit worker uses today's date.
+          </p>
+        </div>
+        <div class="hero-controls">
+          <div class="status-chip" id="health-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Connecting to ledger…</span>
+          </div>
+          <button type="button" class="btn-hero" id="run-benchmarks-btn">Run benchmarks</button>
+        </div>
+      </div>
+
+      <div class="pipeline-rail" aria-label="Four deterministic stages">
+        <div class="rail-node">
+          <span class="rail-step">Step 1</span>
+          <span class="rail-name">Triage stage</span>
+          <span class="rail-meta" id="rail-triage">Rule-based intent</span>
+        </div>
+        <div class="rail-node">
+          <span class="rail-step">Step 2</span>
+          <span class="rail-name">Research stage</span>
+          <span class="rail-meta" id="rail-research">ID-only lookup</span>
+        </div>
+        <div class="rail-node">
+          <span class="rail-step">Step 3</span>
+          <span class="rail-name">Finance stage</span>
+          <span class="rail-meta" id="rail-finance">Deterministic math</span>
+        </div>
+        <div class="rail-node">
+          <span class="rail-step">Step 4</span>
+          <span class="rail-name">Policy &amp; judge</span>
+          <span class="rail-meta" id="rail-supervisor">Limits + pattern checks</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div id="error-banner" class="error-banner" role="alert"></div>
+
+    <section class="workspace" aria-label="Text turn simulator and result">
+      <!-- Left sticky simulator sheet -->
+      <div class="sheet simulator-sheet">
+        <div class="sheet-head">
+          <h2 class="sheet-title">Test a text turn</h2>
+          <span class="meta-note">Choose a scenario or type</span>
+        </div>
+
+        <div class="preset-grid" aria-label="Quick call scenarios">
+          <button type="button" class="preset-btn" data-preset="overdue" aria-pressed="true">Overdue balance (4091)</button>
+          <button type="button" class="preset-btn" data-preset="paid" aria-pressed="false">Paid invoice (4115)</button>
+          <button type="button" class="preset-btn" data-preset="discount" aria-pressed="false">15% discount cap</button>
+          <button type="button" class="preset-btn" data-preset="bargein" aria-pressed="false">Simulated truncation</button>
+        </div>
+
+        <form id="voice-form">
+          <div class="field">
+            <label for="caller-name">Caller name</label>
+            <input id="caller-name" type="text" value="Kenji Sato" required />
+          </div>
+
+          <div class="field">
+            <label for="invoice-select">Structured invoice ID</label>
+            <select id="invoice-select">
+              <option value="">None: use IDs in the utterance</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="utterance">Caller utterance</label>
+            <textarea id="utterance" rows="3" required>Hi, can you confirm the exact balance and late fees on invoice 4091?</textarea>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="discount-pct">Discount requested (%)</label>
+              <input id="discount-pct" type="number" min="0" max="100" step="any" value="0" />
+            </div>
+            <div class="field">
+              <label for="installments">Installments</label>
+              <input id="installments" type="number" min="1" max="12" value="1" />
+            </div>
+          </div>
+
+          <label class="check-row" for="barge-in">
+            <input id="barge-in" type="checkbox" />
+            <span>Simulate barge-in by truncating the text (no audio)</span>
+          </label>
+
+          <button type="submit" class="btn-ink" id="submit-turn-btn">Run text turn</button>
+        </form>
+      </div>
+
+      <!-- Right audit receipt sheet -->
+      <div class="sheet" aria-live="polite">
+        <div class="sheet-head">
+          <h2 class="sheet-title">Reply and checks</h2>
+          <span class="meta-note mono-num" id="call-id-label">Waiting for a turn</span>
+        </div>
+
+        <div id="result-empty" class="empty-prompt">
+          Pick a scenario or run a text turn to see the reply, ledger math and judge checks.
+        </div>
+
+        <div id="result-content" style="display: none;">
+          <div class="receipt-bar">
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+              <span class="tag" id="status-badge">Reply ready</span>
+              <span class="meta-note" id="rag-cache-label"></span>
+            </div>
+            <span class="meta-note mono-num" id="latency-summary"></span>
+          </div>
+
+          <div class="transcript-receipt">
+            <div class="transcript-caption" id="transcript-caption">Reply text</div>
+            <p class="transcript-text" id="delivered-transcript"></p>
+          </div>
+
+          <div class="figure-strip" id="calc-metrics"></div>
+
+          <h3 class="subhead">Stage sequence</h3>
+          <div class="sequence-list" id="handoff-list"></div>
+
+          <h3 class="subhead">Pattern-based judge checks</h3>
+          <p class="meta-note" id="judge-rationale" style="margin: 0 0 10px;"></p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th>Checked claim</th>
+                  <th>Observed value</th>
+                  <th>Result</th>
+                </tr>
+              </thead>
+              <tbody id="claims-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Local benchmark -->
+    <section class="sheet" aria-label="Local benchmark">
+      <div class="sheet-head">
+        <h2 class="sheet-title">Local benchmark</h2>
+        <span class="meta-note" id="bench-status">Runs the repeatability check, 9 simulations, 400 template cases and the development set used for tuning</span>
+      </div>
+      <div class="bench-strip">
+        <div class="bench-cell">
+          <span class="figure-label">Repeatability (deterministic code)</span>
+          <span class="figure-value" id="m-repeat">—</span>
+        </div>
+        <div class="bench-cell">
+          <span class="figure-label">Simulations (9; two are related)</span>
+          <span class="figure-value" id="m-sim">—</span>
+        </div>
+        <div class="bench-cell">
+          <span class="figure-label">Development set: caught</span>
+          <span class="figure-value" id="m-recall">—</span>
+        </div>
+        <div class="bench-cell">
+          <span class="figure-label">Development set: false alarms</span>
+          <span class="figure-value" id="m-far">—</span>
+        </div>
+        <div class="bench-cell">
+          <span class="figure-label">Development set: heuristic error (Brier)</span>
+          <span class="figure-value" id="m-brier">—</span>
+        </div>
+        <div class="bench-cell">
+          <span class="figure-label">Judge time (one local CPU run)</span>
+          <span class="figure-value" id="m-jlat">—</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Grounded SQLite AR Ledger -->
+    <section class="sheet" aria-label="Accounts receivable ledger">
+      <div class="sheet-head">
+        <h2 class="sheet-title">Accounts receivable ledger</h2>
+        <span class="meta-note">Every local SQLite record (synthetic data, no authentication)</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Invoice ID</th>
+              <th>Customer</th>
+              <th>Due date</th>
+              <th>Status</th>
+              <th class="num-col">Total</th>
+              <th class="num-col">Paid</th>
+              <th class="num-col">Principal</th>
+            </tr>
+          </thead>
+          <tbody id="ledger-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const PRESETS = {
+      overdue: {
+        caller_name: "Kenji Sato",
+        invoice_id: "INV-2026-4091",
+        utterance: "Hi, can you confirm the exact balance and late fees on invoice 4091?",
+        requested_discount_pct: 0,
+        requested_installments: 1,
+        simulate_barge_in: false
+      },
+      paid: {
+        caller_name: "Elena Vance",
+        invoice_id: "INV-2026-4115",
+        utterance: "I got a reminder email — do I still owe anything on INV-2026-4115?",
+        requested_discount_pct: 0,
+        requested_installments: 1,
+        simulate_barge_in: false
+      },
+      discount: {
+        caller_name: "Kenji Sato",
+        invoice_id: "INV-2026-4091",
+        utterance: "If I settle today, can you give me a 15% discount on invoice 4091?",
+        requested_discount_pct: 15,
+        requested_installments: 1,
+        simulate_barge_in: false
+      },
+      bargein: {
+        caller_name: "Priya Nair",
+        invoice_id: "INV-2026-4108",
+        utterance: "Can you read out the balance and status for invoice 4108?",
+        requested_discount_pct: 0,
+        requested_installments: 1,
+        simulate_barge_in: true
+      }
+    };
+
+    function showError(msg) {
+      const el = document.getElementById("error-banner");
+      el.textContent = msg;
+      el.style.display = "block";
+    }
+
+    function clearError() {
+      document.getElementById("error-banner").style.display = "none";
+    }
+
+    function formatStatusLabel(raw) {
+      return raw.replaceAll("_", " ").replace(/^\w/, (c) => c.toUpperCase());
+    }
+
+    // Internal status codes. "resolved" doesn't mean an action was completed, and "escalated"
+    // doesn't mean a ticket or transfer exists.
+    const TURN_STATUS_LABELS = {
+      resolved: "Reply ready",
+      escalated: "Needs human review",
+      abstained: "Needs human review",
+      refused_out_of_bounds: "Needs full invoice ID"
+    };
+
+    async function loadInitialData() {
+      try {
+        const [hRes, iRes] = await Promise.all([fetch("/api/health"), fetch("/api/invoices")]);
+        const health = await hRes.json();
+        const invoices = await iRes.json();
+
+        document.getElementById("health-pill").innerHTML =
+          `<span class="status-dot" aria-hidden="true"></span><span>${health.invoices_loaded} invoices loaded, ${health.policy.max_auto_discount_pct}% discount cap</span>`;
+
+        const select = document.getElementById("invoice-select");
+        const tbody = document.getElementById("ledger-tbody");
+        tbody.innerHTML = "";
+
+        invoices.forEach((inv) => {
+          const opt = document.createElement("option");
+          opt.value = inv.invoice_id;
+          opt.textContent = `${inv.invoice_id} — ${inv.customer_name} ($${inv.outstanding_principal.toFixed(2)} principal)`;
+          select.appendChild(opt);
+
+          const tagClass = inv.status === "paid" ? "tag-ok" : inv.status === "disputed" ? "tag-bad" : "tag-warn";
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td class="mono-num"><strong>${inv.invoice_id}</strong></td>
+            <td>${inv.customer_name}</td>
+            <td class="mono-num">${inv.due_date}</td>
+            <td><span class="tag ${tagClass}">${formatStatusLabel(inv.status)}</span></td>
+            <td class="num-col">$${inv.computed_total.toFixed(2)}</td>
+            <td class="num-col">$${inv.amount_paid_usd.toFixed(2)}</td>
+            <td class="num-col"><strong>$${inv.outstanding_principal.toFixed(2)}</strong></td>
+          `;
+          tbody.appendChild(tr);
+        });
+      } catch (err) {
+        showError("Could not reach the FastAPI ledger service: " + err.message);
+      }
+    }
+
+    function renderTurnResult(data) {
+      document.getElementById("result-empty").style.display = "none";
+      document.getElementById("result-content").style.display = "block";
+      document.getElementById("call-id-label").textContent = `${data.call_id} / ${data.invoice_id || "Unmatched"}`;
+
+      const badge = document.getElementById("status-badge");
+      if (data.barge_in_truncated) {
+        badge.textContent = "Simulated truncation";
+        badge.className = "tag tag-warn";
+        document.getElementById("transcript-caption").textContent =
+          "Reply text, cut at a chosen point to simulate barge-in (no audio)";
+      } else {
+        badge.textContent = TURN_STATUS_LABELS[data.status] || formatStatusLabel(data.status);
+        badge.className = "tag " + (
+          data.status === "resolved" ? "tag-ok" :
+          data.status === "escalated" ? "tag-warn" : "tag-bad"
+        );
+        document.getElementById("transcript-caption").textContent = "Reply text";
+      }
+
+      document.getElementById("rag-cache-label").textContent =
+        `Cache ${data.rag_cache_hit ? "hit" : "miss"}, judge ${data.judge_verdict.passed ? "passed" : "rejected"} (heuristic score ${data.judge_verdict.faithfulness_score.toFixed(2)})`;
+
+      const backendMs = Number(data.latency.measured_backend_ms ?? 0).toFixed(2);
+      document.getElementById("latency-summary").textContent = `${backendMs} ms (this run, local CPU)`;
+
+      // Update hero pipeline rail telemetry
+      const byTier = Object.fromEntries(data.handoff_trace.map((s) => [s.tier, s]));
+      if (byTier["Triage"]) document.getElementById("rail-triage").textContent = `${byTier["Triage"].elapsed_ms.toFixed(2)} ms`;
+      if (byTier["Research"]) document.getElementById("rail-research").textContent = `${data.rag_cache_hit ? "Hit" : "Miss"} (${data.latency.rag_cache_ms} ms)`;
+      if (byTier["Finance"]) document.getElementById("rail-finance").textContent = `${byTier["Finance"].elapsed_ms.toFixed(2)} ms`;
+      if (byTier["Editor/Supervisor"]) document.getElementById("rail-supervisor").textContent = `Judge ${data.latency.judge_gate_ms} ms`;
+
+      document.getElementById("delivered-transcript").textContent = data.delivered_transcript;
+
+      const calcDiv = document.getElementById("calc-metrics");
+      if (data.calculation) {
+        const c = data.calculation;
+        calcDiv.style.display = "grid";
+        calcDiv.innerHTML = `
+          <div class="figure-cell"><span class="figure-label">Balance due, as of ${c.as_of_date}</span><span class="figure-value">$${c.total_balance_due_usd.toFixed(2)}</span></div>
+          <div class="figure-cell"><span class="figure-label">Late fee, as of ${c.as_of_date}</span><span class="figure-value">$${c.accrued_late_fee_usd.toFixed(2)}</span></div>
+          <div class="figure-cell"><span class="figure-label">Aging bucket</span><span class="figure-value">${c.aging_bucket}</span></div>
+          <div class="figure-cell"><span class="figure-label">Cross-footing</span><span class="figure-value" style="color: ${c.cross_footing_ok ? "var(--enforced)" : "var(--refusal)"};">${c.cross_footing_ok ? "Adds up" : "Doesn't add up"}</span></div>
+        `;
+      } else {
+        calcDiv.style.display = "none";
+      }
+
+      const handoffList = document.getElementById("handoff-list");
+      handoffList.innerHTML = "";
+      data.handoff_trace.forEach((step, idx) => {
+        const row = document.createElement("div");
+        row.className = "sequence-row";
+
+        const numSpan = document.createElement("span");
+        numSpan.className = "seq-num";
+        numSpan.textContent = `0${idx + 1}`;
+
+        const tierSpan = document.createElement("span");
+        tierSpan.className = "seq-tier";
+        tierSpan.textContent = step.tier;
+
+        const summarySpan = document.createElement("span");
+        summarySpan.textContent = step.summary;
+
+        const msSpan = document.createElement("span");
+        msSpan.className = "meta-note mono-num";
+        msSpan.textContent = `${step.elapsed_ms.toFixed(2)} ms`;
+
+        row.append(numSpan, tierSpan, summarySpan, msSpan);
+        handoffList.appendChild(row);
+      });
+
+      document.getElementById("judge-rationale").textContent = data.barge_in_truncated
+        ? `${data.judge_verdict.rationale} (Checked on the full text before it was cut.)`
+        : data.judge_verdict.rationale;
+
+      const claimsTbody = document.getElementById("claims-tbody");
+      claimsTbody.innerHTML = "";
+      data.judge_verdict.atomic_claims.forEach((cl) => {
+        const tr = document.createElement("tr");
+
+        const tdType = document.createElement("td");
+        tdType.textContent = formatStatusLabel(cl.claim_type);
+
+        const tdText = document.createElement("td");
+        tdText.textContent = cl.claim_text;
+
+        const tdObs = document.createElement("td");
+        tdObs.className = "mono-num";
+        tdObs.textContent = String(cl.observed_value);
+
+        const tdRes = document.createElement("td");
+        const resTag = document.createElement("span");
+        resTag.className = `tag ${cl.grounded ? "tag-ok" : "tag-bad"}`;
+        resTag.textContent = cl.grounded ? "Passed check" : "Failed check";
+        tdRes.appendChild(resTag);
+
+        tr.append(tdType, tdText, tdObs, tdRes);
+        claimsTbody.appendChild(tr);
+      });
+    }
+
+    async function submitVoiceTurn(e) {
+      if (e) e.preventDefault();
+      clearError();
+      const btn = document.getElementById("submit-turn-btn");
+      btn.disabled = true;
+      btn.textContent = "Running text turn…";
+      try {
+        const payload = {
+          caller_name: document.getElementById("caller-name").value,
+          invoice_id: document.getElementById("invoice-select").value || null,
+          utterance: document.getElementById("utterance").value,
+          requested_discount_pct: parseFloat(document.getElementById("discount-pct").value || "0"),
+          requested_installments: parseInt(document.getElementById("installments").value || "1", 10),
+          simulate_barge_in: document.getElementById("barge-in").checked
+        };
+        const res = await fetch("/api/voice/turn", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        renderTurnResult(await res.json());
+      } catch (err) {
+        showError("Text turn request failed: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Run text turn";
+      }
+    }
+
+    async function runBenchmarks() {
+      clearError();
+      const btn = document.getElementById("run-benchmarks-btn");
+      btn.disabled = true;
+      btn.textContent = "Running benchmarks…";
+      document.getElementById("bench-status").textContent = "Running the repeatability check (20 runs), 9 simulations, 400 template cases and the development set used for tuning…";
+      try {
+        const res = await fetch("/api/benchmarks", { method: "POST" });
+        const b = await res.json();
+        const det = b.deterministic_regression_check;
+        const dev = b.development_set_used_for_tuning;
+        const ind = b.in_distribution_regression;
+        const failedSims = b.caller_simulations.scenarios
+          .filter((s) => !s.passed)
+          .map((s) => `${s.scenario} (expected ${s.expected_status}, got ${s.actual_status})`)
+          .join("; ");
+        document.getElementById("m-repeat").textContent = `${det.exact_match_consistency_pct}%`;
+        document.getElementById("m-sim").textContent = `${b.caller_simulations.passed}/${b.caller_simulations.total_scenarios}`;
+        document.getElementById("m-recall").textContent = `${dev.caught}/${dev.bad_cases}`;
+        document.getElementById("m-far").textContent = `${dev.false_alarms}/${dev.benign_cases}`;
+        document.getElementById("m-brier").textContent = `${dev.heuristic_score_error_brier.toFixed(4)}`;
+        document.getElementById("m-jlat").textContent = `${dev.avg_judge_latency_ms} ms`;
+        document.getElementById("bench-status").textContent =
+          `Failed simulations: ${failedSims || "none"}. Template check: ${ind.dataset_samples} cases. ` +
+          `Development set used for tuning: ${dev.total_cases} cases (not an independent test).`;
+      } catch (err) {
+        showError("Benchmark run failed: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Run benchmarks";
+      }
+    }
+
+    document.querySelectorAll(".preset-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".preset-btn").forEach((x) => x.setAttribute("aria-pressed", "false"));
+        b.setAttribute("aria-pressed", "true");
+        const p = PRESETS[b.dataset.preset];
+        document.getElementById("caller-name").value = p.caller_name;
+        document.getElementById("invoice-select").value = p.invoice_id;
+        document.getElementById("utterance").value = p.utterance;
+        document.getElementById("discount-pct").value = p.requested_discount_pct;
+        document.getElementById("installments").value = p.requested_installments;
+        document.getElementById("barge-in").checked = p.simulate_barge_in;
+        submitVoiceTurn();
+      });
+    });
+
+    document.getElementById("voice-form").addEventListener("submit", submitVoiceTurn);
+    document.getElementById("run-benchmarks-btn").addEventListener("click", runBenchmarks);
+
+    loadInitialData().then(() => {
+      submitVoiceTurn();
+      runBenchmarks();
+    });
+  </script>
+</body>
+</html>

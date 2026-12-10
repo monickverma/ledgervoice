@@ -1,0 +1,2 @@
+evals/frozen_v1/app_manifest_s1.sha256 655 97fc26aaf55d2b728bdeba92e4de31316f4ef7e592db0209ace7182614892ca5
+exit 0

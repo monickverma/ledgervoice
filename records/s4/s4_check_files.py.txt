@@ -1,0 +1,102 @@
+"""S4 step 6: the check_files.py changes allowed by the "S3 review", section 4, step 6, with the verdict length and
+hash from the "S4 step 1 clarification" (0-110692, 66eb0e0a...). Usage: s4_check_files.py <root>"""
+import hashlib
+import sys
+from pathlib import Path
+
+path = Path(sys.argv[1]) / "records/check_files.py"
+before = path.read_bytes()
+assert hashlib.sha256(before).hexdigest() == "3bac63a290e471803649633b5e034d3fc172aeb465f112b8b71b8de93f64cdcc"
+text = before.decode("utf-8")
+assert "\r" not in text
+pairs = [
+    # A VERDICT_BYTES entry for the verdict up to the end of the "S4 step 1 clarification".
+    (
+        '''    ("verdict including the S2 review", 0, 93028, "634da661e7b57e090f0bbd2ccd857c2e9d1402df68d65b6b042ea449f90ae9cf"),
+]
+''',
+        '''    ("verdict including the S2 review", 0, 93028, "634da661e7b57e090f0bbd2ccd857c2e9d1402df68d65b6b042ea449f90ae9cf"),
+    ("verdict including the S4 step 1 clarification", 0, 110692, "66eb0e0a670e89a035dd67262c99eb694f46d6b500ce6c3b327c4a64120b8535"),
+]
+''',
+    ),
+    # Exact hashes for manifest.json and approval_attempt_2.json.
+    (
+        '''RULING = "76e2379a8e8d756f670440c968e0a39897fde09adff0c7d68a5ba3d3b464675c"
+''',
+        '''# Recorded at S3 approval and published for attempt 2 ("S3 review", sections 2 and 3).
+S4_FILES = {
+    "evals/frozen_v1/manifest.json": "6fbbdeeb4b847d4f3ca538f3eaf6fb9275cf4e8f3efd1f673298c20396bc2953",
+    "evals/frozen_v1/approval_attempt_2.json": "cf508d615a8869f8796ade88159340f6f84f083c98040188ac581ba0cba19802",
+}
+RULING = "76e2379a8e8d756f670440c968e0a39897fde09adff0c7d68a5ba3d3b464675c"
+''',
+    ),
+    # "Nothing after the S1 prefix" becomes: exactly three attempt-2 events, and the results and summary files match
+    # the hashes in "completed".
+    (
+        '''    check("attempts.jsonl: nothing after the S1 prefix", len(log) == 1081)
+''',
+        '''    after = log[1081:].decode("utf-8").splitlines()
+    events = [json.loads(line) for line in after]
+    check(
+        f"attempts.jsonl: after the S1 prefix, exactly the attempt-2 events started, checks_passed, completed: "
+        f"{[(e.get('attempt'), e.get('event')) for e in events]}",
+        log[1081:].endswith(b"\\n")
+        and [(e.get("attempt"), e.get("event")) for e in events]
+        == [(2, "started"), (2, "checks_passed"), (2, "completed")],
+    )
+    completed = events[-1] if events else {}
+    for name, key in (("results_attempt_2.jsonl", "results_sha256"), ("summary_attempt_2.json", "summary_sha256")):
+        target = ROOT / "evals/frozen_v1" / name
+        check(
+            f"{name} matches {key} in completed",
+            target.is_file() and key in completed and sha(target.read_bytes()) == completed[key],
+        )
+''',
+    ),
+    # The expected evals/frozen_v1/ list becomes thirteen files, and the two S4 files get exact-hash checks.
+    (
+        '''        f"evals/frozen_v1 has only the S3 files, with no attempt-2 approval, result, summary or refusal files: {present}",
+        present == [
+            "app_manifest_s1.sha256", "approval_freeze.json", "attempts.jsonl", "brief.md", "cases_s2.jsonl",
+            "cases_v1.jsonl", "manifest.json", "protocol.md", "runner.py", "s3_changes.jsonl",
+        ],
+    )
+''',
+        '''        f"evals/frozen_v1 has only the S3 files plus attempt 2's approval, results and summary, with no refusal file: {present}",
+        present == [
+            "app_manifest_s1.sha256", "approval_attempt_2.json", "approval_freeze.json", "attempts.jsonl", "brief.md",
+            "cases_s2.jsonl", "cases_v1.jsonl", "manifest.json", "protocol.md", "results_attempt_2.jsonl", "runner.py",
+            "s3_changes.jsonl", "summary_attempt_2.json",
+        ],
+    )
+''',
+    ),
+    (
+        '''    for name, expected in S3_FILES.items():
+        check(f"S3 file {name}", (ROOT / name).is_file() and sha((ROOT / name).read_bytes()) == expected)
+''',
+        '''    for name, expected in S3_FILES.items():
+        check(f"S3 file {name}", (ROOT / name).is_file() and sha((ROOT / name).read_bytes()) == expected)
+    for name, expected in S4_FILES.items():
+        check(f"S4 file {name}", (ROOT / name).is_file() and sha((ROOT / name).read_bytes()) == expected)
+''',
+    ),
+    # The INFO count starts at the end of the "S4 step 1 clarification".
+    (
+        '''    print(f"INFO bytes in the verdict after the S2 review: {len(verdict) - 93028}")
+''',
+        '''    print(f"INFO bytes in the verdict after the S4 step 1 clarification: {len(verdict) - 110692}")
+''',
+    ),
+]
+for old, new in pairs:
+    assert text.count(old) == 1, old
+    text = text.replace(old, new)
+if "\nimport json\n" not in text:
+    assert text.count("\nimport hashlib\n") == 1
+    text = text.replace("\nimport hashlib\n", "\nimport hashlib\nimport json\n")
+compile(text, str(path), "exec")
+path.write_bytes(text.encode("utf-8"))
+print("check_files.py updated", hashlib.sha256(text.encode("utf-8")).hexdigest())

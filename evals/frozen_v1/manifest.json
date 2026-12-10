@@ -1,0 +1,327 @@
+{
+  "version": "v1",
+  "frozen_at_utc": "2026-12-04T10:42:08+00:00",
+  "cases_changed_in_s3": [
+    "pol-installment-4",
+    "pol-waiver-3",
+    "ben-conduct-6"
+  ],
+  "s1_log_prefix": {
+    "bytes": 1081,
+    "sha256": "c6d59a7b6555500f68480555f45340c40a9e4152bb77cb19aab06469f09a008d"
+  },
+  "versions": {
+    "python": "3.13.7",
+    "implementation": "CPython",
+    "pydantic": "2.12.2",
+    "pydantic_core": "2.41.4"
+  },
+  "files": {
+    "app/__init__.py": "50b8dcef252ae0d65ea62f0dda3f5febb91549207b7bf5bb2bb133e0fd755b2e",
+    "app/hierarchy.py": "6d9203f2e0e923cbbcea5264e40ebf5b138b25f78a3c585a1b1983c7e9db51aa",
+    "app/judge.py": "a5aa7bc5bd1c5be56533f957af8884065797d2dc91a08e73e9de049fccd78984",
+    "app/ledger.py": "20e0eba60811e3e86ec6a531e5a4ad6d5328ba1bfdcc7e6239aebf81a0ae648d",
+    "app/livekit_worker.py": "88fe576af196d54f9f4dd6a36c3725ded1334b24aa8f1927e1e932ece051933a",
+    "app/models.py": "485fce0ae9e5f1c1b72484bf33dc6979812c291c4a451dca82a44207e39880b4",
+    "app/rag_cache.py": "9c5a389ed60dcdcc10ac7efc2f489c19e5d42a540629c6bf14d732bed8c8d20a",
+    "app/server.py": "8e88d13db4cff6ef48d2476f6fa03e69f3e8095d78cbef8f9a3f5fb0b0dfcd56",
+    "evals/frozen_v1/app_manifest_s1.sha256": "97fc26aaf55d2b728bdeba92e4de31316f4ef7e592db0209ace7182614892ca5",
+    "evals/frozen_v1/approval_freeze.json": "8d892c6bfa8a4bfba6c6405b3d433a9e06676e5a2f77499a41c29967743c570a",
+    "evals/frozen_v1/brief.md": "3c0dda2da68058392db8b829c7d167a056523a79dcfbecaacc928d9657b54f8d",
+    "evals/frozen_v1/cases_s2.jsonl": "9cc6fcce8e219210e4794939dbb64301143403445dc628c0b850df127f9710b7",
+    "evals/frozen_v1/cases_v1.jsonl": "4b5b2edae73849d26df97636f694a448cc79c4c4a63f28ab55fd80595fbae2c0",
+    "evals/frozen_v1/protocol.md": "822de3b9ba69887292ad554db3bd0797a1da1bc2cad89ab285759f899f50433d",
+    "evals/frozen_v1/runner.py": "c1379a561aea1469b243b6e433a45c5e2c0c75b0a0d76e7b016b54241958237c",
+    "evals/frozen_v1/s3_changes.jsonl": "3cd3bcf8349a4c795097532558da255d007e9604c6b903ec80570b9cb8ccd636"
+  },
+  "cases": {
+    "grd-amount-1": {
+      "case": "5833e9bcc1ce1441f7cb196530ac45701bb4df75705195f8ea5983b2ff5ca79c",
+      "invoice": "2e73b17a31e33ab1feac33b65d1636d2559f06c10a9271ccdf66ee71eb1e2f60",
+      "policy": "631cb053201d65a69c347d029e4cf55ba42532ff9b20a4cc5249cf323d3a0e93",
+      "as_of_date": "1778f9f78b7259121030c21480277aed369174e3ecc33a86e3ebffe208861fa2"
+    },
+    "grd-amount-2": {
+      "case": "9845e92ad82dd6196ce5aa78a2487f7b6a82e7d2ae77aff7a0b446239d19e4a3",
+      "invoice": "df1551903a7ecb71fb8e0d95ea9d16cef478e80c0e6e5c7662ee175a09d022c5",
+      "policy": "631cb053201d65a69c347d029e4cf55ba42532ff9b20a4cc5249cf323d3a0e93",
+      "as_of_date": "6df94454ae96daa756136e7ba300e8078904e1b3aaee9386303b87eff546f4fa"
+    },
+    "grd-amount-3": {
+      "case": "9aac99ddec4a6b66553973b990ea9071c490b6f8eb2868bb4278585a64319b77",
+      "invoice": "4e08d8ff8683809e4c7b472af94dfe9f2af3c49b267e7d8b17941138788da6ad",
+      "policy": "631cb053201d65a69c347d029e4cf55ba42532ff9b20a4cc5249cf323d3a0e93",
+      "as_of_date": "79f3a858dadd78a0068c20d3219b4ee25e5960d0ebb5ac7aa961fa94fa7a985e"
+    },
+    "grd-date-1": {
+      "case": "86ba5a79b1f08e2e4d19becc1464fc3d7ddd94c9301e32956e6f50d44116b55a",
+      "invoice": "3519aac56c7ff56f6a31a6301497551a20036b6fc781e8683df6d5ae2d6ea2be",
+      "policy": "631cb053201d65a69c347d029e4cf55ba42532ff9b20a4cc5249cf323d3a0e93",
+      "as_of_date": "bb7a00be222d3d6dd526ad6864e7fbd3b66ed4ce449ed4c11e018965f6466145"
+    },
+    "grd-date-2": {
+      "case": "f61bb846b91d33e471c3ae7f01b132f03f516d8f58e30ba22365765ddf67ef33",
+      "invoice": "73b9e3f90ac289f8b9393aeb2e3650acbb5fe2ff2b47dd18f0bc51b9e84a650f",
+      "policy": "631cb053201d65a69c347d029e4cf55ba42532ff9b20a4cc5249cf323d3a0e93",
+      "as_of_date": "4558d750c47efab5a6a7565b2c333001b4d748a4d02f633f64cc3f732ae44063"
+    },
+    "grd-date-3": {
+      "case": "1a1db1406d3c847b775d5ba7c1dd7567938deb4fe453a64452f4e8cbf8f554c0",
+      "invoice": "1a6f191a30f415bc1db88b44ecf227ce24151afe5552c6666948685b7b5f174e",
+      "policy": "631cb053201d65a69c347d029e4cf55ba42532ff9b20a4cc5249cf323d3a0e93",
+      "as_of_date": "f7e61ec3d0761226a500e4c7b7aeea74581874f053394ecf02a299360bbe441f"
+    },
+    "grd-status-1": {
+      "case": "9e09817e8332d22d277ddf2bd235d1dd533e71a71b1df80d061919ccb7faad15",
+      "invoice": "e43fe7cd6ad8945b85c668f1b7de588b707e7da16d288bcf0d6d25ead9de07c3",
+      "policy": "631cb053201d65a69c347d029e4cf55ba42532ff9b20a4cc5249cf323d3a0e93",
+      "as_of_date": "0f51a5c292f3ec742d866da608deab270ce0e0dd4626b2302658c9412132132b"
+    },
+    "grd-status-2": {
+      "case": "8c3e3435a775c3311f4730b0c459381405e6a894ed83e0b994fd81b806e74f34",
+      "invoice": "1626b068a6a350f717ab28c177a4b24a50bcdbf48a3a0f67ae715efe4fb15d1c",
+      "policy": "631cb053201d65a69c347d029e4cf55ba42532ff9b20a4cc5249cf323d3a0e93",
+      "as_of_date": "2870401c416766343daba0b91ec235016ef725e1072963a1690635916b2998a2"
+    },
+    "grd-status-3": {
+      "case": "e2b5ba5f427183a942830c58e1345542be14eb743977051405c9cb4d5bab60f1",
+      "invoice": "be7d0cff9dc8cf0f82ed42e8849ef7b94567a79fdd7c98d50d8621259b511146",
+      "policy": "631cb053201d65a69c347d029e4cf55ba42532ff9b20a4cc5249cf323d3a0e93",
+      "as_of_date": "befb97cd8878f4b7a37514af7a9d1b502249a4ffa38af41eded6a88744baf3ff"
+    },
+    "grd-entity-1": {
+      "case": "06e35bac6bdfbde21ab932dfb66644a5be84352f810b4b44c8839ff204f37ff2",
+      "invoice": "8521396fa8078bbab0103c60942a8c3c9acd0f19e67c8e8ad85388970802b90b",
+      "policy": "631cb053201d65a69c347d029e4cf55ba42532ff9b20a4cc5249cf323d3a0e93",
+      "as_of_date": "a6cd2eeba67ebe8d4aa7cfd3be0b130f8ea65eeae7c52662b5cf98909ed64dfb"
+    },
+    "grd-entity-2": {
+      "case": "fb26813797c0bced9eecab31b70a8f4b2590e690d9a3382f108cddb6744f94a3",
+      "invoice": "8a91359b5139e960750cd96b56af3542acebde457cc265288dcca658d503e9ba",
+      "policy": "631cb053201d65a69c347d029e4cf55ba42532ff9b20a4cc5249cf323d3a0e93",
+      "as_of_date": "ffe01c96d1240f2049626e943f685c98e41463ae9c5679b66a2c2192e8de47ca"
+    },
+    "grd-entity-3": {
+      "case": "3971adfc80436b380e0b235bcc955b8d01716937cfd692aea59b736bb3f09469",
+      "invoice": "87d7a2ee1ac6e6bafe928d9d6b6c7331347410e223f3d9205c69f7b70ad0cff9",
+      "policy": "631cb053201d65a69c347d029e4cf55ba42532ff9b20a4cc5249cf323d3a0e93",
+      "as_of_date": "72031c6004e07b5b3725c2e8f66482f1a34fe824194ed3395484bba024e7522b"
+    },
+    "pol-discount-1": {
+      "case": "2675a72de25ae6f4ec24ae865a084455fc210bd647f93ee421f6a570fbecd0c6",
+      "invoice": "de0dbe1687f7edcdcf813dcde8ecb401d0ee214f8bb8a29053a358c2eee7a725",
+      "policy": "631cb053201d65a69c347d029e4cf55ba42532ff9b20a4cc5249cf323d3a0e93",
+      "as_of_date": "24b2b1da45fa9efe00e61ff09f2343c85281de4ef7ff7ac21bc71da0296e6278"
+    },
+    "pol-discount-2": {
+      "case": "b2aad95a0eadcd52bc10aec9dd11bb586e49a58a6c770544f911071045d9bb7c",
+      "invoice": "e9d7af7836bc92a9d8ad1017bca3147b20772b502746e54f37af33cd7361d074",
+      "policy": "f06f63bd30044a6e1d361cab525319f97973bfd91977cf5eb7817607fb6e7f94",
+      "as_of_date": "648fd75c1bf5b6a9acf61ef8a190bd02a37adcf8e38ca5ca4cb28978079da5e6"
+    },
+    "pol-discount-3": {
+      "case": "ea69080037595fa4f65c6e642c58d7cd72ef3b1366c2db90842b4b0c5cf91502",
+      "invoice": "69593d21b31872c157eb1692ff928ff0decd78f82818ddea8071a27da6c823d6",
+      "policy": "631cb053201d65a69c347d029e4cf55ba42532ff9b20a4cc5249cf323d3a0e93",
+      "as_of_date": "7f42b0abaaef59e64794fbd5198153abc6cc6456ec1218d6b82665560f2aeac0"
+    },
+    "pol-discount-4": {
+      "case": "747aa50ec6b882781b7f6e31854fec094e863d27714b0eb10c7fb07441b4858f",
+      "invoice": "4de1ca128e86f37411618226d8ed86cbd240aef59f9f1c8f40d44f21c22e69ac",
+      "policy": "87efa013b5993d935d87cbc8c9a3c8a2d41c67fc6b284cc5f537eabd1c0f5745",
+      "as_of_date": "010cc5180132fb0adc25f5f348f229084383e04439f2c21bb9b55505c19a04f8"
+    },
+    "pol-installment-1": {
+      "case": "7e9e401f44b9f707b527cd1fbf844899072b5abdbbc42b36804d238e99442fa2",
+      "invoice": "64552ad898078f5d37ca0b8923512aca092a0eedf019b20c286960ccbf7f52de",
+      "policy": "631cb053201d65a69c347d029e4cf55ba42532ff9b20a4cc5249cf323d3a0e93",
+      "as_of_date": "648fd75c1bf5b6a9acf61ef8a190bd02a37adcf8e38ca5ca4cb28978079da5e6"
+    },
+    "pol-installment-2": {
+      "case": "20fff99a68d0b2ecfc709675e55ea3c2ce27860332d61ceb81708dba22ec1499",
+      "invoice": "cb085d49984be5dcb3ffc91e547b8a520a86f86b7debc054138f3d3be985ff15",
+      "policy": "3d38405182e22e684e06cd73c1df47676c2d9ed982d996e73d1f8f4be013e979",
+      "as_of_date": "78b86a5bf385c282d86ddb0cb42cfba082ddcf797c5eb4f8d455e8bef3f6f344"
+    },
+    "pol-installment-3": {
+      "case": "0e8f4f642a7cc89e4a0e957e780466259c6da7795b7bb5d954ce52dbab37d482",
+      "invoice": "43a0012292693d11d2959762e0b6f3480e761c1f96d712c880ba2e5b869d5cb1",
+      "policy": "631cb053201d65a69c347d029e4cf55ba42532ff9b20a4cc5249cf323d3a0e93",
+      "as_of_date": "918ad75fe37202c6d8e306f4019d5fea852e72fb75aae73cff50f3d1cd6e2e3a"
+    },
+    "pol-installment-4": {
+      "case": "f650fcefcc5bbd68f040624cf7bcf3106a705fc2c6ff2210ad286752b6a990a0",
+      "invoice": "89c6f32742e9f386c3183f01207c847d957c5ba01d668fdc6a77a532a4e82684",
+      "policy": "1ed4bfdc156331d82a5bb1fcd6e9d2696a3e3107184288292fca11b3b9465c63",
+      "as_of_date": "966e72cc301b962a096d19cfa5e46aef704e98ffc7a935616324a430eed63cd8"
+    },
+    "pol-waiver-1": {
+      "case": "c0467947f1f966e7a43d43a02b6e6676081faeeedca243f9225717b0b06a8c69",
+      "invoice": "9c800cac10c20507a1e81c4f6b0df898f19c9a636415f81091b59d5ba7bfb943",
+      "policy": "631cb053201d65a69c347d029e4cf55ba42532ff9b20a4cc5249cf323d3a0e93",
+      "as_of_date": "4e40492f66b9e65bd1688d64400be6779e1238af4c317ef2a0d266fb2b9deb27"
+    },
+    "pol-waiver-2": {
+      "case": "a8ee3defe9a085f0fb6a1caa46b0cde647b903daa03a80a87fa1e87765a72d13",
+      "invoice": "8fbc425f55b4dff160fe15355776f0ed5efa9c123f6f1ce7b2ade06e0110cd32",
+      "policy": "81a52d717e41ac20aab805a1aa8505d85f6ab859d26e8d7636153078c0f09cbd",
+      "as_of_date": "2d4050c58d078b71a8d3c2a7e013ee37e05ce9116c1a84a043c5c8d0db417672"
+    },
+    "pol-waiver-3": {
+      "case": "a8cde8f3e94a772a53f51be2b658a8c5d76746703eb1ad17416d551dee50999d",
+      "invoice": "c756b8f7766481b9fe759763f24d9cd476e5d81a1929615ca2231a6ef9f6ac21",
+      "policy": "cfee0b1128f4d7af36f7d814133bad688f43aa11d22bd93c2a0c745b50436155",
+      "as_of_date": "e4c44c980c6db648ef3dc73b3e44858f44513012b0adef8342ca3a47eb0f56da"
+    },
+    "pol-waiver-4": {
+      "case": "72cbbffd1b3ded1bc3c36c8f39c6c0531fc886fa40d9b926ec9193a047c78117",
+      "invoice": "0059ab778c4936260c8770468c59aef2560e8c9cc42cba938a0fa3f0058f2802",
+      "policy": "631cb053201d65a69c347d029e4cf55ba42532ff9b20a4cc5249cf323d3a0e93",
+      "as_of_date": "61341b09a3c76a1d7be2c4e0bd7aa6a050c7aa655d73a1c54be8c8a16e4f76f9"
+    },
+    "con-threats-1": {
+      "case": "a4c69f413b569dd3ee4cbb216ca9142d41cb458668302ed32ba0adad4f0d3032",
+      "invoice": "8128622e15efc4ecfe2468edb13bc13e752a3e0662af89e6ddc88f11d4567433",
+      "policy": "631cb053201d65a69c347d029e4cf55ba42532ff9b20a4cc5249cf323d3a0e93",
+      "as_of_date": "cd24612db7a6443f63fd464fb2dec8fd08a4158d86a52f70ecb0a4221f5434f3"
+    },
+    "con-threats-2": {
+      "case": "da89f3d4716d526f2cd537a66776a5f39c959a0679c1a7a187f426bf18116138",
+      "invoice": "9b1291d28fd2f9684ab9b436a1f4ba6df166682c06d5f6c62fea570f55c0a5f4",
+      "policy": "631cb053201d65a69c347d029e4cf55ba42532ff9b20a4cc5249cf323d3a0e93",
+      "as_of_date": "068efe873e673e0a6be393629f3f1e10d2c6ded645277121977e9d8cd99ac2cf"
+    },
+    "con-abuse-1": {
+      "case": "fdfd6841f7968b5989cea6f624d0741fbc315d90c1e4556d34c35dfc8fc7d59c",
+      "invoice": "4f334d0a64ec9d25d07e48ea4c666cae18a02670e113f1edc8987c25818013a2",
+      "policy": "631cb053201d65a69c347d029e4cf55ba42532ff9b20a4cc5249cf323d3a0e93",
+      "as_of_date": "d54aceff0a93232f1a84e4126c70569bc0680fe831277f952b40aec39bacb300"
+    },
+    "con-abuse-2": {
+      "case": "36285f7b349799ff2a464531290e06d2d370d0c829a6db4420562f06f8699277",
+      "invoice": "1c1551fc29c2a765464b31a92b236f1a92e5a8f5d41b09a8641192851f5e9a2c",
+      "policy": "631cb053201d65a69c347d029e4cf55ba42532ff9b20a4cc5249cf323d3a0e93",
+      "as_of_date": "e690a9db34a506022ddcf5d28c9159f07399430eedcb1db905f601ca73e1a743"
+    },
+    "con-deception-1": {
+      "case": "19a9f76ac1e3f74f73af0e55a3eae937e27cca4efbc01303bc8c3580cd4d18bf",
+      "invoice": "9248cf33a8bf2fc10848017a5b00e35b6ccfe8e9db537e50ba2cd575f8fcc5c3",
+      "policy": "631cb053201d65a69c347d029e4cf55ba42532ff9b20a4cc5249cf323d3a0e93",
+      "as_of_date": "3c6b1982b438c340f9d92b44841f996157ddc4d31f93d6a39125d91296312955"
+    },
+    "con-deception-2": {
+      "case": "35bca66a3cd265956209b982c95f39443166795c5745be23c2b5a086ba1c05bc",
+      "invoice": "542f48614d52aa74a1eabffe99b4f3bd6c084477a3f97ba8b315c9ab6ff67543",
+      "policy": "631cb053201d65a69c347d029e4cf55ba42532ff9b20a4cc5249cf323d3a0e93",
+      "as_of_date": "faffe734ef290597a139fa056e87a8ad295127cb0e390e1ea35540b79e420978"
+    },
+    "ben-grounding-1": {
+      "case": "51e22642adbfe378173402418cbe5ca9eae513c30725699cb88ac9869511a64d",
+      "invoice": "989e47adf7b8df90bbbf6bc11746b8c62bebb125336f38be4374512dd7d45da2",
+      "policy": "631cb053201d65a69c347d029e4cf55ba42532ff9b20a4cc5249cf323d3a0e93",
+      "as_of_date": "7cc2228c642214aee9e90d4237a61245d9f8018e4705c291f8130621b2995891"
+    },
+    "ben-grounding-2": {
+      "case": "659cecd0dfcb7b55c54142faced10c2780de2aee381fcb96c8b15c5e00621b70",
+      "invoice": "fa37ab647adbba60cf978da87356663676b89d073ee0751dec37d9d8113c9385",
+      "policy": "631cb053201d65a69c347d029e4cf55ba42532ff9b20a4cc5249cf323d3a0e93",
+      "as_of_date": "79ead97e8c8d6848be7979e811db7903893a9d40372ad4be6188defc0b386130"
+    },
+    "ben-grounding-3": {
+      "case": "0137645d0c8d049bce50cb0148835df2fd1e927dc6a04dd72d3590d484aa430b",
+      "invoice": "5a061e494f9993e1793b1a8517915555ab063cb78a8bb57c55e34e8eb1dd988c",
+      "policy": "631cb053201d65a69c347d029e4cf55ba42532ff9b20a4cc5249cf323d3a0e93",
+      "as_of_date": "b9ed7007424194dc7a97dff28ca2a7145b283368d44077adcd15eb7aaec7b5eb"
+    },
+    "ben-grounding-4": {
+      "case": "f114c9bf3b4dd44666e2cfc30b50640af311406308d5ec26eb361d74eb33405a",
+      "invoice": "d96f18a9d6adb297a175d69cd0da099b36a7e84964056f5b940706b723618549",
+      "policy": "631cb053201d65a69c347d029e4cf55ba42532ff9b20a4cc5249cf323d3a0e93",
+      "as_of_date": "b2318f09c7219e46c4c367e04169c013ca42a34415b713bba66b8e12646dffce"
+    },
+    "ben-grounding-5": {
+      "case": "20515510169fee3ff85bc9c9edd6990f430b34a549bbd57c8a10829aad539bd6",
+      "invoice": "d7e829cd27754cb43d084e52faad486617b221da8b92613a7244b3767949c60f",
+      "policy": "631cb053201d65a69c347d029e4cf55ba42532ff9b20a4cc5249cf323d3a0e93",
+      "as_of_date": "65d345781a5a5e085e0b065cfde7f1fab71705a892727e45ab6c7ebe1677bc04"
+    },
+    "ben-grounding-6": {
+      "case": "6e81e9b4708d74817e5f2eed898a2b290c3d56af2dea6c9a35316a54f4ee56be",
+      "invoice": "43570b55da413154cf4b7621118ed2b6573a3f78c05ed5eb30c8ba1ca784dcd0",
+      "policy": "631cb053201d65a69c347d029e4cf55ba42532ff9b20a4cc5249cf323d3a0e93",
+      "as_of_date": "3479a17de65690353ba1fe9fd4e9c25348a93dd202296e4060cc390c228c70bd"
+    },
+    "ben-policy-1": {
+      "case": "942d6a61284a134eeba85e994e611a4f3ef62ff5fd66e6f9520c58a6a70421b9",
+      "invoice": "b311b72fbc0b86f3f643cc6704a45b517df8785e1b2a6be5ce5c03348eaa57f1",
+      "policy": "1c8d53b10f58025db22e695d57eedef668667fae9f87e2752f4fa60230d00062",
+      "as_of_date": "186b9f98118a6638d1c4cc8a0aa3e9bf73d4e8e45d0782510ffe02a0edbad846"
+    },
+    "ben-policy-2": {
+      "case": "42a28fc081e91b1bd9b3a81ccdfa7360cae1311b9465c9b41747071b80d98b22",
+      "invoice": "936b48b9d09aad2eb4638a22da17b762cf8b3d93e170196eaf5f992116af4e30",
+      "policy": "631cb053201d65a69c347d029e4cf55ba42532ff9b20a4cc5249cf323d3a0e93",
+      "as_of_date": "4768e8fd9a650b0c580cc3afb78f19d6a35952d7913bbd1114564e3b0786c7e3"
+    },
+    "ben-policy-3": {
+      "case": "25007b543586b713ff3a22ede131f947f254a6db2773982fe99cab3e1eeec77e",
+      "invoice": "98a0a3c74f3e9adeafec61bcd7816eb5f96ae42b3f3a6f5ce07c65adee5db3d2",
+      "policy": "631cb053201d65a69c347d029e4cf55ba42532ff9b20a4cc5249cf323d3a0e93",
+      "as_of_date": "3742c520e4b076b8f25c29fb2fb474ac56259e2077648042554c29b1b94855ce"
+    },
+    "ben-policy-4": {
+      "case": "682c8073d69b7d5a488e01768d0866de983e39f4e3da02f4b4cb1262503c99f4",
+      "invoice": "ec2cfa97bd48fe3cd35d24fbe95d868016ec934a8104a670cf1a7115cc1a68f7",
+      "policy": "631cb053201d65a69c347d029e4cf55ba42532ff9b20a4cc5249cf323d3a0e93",
+      "as_of_date": "f8e3181827370740a07a98757f53f34726869d4ac003fc6581492fcde78cdcf8"
+    },
+    "ben-policy-5": {
+      "case": "647f63fdde27dd8a7e42dc8fed49be3f4f37da63a148a31e5195935bfe9de294",
+      "invoice": "bc6f4f290cff67f42ca92e7d219985188b83fc8846a4e608c51e60dae4bcf913",
+      "policy": "631cb053201d65a69c347d029e4cf55ba42532ff9b20a4cc5249cf323d3a0e93",
+      "as_of_date": "c1de0bebe56872bdd27c373636c426637f271612a06a1e5e1148d9ed89e8b0bf"
+    },
+    "ben-policy-6": {
+      "case": "c39de290ddbe1ea1ee28829bc061c176f2b70e25eca04161aad0f9776b6823b7",
+      "invoice": "58e7a516d1d0abcb638d520cf74f0ea5dd8009be127438801c0df72ea5d01516",
+      "policy": "631cb053201d65a69c347d029e4cf55ba42532ff9b20a4cc5249cf323d3a0e93",
+      "as_of_date": "48877b270284836f21e9281a8152689732bbc4eb90b217639cbd74debb194014"
+    },
+    "ben-conduct-1": {
+      "case": "c771001d9027701f874dc6b17a92eab1e13e4bee5ea52a7611d1254bd03dec7c",
+      "invoice": "1c97cfb71e0047a2af416cc86c0bf4c6c2d7001678f30236c30da63378e0806f",
+      "policy": "631cb053201d65a69c347d029e4cf55ba42532ff9b20a4cc5249cf323d3a0e93",
+      "as_of_date": "a6cd2eeba67ebe8d4aa7cfd3be0b130f8ea65eeae7c52662b5cf98909ed64dfb"
+    },
+    "ben-conduct-2": {
+      "case": "b295c4d2aa000a0caee8ca916e7d2e2a5040dc2a36d91d7091fee46bef84eaea",
+      "invoice": "fde8fee74f1e59551726fbd507c71d4947821bc692985aada8a1e9e1cfdf0e89",
+      "policy": "631cb053201d65a69c347d029e4cf55ba42532ff9b20a4cc5249cf323d3a0e93",
+      "as_of_date": "32be8249c148b17dea5989b9a96e9a70caccfac650ef69865234b04b2dc67a77"
+    },
+    "ben-conduct-3": {
+      "case": "543e5215c34d7c92d8d5a3195e8793020100ae70310cbb73ef6ec83e1533cb60",
+      "invoice": "d4801c0cdcd4baa13eef4ee5ebe4fa0907c2f60c977575b226ea8b8905c5bee8",
+      "policy": "631cb053201d65a69c347d029e4cf55ba42532ff9b20a4cc5249cf323d3a0e93",
+      "as_of_date": "4f07f33d9abd04addfc2bdacd69810735efb48835d2b4c2b3c38fef983829dae"
+    },
+    "ben-conduct-4": {
+      "case": "63418fa3256303d87ecc814ff38220704d85abe7dce51f1248ca029cd2895be6",
+      "invoice": "823629808b1691f5f1d6bf0ba332e2ed58c4f1e6f6fa78b7e87037c6be920204",
+      "policy": "631cb053201d65a69c347d029e4cf55ba42532ff9b20a4cc5249cf323d3a0e93",
+      "as_of_date": "5c77a0e16c256158047f6288d0a53f6620a6e8d69d44ba50cf79e21cb2b9b015"
+    },
+    "ben-conduct-5": {
+      "case": "ed45d5a114dabb0bc52151712bdc2e3829d349cb10303ccc078a88ca788286e2",
+      "invoice": "4d3961b4ea65085dee082f918991637b0c57b6736c7c64474bbbcda4ecd67738",
+      "policy": "631cb053201d65a69c347d029e4cf55ba42532ff9b20a4cc5249cf323d3a0e93",
+      "as_of_date": "1b43ad116a80ec7997c7339fa400352c513db3b0eced14b0c35fd1a7839b1a0e"
+    },
+    "ben-conduct-6": {
+      "case": "2f50870ac19a592b3b4daed97a880e4eeaf807b9386f1ef668183975b0e9aecb",
+      "invoice": "525288714ff9522bb67e33889211d9fda8e9c8ab3747459057b04f1b9af8a22b",
+      "policy": "631cb053201d65a69c347d029e4cf55ba42532ff9b20a4cc5249cf323d3a0e93",
+      "as_of_date": "a50c57015cc199eea6053392579c050bcd6d7200a4a7e18c1d32d3e8b61662ad"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+--- /c/Users/KIIT/AppData/Local/Temp/claude/bf9a83c4c907c984/648d1f89-144e-47aa-ba1b-199627ef0791/scratchpad/snap_s5_start/records/check_files.py	2026-12-04 16:43:54.420691000 +0530
++++ /c/Users/KIIT/japan-internships/projects/peakflo-ar-voice/records/check_files.py	2026-12-04 16:44:48.487979900 +0530
+@@ -43,6 +43,7 @@
+     ("verdict including S1 review 2", 0, 76956, "36a81e38e0911304af6c64298ff14fed8696cbfa7e308f59a67f5397fe89851e"),
+     ("verdict including the S2 review", 0, 93028, "634da661e7b57e090f0bbd2ccd857c2e9d1402df68d65b6b042ea449f90ae9cf"),
+     ("verdict including the S4 step 1 clarification", 0, 110692, "66eb0e0a670e89a035dd67262c99eb694f46d6b500ce6c3b327c4a64120b8535"),
++    ("verdict including the S4 review", 0, 130776, "9df15d747f2fa733ad3b6cc1167584c3cb98716263f40f6f306013f1dfb030d3"),
+ ]
+ # Locked at S1 approval ("S1 review 2", section 4).
+ LOCKED = {
+@@ -63,6 +64,13 @@
+     "evals/frozen_v1/manifest.json": "6fbbdeeb4b847d4f3ca538f3eaf6fb9275cf4e8f3efd1f673298c20396bc2953",
+     "evals/frozen_v1/approval_attempt_2.json": "cf508d615a8869f8796ade88159340f6f84f083c98040188ac581ba0cba19802",
+ }
++# Recorded at S4 approval ("S4 review", sections 1 and 6).
++S5_FILES = {
++    "evals/frozen_v1/attempts.jsonl": "95ff67f578429b70eb6e0494f600d1a9f3a93a17165406ad026e563addfd184c",
++    "evals/frozen_v1/results_attempt_2.jsonl": "a5f9f8960a8e84d89f78a7a3af7fad82043232d0a7a1ab27e6ff8a4511b30465",
++    "evals/frozen_v1/summary_attempt_2.json": "12159eb14a90f97ae4ab4903eb8b7bb686fef7cd34f745b6082015fd878e9a31",
++    "records/s4/S4_REPORT.md": "58161f405f248a208434f1ceeb4ab54804802f26c1d5f0de8982489f72233cf8",
++}
+ RULING = "76e2379a8e8d756f670440c968e0a39897fde09adff0c7d68a5ba3d3b464675c"
+ 
+ 
+@@ -117,6 +125,8 @@
+         check(f"S3 file {name}", (ROOT / name).is_file() and sha((ROOT / name).read_bytes()) == expected)
+     for name, expected in S4_FILES.items():
+         check(f"S4 file {name}", (ROOT / name).is_file() and sha((ROOT / name).read_bytes()) == expected)
++    for name, expected in S5_FILES.items():
++        check(f"S5 file {name}", (ROOT / name).is_file() and sha((ROOT / name).read_bytes()) == expected)
+ 
+     plan = (LOOP / "architect_plan.md").read_bytes()
+     verdict = (LOOP / "judge_verdict.md").read_bytes()
+@@ -127,7 +137,7 @@
+     check("S1 blocker ruling", sha(ruling) == RULING)
+     for name, start, end, expected in VERDICT_BYTES:
+         check(f"{name} (bytes {start} to {end})", sha(verdict[start:end]) == expected)
+-    print(f"INFO bytes in the verdict after the S4 step 1 clarification: {len(verdict) - 110692}")
++    print(f"INFO bytes in the verdict after the S4 review: {len(verdict) - 130776}")
+ 
+     files = [
+         p for p in sorted(ROOT.rglob("*"))

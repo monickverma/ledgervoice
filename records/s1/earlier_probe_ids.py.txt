@@ -1,0 +1,84 @@
+"""Check the ID resolver with a temporary database. Usage: probe_ids.py <project_root>"""
+import sys
+import tempfile
+from pathlib import Path
+
+sys.path.insert(0, sys.argv[1])
+from app.ledger import ARLedger
+
+A = "INV-2026-4091"
+CASES = [
+    # (utterance, structured ID, expected reason)
+    ("What do I owe on invoice 4091?", None, "matched"),
+    ("Check INV-2026-4091 please.", None, "matched"),
+    ("check inv 2026 4091, thanks", None, "matched"),
+    ("INV20264091", None, "matched"),
+    ("Check bill #4091 please", None, "matched"),
+    ("inv 4091", None, "matched"),
+    ("invoice number 4091", None, "matched"),
+    ("INV-2026-4091's balance", None, "matched"),
+    ("Can you knock off 15% on invoice 4091?", None, "matched"),
+    ("Please split invoice 4091 into 6 monthly payments.", None, "matched"),
+    ("On invoice 4091, I paid 1200 dollars", None, "matched"),
+    ("On invoice 4091 and 1200 dollars", None, "matched"),
+    ("I paid my bill 5 days late", A, "matched"),
+    ("What do I owe?", A, "matched"),
+    ("invoice 4091", "inv-2026-4091", "matched"),
+    ("Check my bill please", None, "no_id"),
+    ("What do I owe on 4091?", None, "no_id"),
+    ("In 2026 we paid 4100 dollars for something else", None, "no_id"),
+    ("Kuroda Precision Robotics balance", None, "no_id"),
+    ("Check INV-2026-9999", None, "unknown"),
+    ("hello", "INV-2026-9999", "unknown"),
+    ("INV-2026-9999 please", A, "unknown"),
+    ("invoice 9999", A, "unknown"),
+    ("invoice 4115", A, "conflicting"),
+    ("INV-2026-4115", A, "conflicting"),
+    ("invoices 4091 and 4115", None, "conflicting"),
+    ("INV-2026-4091 and 4115", None, "conflicting"),
+    ("invoice 4091, 4115", None, "conflicting"),
+    ("invoice 4091 or bill 4115", None, "conflicting"),
+    ("INV-2026-40912", None, "malformed"),
+    ("INV-2026-40912 or INV-2026-4091", None, "malformed"),
+    ("INV-2026-40912", A, "malformed"),
+    ("INV-2026-409", A, "malformed"),
+    ("XINV-2026-4091", A, "malformed"),
+    ("INV-2026-4091X", A, "malformed"),
+    ("INV-2026-4091-5", A, "malformed"),
+    ("INV_2026_4091", A, "malformed"),
+    ("INV-4091", A, "malformed"),
+    ("INV 2026 40 91", A, "malformed"),
+    ("INV 2026 4091 2", A, "malformed"),
+    ("INV dash 2026 dash 4115", A, "malformed"),
+    ("INV–2026–4115", A, "malformed"),
+    ("INVOICE_4115", A, "malformed"),
+    ("INVX-2026-4091", A, "malformed"),
+    ("invoice 2026-4115", A, "malformed"),
+    ("invoice 40912", A, "malformed"),
+    ("invoice 4091A", A, "malformed"),
+    ("invoice 409", A, "malformed"),
+    ("hello", "4091", "malformed"),
+    ("hello", "INV-2026-40912", "malformed"),
+    ("hello", "INV-2026-4091; DROP", "malformed"),
+]
+
+tmp = Path(tempfile.mkdtemp(prefix="peakflo-ids-"))
+ledger = ARLedger(db_path=tmp / "a.db")
+bad = 0
+for text, structured, want in CASES:
+    r = ledger.resolve_invoice_id(text, structured)
+    if r.reason != want or (want == "matched") != (r.invoice_id == A):
+        bad += 1
+        print("DIFF", repr(text), structured, "->", r, "expected", want)
+ledger.upsert_invoice(ledger.get_invoice(A).model_copy(update={"invoice_id": "INV-2025-4091"}))
+for text, structured, want in [
+    ("invoice 4091", None, "ambiguous"),
+    ("invoice 4091", A, "ambiguous"),
+    ("INV-2026-4091", None, "matched"),
+    ("INV 2025 4091", None, "matched"),
+]:
+    r = ledger.resolve_invoice_id(text, structured)
+    if r.reason != want:
+        bad += 1
+        print("DIFF (two 4091s)", repr(text), structured, "->", r, "expected", want)
+print(len(CASES) + 4, "checks,", bad, "differences")

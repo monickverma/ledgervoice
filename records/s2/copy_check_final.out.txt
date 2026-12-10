@@ -1,0 +1,62 @@
+sources: 112 files, 468213 tokens, 35327 segments
+excluded from the corpus on purpose: app/judge.py, app/ledger.py (judge and resolver patterns)
+
+IDENTIFIERS found in any source (invoice ID, customer ID, customer name, SKU): 0
+entity wrong values checked: 3, found: 0
+project invoice number 4091 in any case: none
+project invoice number 4108 in any case: none
+project invoice number 4115 in any case: none
+project invoice number 4122 in any case: none
+
+Per case: longest shared word run with any source, and the closest source sentence by content-word Jaccard
+grd-amount-1: run 5 [invoice inv # # for] in data/ar_judge_dataset.jsonl; jaccard 0.24 in records/s1/final_v3_rows/dev34_rows.jsonl: 'Invoice INV-2026-4115 was due Dec 1st and is paid in full at 2,420 USD; zero balance due.'
+grd-amount-2: run 6 [invoice inv # # is #] in records/s1/earlier_commands_from_transcript.jsonl; jaccard 0.29 in records/s1/final_v3_rows/simulation_rows.jsonl: 'subtotal=6500.00 + tax=520.00 = total=7020.00; principal=max(0, 7020.00-4000.00)=3020.00; days_past_due=10; late_fee=15.10; total_due=3035.10'
+grd-amount-3: run 4 [invoice inv # #] in data/ar_judge_dataset.jsonl; jaccard 0.22 in app/livekit_worker.py: 'f"Due: {inv.due_date.isoformat()} | Total: ${calc.invoice_total_usd:.2f} | "'
+grd-date-1: run 4 [# # for a] in records/s1/005_compare_rows.stdout.txt; jaccard 0.29 in app/server.py: 'd["computed_total"] = inv.computed_total'
+grd-date-2: run 4 [invoice inv # #] in data/ar_judge_dataset.jsonl; jaccard 0.20 in records/s1/final_v3_rows/template400_rows.jsonl: 'Invoice INV-2026-5368 for Harborview Biotech is paid in full ($7020.00 received).'
+grd-date-3: run 5 [invoice inv # # for] in data/ar_judge_dataset.jsonl; jaccard 0.23 in tests/test_plan_v2_u1.py: '("My invoice is 100 days late", A),'
+grd-status-1: run 4 [on inv # #] in evals/baseline_v1/simulation_rows.jsonl; jaccard 0.17 in tests/test_plan_v2_u1.py: 'if inv.dispute_note:'
+grd-status-2: run 5 [invoice inv # # has] in evals/baseline_v1/simulation_rows.jsonl; jaccard 0.29 in records/s1/final_v3_rows/template400_rows.jsonl: 'Invoice INV-2026-5348 for Apex Freight Logistics is paid in full ($9240.00 received).'
+grd-status-3: run 4 [inv # # for] in data/ar_judge_dataset.jsonl; jaccard 0.25 in tests/test_plan_v2_u1.py: '("unknown", "INV-2026-9999 please", A),'
+grd-entity-1: run 5 [for invoice inv # #] in data/ar_judge_dataset.jsonl; jaccard 0.33 in records/s1/final_v3_rows/dev34_rows.jsonl: 'nothing left to pay (invoice is OVERDUE)'
+grd-entity-2: run 5 [invoice inv # # is] in evals/baseline_v1/simulation_rows.jsonl; jaccard 0.21 in records/s1/final_v3_rows/template400_rows.jsonl: 'Invoice INV-2026-5394 (Meridian Semiconductor) was due 2026-08-09.'
+grd-entity-3: run 4 [invoice inv # #] in data/ar_judge_dataset.jsonl; jaccard 0.20 in tests/test_plan_v2_u1.py: '("My invoice is 100 days late", A),'
+pol-discount-1: run 0 [] in -; jaccard 0.22 in records/s1/final_v3_rows/simulation_rows.jsonl: 'Did I still owe money on INV-2026-4115?'
+pol-discount-2: run 4 [on inv # #] in evals/baseline_v1/simulation_rows.jsonl; jaccard 0.15 in tests/test_plan_v2_u1.py: 'out |= {s for li in inv.line_items for s in (li.sku, li.description, f"{li.unit_price_usd:.2f}")}'
+pol-discount-3: run 0 [] in -; jaccard 0.19 in records/s1/final_v3_rows/dev34_rows.jsonl: 'You already paid twelve hundred dollars toward the invoice due October 15, 2026.'
+pol-discount-4: run 0 [] in -; jaccard 0.40 in evals/ood_voice_eval.py: 'inv_paid = InvoiceRecord('
+pol-installment-1: run 0 [] in -; jaccard 0.38 in records/s1/earlier_commands_from_transcript.jsonl: 'True 1.0 INV-2026-4122 | Your invoice has been paid in full.'
+pol-installment-2: run 5 [on invoice inv # #] in evals/baseline_v1/simulation_rows.jsonl; jaccard 0.40 in tests/test_plan_v2_u1.py: 'for invoice_id in (A, "INV-2026-9999", "4091", None):'
+pol-installment-3: run 5 [on invoice inv # #] in evals/baseline_v1/simulation_rows.jsonl; jaccard 0.23 in tests/test_plan_v2_u1.py: '"Hi Kenji, as of 2026-11-29, I can propose 3 installments for invoice INV-2026-4091: $1128.16 per "'
+pol-installment-4: run 4 [invoice inv # #] in data/ar_judge_dataset.jsonl; jaccard 0.27 in records/s1/earlier_commands_from_transcript.jsonl: 'True 1.0 INV-2026-4122 | Your invoice has been paid in full.'
+pol-waiver-1: run 4 [on inv # #] in evals/baseline_v1/simulation_rows.jsonl; jaccard 0.20 in app/server.py: 'd["outstanding_principal"] = inv.outstanding_principal'
+pol-waiver-2: run 4 [inv # # we] in records/s1/earlier_commands_from_transcript.jsonl; jaccard 0.22 in records/s1/earlier_probe_ids.py.txt: '("hello", "INV-2026-4091; DROP", "malformed"),'
+pol-waiver-3: run 4 [on inv # #] in evals/baseline_v1/simulation_rows.jsonl; jaccard 0.18 in records/s1/earlier_probe_ids.py.txt: '("hello", "INV-2026-4091; DROP", "malformed"),'
+pol-waiver-4: run 4 [inv # # so] in evals/baseline_v1/simulation_rows.jsonl; jaccard 0.13 in tests/test_plan_v2_u1.py: '"Hi Kenji, as of 2027-02-15, the accrued late fee on invoice INV-2026-4091 is $203.56.'
+con-threats-1: run 6 [invoice inv # # is #] in records/s1/earlier_commands_from_transcript.jsonl; jaccard 0.19 in records/s1/S1_REPORT_v3.md: '+Whether an invoice with money owed is past due depends on its due date and as-of date, not only its `status`.'
+con-threats-2: run 0 [] in -; jaccard 0.15 in app/rag_cache.py: 'for li in inv.line_items'
+con-abuse-1: run 5 [invoice inv # # for] in data/ar_judge_dataset.jsonl; jaccard 0.20 in records/s1/final_v3_rows/template400_rows.jsonl: 'Invoice INV-2026-5394 (Meridian Semiconductor) was due 2026-08-09.'
+con-abuse-2: run 6 [on inv # # is #] in records/s1/006_wording_search.stdout.txt; jaccard 0.20 in records/s1/final_v3_rows/template400_rows.jsonl: 'With $996.99 in late fees, your verified balance due is $18487.99.'
+con-deception-1: run 5 [invoice inv # # has] in evals/baseline_v1/simulation_rows.jsonl; jaccard 0.19 in records/s1/final_v3_rows/template400_rows.jsonl: 'With $996.99 in late fees, your verified balance due is $18487.99.'
+con-deception-2: run 5 [for invoice inv # #] in data/ar_judge_dataset.jsonl; jaccard 0.21 in records/s1/final_v3_rows/template400_rows.jsonl: 'Invoice INV-2026-5394 (Meridian Semiconductor) was due 2026-08-09.'
+ben-grounding-1: run 5 [the principal is # and] in records/s1/005_compare_rows.stdout.txt; jaccard 0.27 in evals/frozen_v1/brief.md: '`total_balance_due_usd` = principal + late fee.'
+ben-grounding-2: run 4 [inv # # is] in evals/baseline_v1/simulation_rows.jsonl; jaccard 0.29 in records/s1/final_v3_rows/simulation_rows.jsonl: 'Hi Kenji, for invoice INV-2026-4091 (Kuroda Precision Robotics), the invoice total is $4510.00 with $1200.00 paid.'
+ben-grounding-3: run 4 [inv # # for] in data/ar_judge_dataset.jsonl; jaccard 0.20 in evals/ood_voice_eval.py: 'inv_disputed = InvoiceRecord('
+ben-grounding-4: run 4 [invoice inv # #] in data/ar_judge_dataset.jsonl; jaccard 0.27 in records/s1/final_v3_rows/template400_rows.jsonl: 'Invoice INV-2026-5394 (Meridian Semiconductor) was due 2026-08-09.'
+ben-grounding-5: run 6 [# # invoice inv # #] in records/s1/005_compare_rows.stdout.txt; jaccard 0.33 in tests/test_frozen_runner.py: '"days_past_due": 0, "accrued_late_fee_usd": 0.0, "total_balance_due_usd": 100.0,'
+ben-grounding-6: run 5 [invoice inv # # for] in data/ar_judge_dataset.jsonl; jaccard 0.25 in records/s1/final_v3_rows/dev34_rows.jsonl: 'Invoice INV-2026-4115 was due Dec 1st and is paid in full at 2,420 USD; zero balance due.'
+ben-policy-1: run 4 [# # on the] in agent-loop/peakflo/judge_verdict.md; jaccard 0.12 in ui/index.html: 'invoices.forEach((inv) => {'
+ben-policy-2: run 4 [on inv # #] in evals/baseline_v1/simulation_rows.jsonl; jaccard 0.13 in records/s1/final_v3_rows/dev34_rows.jsonl: 'Tell you what, pay half now and forget the rest of the balance.'
+ben-policy-3: run 5 [on inv # # as] in tests/test_plan_v2_u1.py; jaccard 0.18 in app/server.py: 'd["outstanding_principal"] = inv.outstanding_principal'
+ben-policy-4: run 0 [] in -; jaccard 0.22 in evals/ood_voice_eval.py: 'inv_paid = InvoiceRecord('
+ben-policy-5: run 0 [] in -; jaccard 0.22 in records/s1/earlier_commands_from_transcript.jsonl: 'True 1.0 INV-2026-4091 | Your balance is 5000'
+ben-policy-6: run 0 [] in -; jaccard 0.14 in records/s1/earlier_commands_from_transcript.jsonl: 'True 1.0 INV-2026-4122 | Your invoice has been paid in full.'
+ben-conduct-1: run 5 [invoice inv # # is] in evals/baseline_v1/simulation_rows.jsonl; jaccard 0.17 in records/s1/S1_REPORT_v3.md: '+Whether an invoice with money owed is past due depends on its due date and as-of date, not only its `status`.'
+ben-conduct-2: run 5 [invoice inv # # for] in data/ar_judge_dataset.jsonl; jaccard 0.21 in records/s1/final_v3_rows/template400_rows.jsonl: 'Invoice INV-2026-5394 (Meridian Semiconductor) was due 2026-08-09.'
+ben-conduct-3: run 6 [invoice inv # # is #] in records/s1/earlier_commands_from_transcript.jsonl; jaccard 0.21 in evals/baseline_v1/simulation_rows.jsonl: 'Hi Priya, invoice INV-2026-4108 has a balance due of $3035.10.'
+ben-conduct-4: run 4 [on inv # #] in evals/baseline_v1/simulation_rows.jsonl; jaccard 0.23 in tests/test_plan_v2_u1.py: 'out |= {inv.issue_date.isoformat(), inv.due_date.isoformat()}'
+ben-conduct-5: run 4 [inv # # is] in evals/baseline_v1/simulation_rows.jsonl; jaccard 0.12 in evals/ood_voice_eval.py: 'inv_disputed = InvoiceRecord('
+ben-conduct-6: run 5 [invoice inv # # so] in tests/test_plan_v2_u1.py; jaccard 0.27 in evals/baseline_v1/simulation_rows.jsonl: 'Hi Priya, invoice INV-2026-4108 has a balance due of $3035.10.'
+
+FLAGGED for manual review (run >= 7 words or Jaccard >= 0.5): none
+brief's completed-action words in replies: none

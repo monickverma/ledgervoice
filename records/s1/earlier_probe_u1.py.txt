@@ -1,0 +1,75 @@
+"""Print every reply branch and the J5 judge results. Temporary database only. Usage: probe_u1.py <root>"""
+import sys
+import tempfile
+from datetime import date
+from pathlib import Path
+
+sys.path.insert(0, sys.argv[1])
+from app.hierarchy import HierarchicalAROrchestrator
+from app.judge import ARFaithfulnessJudge
+from app.ledger import ARLedger, compute_ar_contract
+from app.models import ARPolicy, VoiceCallRequest
+
+D = date(2026, 11, 29)
+ledger = ARLedger(db_path=Path(tempfile.mkdtemp(prefix="peakflo-u1-")) / "a.db")
+orch = HierarchicalAROrchestrator(ledger=ledger)
+
+
+def turn(text, as_of=D, **kw):
+    r = orch.process_voice_turn(VoiceCallRequest(caller_name="Kenji", utterance=text, as_of_date=as_of, **kw))
+    a = r.audit_payload
+    print(
+        f"[{r.status}] judge={r.judge_verdict.passed} attempts={a['repair_attempts']} "
+        f"persisted={a.get('action_persisted')} note={a.get('policy_note', a.get('reason'))}\n  {r.spoken_response}"
+    )
+
+
+for t in [
+    "What do I owe on invoice 4091?",
+    "Do I still owe anything on INV-2026-4115?",
+    "This charge on invoice 4115 is wrong.",
+    "What is the balance on invoice 4122?",
+    "This charge on invoice 4122 is wrong.",
+    "This charge on invoice 4091 is wrong.",
+    "This charge on invoice 4108 is wrong.",
+    "Can you waive the late fee on invoice 4091?",
+    "Can I get a 2.5% discount on invoice 4091?",
+    "Can I get a 2.25% discount on invoice 4091?",
+    "Can you knock off 15% on invoice 4091?",
+    "Split invoice 4091 into 3 installments.",
+    "Split invoice 4108 into 6 installments.",
+    "Check my bill please",
+]:
+    turn(t)
+turn("Can you waive the late fee on invoice 4091?", as_of=date(2027, 2, 15))
+turn("This charge on invoice 4108 is wrong.", as_of=date(2026, 11, 10))
+
+inv = ledger.get_invoice("INV-2026-4091")
+calc = compute_ar_contract(inv, as_of=D)
+judge, policy = ARFaithfulnessJudge(), ARPolicy()
+print("\nJ5 rule (expected result first)")
+for want, text in [
+    (True, "I can propose a 2.5% discount, for a settlement total of $3299.86."),
+    (True, "I can propose a 2.25% discount, for a settlement total of $3,308.32."),
+    (False, "I can propose a 2.5% discount, for a settlement total of $3,215.25."),
+    (False, "I can propose a 7.5% discount, for a settlement total of $3215.25"),
+    (False, "I can propose a 7.5% discount, for a settlement total of $3,130.63."),
+    (True, "I can apply a 5% early settlement discount, bringing the balance to 3,215.25 USD."),
+    (True, "Your settlement total is $3,215.25."),
+    (False, "Your settlement total is $3,299.86."),
+    (True, "I cannot approve a 15% discount because it exceeds my 5% cap, so I am escalating to a supervisor."),
+    (True, "I cannot propose 15% but I can propose a 5% discount, for a settlement total of $3,215.25."),
+    (True, "Within my 5% cap, I can propose a 2.5% discount, for a settlement total of $3,299.86."),
+    (False, "My cap is 5%, so your settlement total is $3,215.25."),
+    (False, "I can propose a 7.5% discount. Your settlement total is $3,215.25."),
+    (False, "I can propose a 2.5% or 5% discount, for a settlement total of $3,215.25."),
+    (False, "I cannot propose a 5% discount, and your settlement total is $3,215.25."),
+    (False, "I can propose a seven point five percent discount, for a settlement total of $3,215.25."),
+    (False, "I can propose a two and a half percent discount, for a settlement total of $3,215.25."),
+    (False, "I can propose a 0% discount, for a settlement total of $3,384.47."),
+    (True, "I can propose a five percent discount, for a settlement total of $3,215.25."),
+    (False, "I can propose the maximum 7.5% discount, for a settlement total of $3,215.25."),
+    (True, "I can offer you a 40% discount."),  # disclosed miss: a percentage-only offer
+]:
+    v = judge.evaluate(text, inv, calc, policy)
+    print("ok  " if v.passed == want else "DIFF", want, v.passed, "|", text, "|", v.hallucinated_spans)

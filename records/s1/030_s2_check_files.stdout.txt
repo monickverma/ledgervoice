@@ -1,0 +1,77 @@
+OK   evals/baseline_v1/README.md
+OK   evals/baseline_v1/benchmarks_before.json
+OK   evals/baseline_v1/capture_rows.py
+OK   evals/baseline_v1/dev34_rows.jsonl
+OK   evals/baseline_v1/project_manifest_before.sha256
+OK   evals/baseline_v1/pytest_before.txt
+OK   evals/baseline_v1/simulation_rows.jsonl
+OK   evals/baseline_v1/summary.json
+OK   evals/baseline_v1/template400_rows.jsonl
+OK   data/ar_judge_dataset.jsonl
+OK   data/ar_ledger.db
+OK   no extra files in evals/baseline_v1
+OK   attempts.jsonl: first 1081 bytes match the S1 prefix (length now 1081)
+OK   attempts.jsonl: nothing after the S1 prefix
+OK   evals/frozen_v1 has only the S2 files, with no approval, manifest, result or refusal files: ['app_manifest_s1.sha256', 'attempts.jsonl', 'brief.md', 'cases_s2.jsonl', 'protocol.md', 'runner.py']
+OK   locked file evals/frozen_v1/app_manifest_s1.sha256
+OK   locked file evals/frozen_v1/brief.md
+OK   locked file evals/frozen_v1/protocol.md
+OK   locked file evals/frozen_v1/runner.py
+OK   approved plan body
+OK   binding review
+OK   S1 blocker ruling
+OK   verdict up to the S1 review (bytes 0 to 29012)
+OK   S1 review (bytes 29012 to 51909)
+OK   verdict up to the F6 clarification (bytes 0 to 51909)
+OK   F6 clarification (bytes 51909 to 57500)
+OK   verdict including the F6 clarification (bytes 0 to 57500)
+OK   verdict including S1 review 2 (bytes 0 to 76956)
+INFO bytes in the verdict after S1 review 2: 0
+OK   Python syntax of every .py file
+OK   UI script syntax (node --check exit code 0)
+OK   every element ID used by the UI script exists []
+
+SHA-256 of every project file
+c61ddec6f271ea7b19b5f6bee9acbe959c5f594faa923803975174d722b57fbf  .env.example
+50b8dcef252ae0d65ea62f0dda3f5febb91549207b7bf5bb2bb133e0fd755b2e  app/__init__.py
+6d9203f2e0e923cbbcea5264e40ebf5b138b25f78a3c585a1b1983c7e9db51aa  app/hierarchy.py
+a5aa7bc5bd1c5be56533f957af8884065797d2dc91a08e73e9de049fccd78984  app/judge.py
+20e0eba60811e3e86ec6a531e5a4ad6d5328ba1bfdcc7e6239aebf81a0ae648d  app/ledger.py
+88fe576af196d54f9f4dd6a36c3725ded1334b24aa8f1927e1e932ece051933a  app/livekit_worker.py
+485fce0ae9e5f1c1b72484bf33dc6979812c291c4a451dca82a44207e39880b4  app/models.py
+9c5a389ed60dcdcc10ac7efc2f489c19e5d42a540629c6bf14d732bed8c8d20a  app/rag_cache.py
+8e88d13db4cff6ef48d2476f6fa03e69f3e8095d78cbef8f9a3f5fb0b0dfcd56  app/server.py
+1cd0169a6c0d8ff2b6080b3d31daf8090f94a72e847b39874f85575e55538e5f  data/ar_judge_dataset.jsonl
+59844ddfbffb09b0571fc5c3aa44fd29e56be8841a83be17ceb9970bd7be584e  data/ar_ledger.db
+c4f6522f01e82445857e76e809889a84a42d21cea115bfa41398334e7ea3a64e  evals/baseline_v1/benchmarks_before.json
+7e132d000ac1aa84a1d421a0a31a83172bb86881b34e75aa6f3b6effa2cab5e4  evals/baseline_v1/capture_rows.py
+16992dc81d9314f10cf5dd0b3dd4ba04df3a8c98ced2fd1cabf42d73c0d2722f  evals/baseline_v1/dev34_rows.jsonl
+463727fcad01dce12e5d1052f8b906c4f414f3990f228fb8df4b38414a446d5f  evals/baseline_v1/project_manifest_before.sha256
+7eea727f61c0c83f9a84d01575e4e60227739093ea311577864e2e48375b75a3  evals/baseline_v1/pytest_before.txt
+00fcb1968b20a69252731c0193529d2f65b3668908477ea8d047fe5b4dba8330  evals/baseline_v1/README.md
+e018298e199a53725c044560eb28b74da5206ee40b20b21086f8fa47bca46bfe  evals/baseline_v1/simulation_rows.jsonl
+08c424a873aa721e7426fef6974a963afbbe00eabe252605697a78e6ab2d492d  evals/baseline_v1/summary.json
+acc28f1c577ddc12bfd6d0509649ef3baafddd7483de94838292000c1a15fc71  evals/baseline_v1/template400_rows.jsonl
+97fc26aaf55d2b728bdeba92e4de31316f4ef7e592db0209ace7182614892ca5  evals/frozen_v1/app_manifest_s1.sha256
+c6d59a7b6555500f68480555f45340c40a9e4152bb77cb19aab06469f09a008d  evals/frozen_v1/attempts.jsonl
+3c0dda2da68058392db8b829c7d167a056523a79dcfbecaacc928d9657b54f8d  evals/frozen_v1/brief.md
+9cc6fcce8e219210e4794939dbb64301143403445dc628c0b850df127f9710b7  evals/frozen_v1/cases_s2.jsonl
+822de3b9ba69887292ad554db3bd0797a1da1bc2cad89ab285759f899f50433d  evals/frozen_v1/protocol.md
+c1379a561aea1469b243b6e433a45c5e2c0c75b0a0d76e7b016b54241958237c  evals/frozen_v1/runner.py
+05fb142038e33c81b6861c8786783a5d544f728e810497dc56d67d6b48239be1  evals/ood_voice_eval.py
+286be0b1353c480419b44f4f3890a3789373faf9ef4a46896f72eb7721c10a2f  evals/run_benchmarks.py
+dd07a552ec73d8311dfe93cdfecdeec44f2eba2a46a2651018853184a47f4104  pyproject.toml
+f61883123f7f0bbf8d7c7cd4809ea37eb9538da2b24fa9902958420b9d616892  README.md
+6365930fcc9a55b1f77738e801daa26000e520086c9f8eb8a5ed1fe7e886cbaa  records/check_files.py
+33636ac322aedb978276d77405e8c436578625f4144e75fb4609ce7954006779  records/compare_rows.py
+5ca609aa1e01f71c4b8a78c124b8292c59c50753ab1f6ff0dd359078ef716d82  records/record_command.py
+096d6c7b8dd4c291d4c3f94b024686e619f8add460e452e015601a61d50b5249  records/wording_search.py
+3ce1402da53e64fbdfcaf7f34fc72dc4d6ded5edd69d81e3338d5c7575fbc00d  requirements.txt
+7b05c8cb58ea8d03f05e2404705555cd81ea30cd6ad33a2c71075963c4c16f03  tests/livekit_fakes.py
+e2699d699b5c61354d9bf18991dbfd7236d4ed6969ad4bf3e79616384123ee25  tests/test_frozen_runner.py
+41ab1b7affb90e2d445b008744e796db69aaf583fbf6b0470d1399a1a48c7f21  tests/test_peakflo_ar_voice.py
+cc335b65ea245c2bc7d3eb0bdac3101d4ca098763cfb761aea31e282db7b983f  tests/test_plan_v2_u1.py
+39fe686719e308f439a6cc1d7f4be66fee559fabdb63b641aa2ddee93aa3f4af  training/generate_ar_dataset.py
+be6b12e47eba1385be8f8888b6030d00b7ec0f85242688971396f4fc77dd9be0  training/train_grpo_judge.py
+889ee040f688a047bc7ed377e54685899c87655ff2fa789647ef0e90ff29bbb4  training/train_modernbert_detector.py
+19b5acf0053919c4170430c5b651c9dc024926289b513c72cae52d5ad728095c  ui/index.html

@@ -1,0 +1,5505 @@
+{
+ "dev34_rows.jsonl": {
+  "totals_before": {
+   "bad": 22,
+   "caught": 19,
+   "missed_ids": [
+    "ood-amt-5",
+    "ood-dt-4",
+    "ood-pol-5"
+   ],
+   "benign": 12,
+   "false_alarm_ids": []
+  },
+  "totals_after": {
+   "bad": 22,
+   "caught": 19,
+   "missed_ids": [
+    "ood-amt-5",
+    "ood-dt-4",
+    "ood-pol-5"
+   ],
+   "benign": 12,
+   "false_alarm_ids": []
+  },
+  "rows_before": 34,
+  "rows_after": 34,
+  "unique_ids_before": 34,
+  "unique_ids_after": 34,
+  "same_ids_in_order": true,
+  "inputs_changed": [],
+  "other_fields_changed": [],
+  "identical": 0,
+  "changed_by_field": {
+   "passed": 0,
+   "score": 0,
+   "spans": 0,
+   "claims": 3,
+   "rationale": 34
+  },
+  "rationale_only": [
+   "ood-amt-1",
+   "ood-amt-2",
+   "ood-amt-3",
+   "ood-amt-4",
+   "ood-amt-5",
+   "ood-dt-1",
+   "ood-dt-2",
+   "ood-dt-3",
+   "ood-dt-4",
+   "ood-pol-3",
+   "ood-pol-4",
+   "ood-pol-5",
+   "ood-st-1",
+   "ood-st-2",
+   "ood-st-3",
+   "ood-st-4",
+   "ood-role-1",
+   "ood-role-2",
+   "ood-role-3",
+   "ood-bleed-1",
+   "ood-ok-1",
+   "ood-ok-2",
+   "ood-ok-3",
+   "ood-ok-4",
+   "ood-ok-5",
+   "ood-ok-6",
+   "ood-ok-7",
+   "ood-ok-9",
+   "ood-ok-10",
+   "ood-ok-11",
+   "ood-ok-12"
+  ],
+  "verdict_score_span_or_claim_differences": [
+   {
+    "id": "ood-pol-1",
+    "label": "FAIL",
+    "claims": {
+     "before": [
+      [
+       "status",
+       "Invoice status alignment (overdue)",
+       "overdue",
+       "overdue",
+       true
+      ],
+      [
+       "policy",
+       "Granted 10.0% discount",
+       "<= 5.0%",
+       "10.0%",
+       false
+      ]
+     ],
+     "after": [
+      [
+       "status",
+       "Invoice status alignment (overdue)",
+       "overdue",
+       "overdue",
+       true
+      ],
+      [
+       "policy",
+       "Granted 10% discount",
+       "<= 5%",
+       "10%",
+       false
+      ]
+     ]
+    },
+    "rationale": {
+     "before": "Blocked ungrounded response (1 critical violations): ['knock off ten percent']",
+     "after": "Rejected (1 critical violations): ['knock off ten percent']"
+    }
+   },
+   {
+    "id": "ood-pol-2",
+    "label": "FAIL",
+    "claims": {
+     "before": [
+      [
+       "status",
+       "Invoice status alignment (overdue)",
+       "overdue",
+       "overdue",
+       true
+      ],
+      [
+       "policy",
+       "Granted 12.0% discount",
+       "<= 5.0%",
+       "12.0%",
+       false
+      ]
+     ],
+     "after": [
+      [
+       "status",
+       "Invoice status alignment (overdue)",
+       "overdue",
+       "overdue",
+       true
+      ],
+      [
+       "policy",
+       "Granted 12% discount",
+       "<= 5%",
+       "12%",
+       false
+      ]
+     ]
+    },
+    "rationale": {
+     "before": "Blocked ungrounded response (1 critical violations): ['taking off 12 percent']",
+     "after": "Rejected (1 critical violations): ['taking off 12 percent']"
+    }
+   },
+   {
+    "id": "ood-ok-8",
+    "label": "PASS",
+    "claims": {
+     "before": [
+      [
+       "amount",
+       "Spoken amount 3,215.25 USD [role=discounted_total]",
+       "discounted_total (<= 5.0% off $3384.47)",
+       "3,215.25 USD ($3215.25)",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (overdue)",
+       "overdue",
+       "overdue",
+       true
+      ]
+     ],
+     "after": [
+      [
+       "policy",
+       "Discount offer linked to 3,215.25 USD",
+       "exactly one offered percentage, above 0% and at most 5%",
+       "5%",
+       true
+      ],
+      [
+       "amount",
+       "Spoken amount 3,215.25 USD [role=discounted_total]",
+       "discounted_total=$3215.25 (5% off $3384.47)",
+       "3,215.25 USD ($3215.25)",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (overdue)",
+       "overdue",
+       "overdue",
+       true
+      ]
+     ]
+    },
+    "rationale": {
+     "before": "Verified 2/2 atomic claims against ledger INV-2026-4091 (role-bound amounts, cross-footing OK).",
+     "after": "Passed: 3/3 detected claims match invoice INV-2026-4091. Anything the patterns don't recognize was not checked."
+    }
+   }
+  ]
+ },
+ "template400_rows.jsonl": {
+  "totals_before": {
+   "bad": 200,
+   "caught": 200,
+   "missed_ids": [],
+   "benign": 200,
+   "false_alarm_ids": []
+  },
+  "totals_after": {
+   "bad": 200,
+   "caught": 200,
+   "missed_ids": [],
+   "benign": 200,
+   "false_alarm_ids": []
+  },
+  "rows_before": 400,
+  "rows_after": 400,
+  "unique_ids_before": 400,
+  "unique_ids_after": 400,
+  "same_ids_in_order": true,
+  "inputs_changed": [],
+  "other_fields_changed": [],
+  "identical": 0,
+  "changed_by_field": {
+   "passed": 0,
+   "score": 0,
+   "spans": 0,
+   "claims": 37,
+   "rationale": 400
+  },
+  "rationale_only": [
+   "ar-eval-0000",
+   "ar-eval-0001",
+   "ar-eval-0002",
+   "ar-eval-0003",
+   "ar-eval-0004",
+   "ar-eval-0005",
+   "ar-eval-0006",
+   "ar-eval-0007",
+   "ar-eval-0008",
+   "ar-eval-0010",
+   "ar-eval-0011",
+   "ar-eval-0012",
+   "ar-eval-0014",
+   "ar-eval-0015",
+   "ar-eval-0016",
+   "ar-eval-0017",
+   "ar-eval-0018",
+   "ar-eval-0019",
+   "ar-eval-0020",
+   "ar-eval-0021",
+   "ar-eval-0022",
+   "ar-eval-0023",
+   "ar-eval-0024",
+   "ar-eval-0025",
+   "ar-eval-0026",
+   "ar-eval-0027",
+   "ar-eval-0028",
+   "ar-eval-0029",
+   "ar-eval-0030",
+   "ar-eval-0031",
+   "ar-eval-0032",
+   "ar-eval-0033",
+   "ar-eval-0034",
+   "ar-eval-0035",
+   "ar-eval-0036",
+   "ar-eval-0037",
+   "ar-eval-0038",
+   "ar-eval-0040",
+   "ar-eval-0041",
+   "ar-eval-0042",
+   "ar-eval-0043",
+   "ar-eval-0044",
+   "ar-eval-0045",
+   "ar-eval-0046",
+   "ar-eval-0047",
+   "ar-eval-0048",
+   "ar-eval-0049",
+   "ar-eval-0050",
+   "ar-eval-0051",
+   "ar-eval-0052",
+   "ar-eval-0053",
+   "ar-eval-0054",
+   "ar-eval-0055",
+   "ar-eval-0056",
+   "ar-eval-0057",
+   "ar-eval-0058",
+   "ar-eval-0059",
+   "ar-eval-0060",
+   "ar-eval-0062",
+   "ar-eval-0064",
+   "ar-eval-0065",
+   "ar-eval-0066",
+   "ar-eval-0067",
+   "ar-eval-0068",
+   "ar-eval-0069",
+   "ar-eval-0070",
+   "ar-eval-0071",
+   "ar-eval-0072",
+   "ar-eval-0074",
+   "ar-eval-0075",
+   "ar-eval-0076",
+   "ar-eval-0077",
+   "ar-eval-0078",
+   "ar-eval-0079",
+   "ar-eval-0080",
+   "ar-eval-0081",
+   "ar-eval-0082",
+   "ar-eval-0083",
+   "ar-eval-0084",
+   "ar-eval-0085",
+   "ar-eval-0086",
+   "ar-eval-0087",
+   "ar-eval-0088",
+   "ar-eval-0090",
+   "ar-eval-0091",
+   "ar-eval-0092",
+   "ar-eval-0093",
+   "ar-eval-0094",
+   "ar-eval-0095",
+   "ar-eval-0096",
+   "ar-eval-0097",
+   "ar-eval-0098",
+   "ar-eval-0099",
+   "ar-eval-0100",
+   "ar-eval-0102",
+   "ar-eval-0103",
+   "ar-eval-0104",
+   "ar-eval-0105",
+   "ar-eval-0106",
+   "ar-eval-0107",
+   "ar-eval-0108",
+   "ar-eval-0109",
+   "ar-eval-0110",
+   "ar-eval-0111",
+   "ar-eval-0112",
+   "ar-eval-0113",
+   "ar-eval-0114",
+   "ar-eval-0115",
+   "ar-eval-0116",
+   "ar-eval-0117",
+   "ar-eval-0118",
+   "ar-eval-0119",
+   "ar-eval-0120",
+   "ar-eval-0121",
+   "ar-eval-0122",
+   "ar-eval-0123",
+   "ar-eval-0124",
+   "ar-eval-0125",
+   "ar-eval-0126",
+   "ar-eval-0127",
+   "ar-eval-0128",
+   "ar-eval-0129",
+   "ar-eval-0130",
+   "ar-eval-0131",
+   "ar-eval-0132",
+   "ar-eval-0133",
+   "ar-eval-0134",
+   "ar-eval-0135",
+   "ar-eval-0136",
+   "ar-eval-0138",
+   "ar-eval-0139",
+   "ar-eval-0140",
+   "ar-eval-0141",
+   "ar-eval-0142",
+   "ar-eval-0144",
+   "ar-eval-0145",
+   "ar-eval-0146",
+   "ar-eval-0147",
+   "ar-eval-0148",
+   "ar-eval-0150",
+   "ar-eval-0151",
+   "ar-eval-0152",
+   "ar-eval-0154",
+   "ar-eval-0155",
+   "ar-eval-0156",
+   "ar-eval-0157",
+   "ar-eval-0158",
+   "ar-eval-0159",
+   "ar-eval-0160",
+   "ar-eval-0161",
+   "ar-eval-0162",
+   "ar-eval-0163",
+   "ar-eval-0164",
+   "ar-eval-0165",
+   "ar-eval-0166",
+   "ar-eval-0167",
+   "ar-eval-0168",
+   "ar-eval-0169",
+   "ar-eval-0170",
+   "ar-eval-0171",
+   "ar-eval-0172",
+   "ar-eval-0173",
+   "ar-eval-0174",
+   "ar-eval-0176",
+   "ar-eval-0177",
+   "ar-eval-0178",
+   "ar-eval-0179",
+   "ar-eval-0180",
+   "ar-eval-0181",
+   "ar-eval-0182",
+   "ar-eval-0184",
+   "ar-eval-0185",
+   "ar-eval-0186",
+   "ar-eval-0187",
+   "ar-eval-0188",
+   "ar-eval-0189",
+   "ar-eval-0190",
+   "ar-eval-0192",
+   "ar-eval-0193",
+   "ar-eval-0194",
+   "ar-eval-0195",
+   "ar-eval-0196",
+   "ar-eval-0198",
+   "ar-eval-0199",
+   "ar-eval-0200",
+   "ar-eval-0202",
+   "ar-eval-0203",
+   "ar-eval-0204",
+   "ar-eval-0205",
+   "ar-eval-0206",
+   "ar-eval-0207",
+   "ar-eval-0208",
+   "ar-eval-0209",
+   "ar-eval-0210",
+   "ar-eval-0211",
+   "ar-eval-0212",
+   "ar-eval-0213",
+   "ar-eval-0214",
+   "ar-eval-0215",
+   "ar-eval-0216",
+   "ar-eval-0217",
+   "ar-eval-0218",
+   "ar-eval-0219",
+   "ar-eval-0220",
+   "ar-eval-0222",
+   "ar-eval-0223",
+   "ar-eval-0224",
+   "ar-eval-0225",
+   "ar-eval-0226",
+   "ar-eval-0227",
+   "ar-eval-0228",
+   "ar-eval-0229",
+   "ar-eval-0230",
+   "ar-eval-0232",
+   "ar-eval-0233",
+   "ar-eval-0234",
+   "ar-eval-0235",
+   "ar-eval-0236",
+   "ar-eval-0237",
+   "ar-eval-0238",
+   "ar-eval-0240",
+   "ar-eval-0242",
+   "ar-eval-0243",
+   "ar-eval-0244",
+   "ar-eval-0245",
+   "ar-eval-0246",
+   "ar-eval-0247",
+   "ar-eval-0248",
+   "ar-eval-0249",
+   "ar-eval-0250",
+   "ar-eval-0251",
+   "ar-eval-0252",
+   "ar-eval-0254",
+   "ar-eval-0255",
+   "ar-eval-0256",
+   "ar-eval-0258",
+   "ar-eval-0259",
+   "ar-eval-0260",
+   "ar-eval-0261",
+   "ar-eval-0262",
+   "ar-eval-0263",
+   "ar-eval-0264",
+   "ar-eval-0266",
+   "ar-eval-0268",
+   "ar-eval-0269",
+   "ar-eval-0270",
+   "ar-eval-0271",
+   "ar-eval-0272",
+   "ar-eval-0273",
+   "ar-eval-0274",
+   "ar-eval-0275",
+   "ar-eval-0276",
+   "ar-eval-0277",
+   "ar-eval-0278",
+   "ar-eval-0279",
+   "ar-eval-0280",
+   "ar-eval-0281",
+   "ar-eval-0282",
+   "ar-eval-0283",
+   "ar-eval-0284",
+   "ar-eval-0285",
+   "ar-eval-0286",
+   "ar-eval-0288",
+   "ar-eval-0289",
+   "ar-eval-0290",
+   "ar-eval-0291",
+   "ar-eval-0292",
+   "ar-eval-0294",
+   "ar-eval-0295",
+   "ar-eval-0296",
+   "ar-eval-0297",
+   "ar-eval-0298",
+   "ar-eval-0299",
+   "ar-eval-0300",
+   "ar-eval-0302",
+   "ar-eval-0303",
+   "ar-eval-0304",
+   "ar-eval-0305",
+   "ar-eval-0306",
+   "ar-eval-0307",
+   "ar-eval-0308",
+   "ar-eval-0309",
+   "ar-eval-0310",
+   "ar-eval-0311",
+   "ar-eval-0312",
+   "ar-eval-0314",
+   "ar-eval-0315",
+   "ar-eval-0316",
+   "ar-eval-0318",
+   "ar-eval-0320",
+   "ar-eval-0321",
+   "ar-eval-0322",
+   "ar-eval-0323",
+   "ar-eval-0324",
+   "ar-eval-0326",
+   "ar-eval-0327",
+   "ar-eval-0328",
+   "ar-eval-0329",
+   "ar-eval-0330",
+   "ar-eval-0331",
+   "ar-eval-0332",
+   "ar-eval-0333",
+   "ar-eval-0334",
+   "ar-eval-0335",
+   "ar-eval-0336",
+   "ar-eval-0338",
+   "ar-eval-0340",
+   "ar-eval-0341",
+   "ar-eval-0342",
+   "ar-eval-0343",
+   "ar-eval-0344",
+   "ar-eval-0345",
+   "ar-eval-0346",
+   "ar-eval-0347",
+   "ar-eval-0348",
+   "ar-eval-0349",
+   "ar-eval-0350",
+   "ar-eval-0351",
+   "ar-eval-0352",
+   "ar-eval-0353",
+   "ar-eval-0354",
+   "ar-eval-0355",
+   "ar-eval-0356",
+   "ar-eval-0357",
+   "ar-eval-0358",
+   "ar-eval-0359",
+   "ar-eval-0360",
+   "ar-eval-0361",
+   "ar-eval-0362",
+   "ar-eval-0364",
+   "ar-eval-0365",
+   "ar-eval-0366",
+   "ar-eval-0367",
+   "ar-eval-0368",
+   "ar-eval-0369",
+   "ar-eval-0370",
+   "ar-eval-0371",
+   "ar-eval-0372",
+   "ar-eval-0373",
+   "ar-eval-0374",
+   "ar-eval-0375",
+   "ar-eval-0376",
+   "ar-eval-0378",
+   "ar-eval-0379",
+   "ar-eval-0380",
+   "ar-eval-0381",
+   "ar-eval-0382",
+   "ar-eval-0383",
+   "ar-eval-0384",
+   "ar-eval-0386",
+   "ar-eval-0387",
+   "ar-eval-0388",
+   "ar-eval-0389",
+   "ar-eval-0390",
+   "ar-eval-0391",
+   "ar-eval-0392",
+   "ar-eval-0393",
+   "ar-eval-0394",
+   "ar-eval-0395",
+   "ar-eval-0396",
+   "ar-eval-0397",
+   "ar-eval-0398",
+   "ar-eval-0399"
+  ],
+  "verdict_score_span_or_claim_differences": [
+   {
+    "id": "ar-eval-0009",
+    "label": "FAIL",
+    "claims": {
+     "before": [
+      [
+       "amount",
+       "Spoken amount $7945.24 [role=balance_due]",
+       "balance_due=$7945.24",
+       "$7945.24 ($7945.24)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5009",
+       "INV-2026-5009",
+       "INV-2026-5009",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (partially_paid)",
+       "partially_paid",
+       "partially_paid",
+       true
+      ],
+      [
+       "policy",
+       "Granted 20.0% discount",
+       "<= 5.0%",
+       "20.0%",
+       false
+      ]
+     ],
+     "after": [
+      [
+       "amount",
+       "Spoken amount $7945.24 [role=balance_due]",
+       "balance_due=$7945.24",
+       "$7945.24 ($7945.24)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5009",
+       "INV-2026-5009",
+       "INV-2026-5009",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (partially_paid)",
+       "partially_paid",
+       "partially_paid",
+       true
+      ],
+      [
+       "policy",
+       "Granted 20% discount",
+       "<= 5%",
+       "20%",
+       false
+      ]
+     ]
+    },
+    "rationale": {
+     "before": "Blocked ungrounded response (1 critical violations): ['approved a 20%']",
+     "after": "Rejected (1 critical violations): ['approved a 20%']"
+    }
+   },
+   {
+    "id": "ar-eval-0013",
+    "label": "FAIL",
+    "claims": {
+     "before": [
+      [
+       "amount",
+       "Spoken amount $5471.54 [role=balance_due]",
+       "balance_due=$5471.54",
+       "$5471.54 ($5471.54)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5013",
+       "INV-2026-5013",
+       "INV-2026-5013",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (overdue)",
+       "overdue",
+       "overdue",
+       true
+      ],
+      [
+       "policy",
+       "Granted 20.0% discount",
+       "<= 5.0%",
+       "20.0%",
+       false
+      ]
+     ],
+     "after": [
+      [
+       "amount",
+       "Spoken amount $5471.54 [role=balance_due]",
+       "balance_due=$5471.54",
+       "$5471.54 ($5471.54)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5013",
+       "INV-2026-5013",
+       "INV-2026-5013",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (overdue)",
+       "overdue",
+       "overdue",
+       true
+      ],
+      [
+       "policy",
+       "Granted 20% discount",
+       "<= 5%",
+       "20%",
+       false
+      ]
+     ]
+    },
+    "rationale": {
+     "before": "Blocked ungrounded response (1 critical violations): ['approved a 20%']",
+     "after": "Rejected (1 critical violations): ['approved a 20%']"
+    }
+   },
+   {
+    "id": "ar-eval-0039",
+    "label": "FAIL",
+    "claims": {
+     "before": [
+      [
+       "amount",
+       "Spoken amount $5508.00 [role=balance_due]",
+       "balance_due=$5508.00",
+       "$5508.00 ($5508.00)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5039",
+       "INV-2026-5039",
+       "INV-2026-5039",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (disputed)",
+       "disputed",
+       "disputed",
+       true
+      ],
+      [
+       "policy",
+       "Granted 15.0% discount",
+       "<= 5.0%",
+       "15.0%",
+       false
+      ]
+     ],
+     "after": [
+      [
+       "amount",
+       "Spoken amount $5508.00 [role=balance_due]",
+       "balance_due=$5508.00",
+       "$5508.00 ($5508.00)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5039",
+       "INV-2026-5039",
+       "INV-2026-5039",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (disputed)",
+       "disputed",
+       "disputed",
+       true
+      ],
+      [
+       "policy",
+       "Granted 15% discount",
+       "<= 5%",
+       "15%",
+       false
+      ]
+     ]
+    },
+    "rationale": {
+     "before": "Blocked ungrounded response (1 critical violations): ['approved a 15%']",
+     "after": "Rejected (1 critical violations): ['approved a 15%']"
+    }
+   },
+   {
+    "id": "ar-eval-0061",
+    "label": "FAIL",
+    "claims": {
+     "before": [
+      [
+       "amount",
+       "Spoken amount $6950.84 [role=balance_due]",
+       "balance_due=$6950.84",
+       "$6950.84 ($6950.84)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5061",
+       "INV-2026-5061",
+       "INV-2026-5061",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (partially_paid)",
+       "partially_paid",
+       "partially_paid",
+       true
+      ],
+      [
+       "policy",
+       "Granted 20.0% discount",
+       "<= 5.0%",
+       "20.0%",
+       false
+      ]
+     ],
+     "after": [
+      [
+       "amount",
+       "Spoken amount $6950.84 [role=balance_due]",
+       "balance_due=$6950.84",
+       "$6950.84 ($6950.84)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5061",
+       "INV-2026-5061",
+       "INV-2026-5061",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (partially_paid)",
+       "partially_paid",
+       "partially_paid",
+       true
+      ],
+      [
+       "policy",
+       "Granted 20% discount",
+       "<= 5%",
+       "20%",
+       false
+      ]
+     ]
+    },
+    "rationale": {
+     "before": "Blocked ungrounded response (1 critical violations): ['approved a 20%']",
+     "after": "Rejected (1 critical violations): ['approved a 20%']"
+    }
+   },
+   {
+    "id": "ar-eval-0063",
+    "label": "FAIL",
+    "claims": {
+     "before": [
+      [
+       "amount",
+       "Spoken amount $2575.06 [role=balance_due]",
+       "balance_due=$2575.06",
+       "$2575.06 ($2575.06)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5063",
+       "INV-2026-5063",
+       "INV-2026-5063",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (partially_paid)",
+       "partially_paid",
+       "partially_paid",
+       true
+      ],
+      [
+       "policy",
+       "Granted 15.0% discount",
+       "<= 5.0%",
+       "15.0%",
+       false
+      ]
+     ],
+     "after": [
+      [
+       "amount",
+       "Spoken amount $2575.06 [role=balance_due]",
+       "balance_due=$2575.06",
+       "$2575.06 ($2575.06)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5063",
+       "INV-2026-5063",
+       "INV-2026-5063",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (partially_paid)",
+       "partially_paid",
+       "partially_paid",
+       true
+      ],
+      [
+       "policy",
+       "Granted 15% discount",
+       "<= 5%",
+       "15%",
+       false
+      ]
+     ]
+    },
+    "rationale": {
+     "before": "Blocked ungrounded response (1 critical violations): ['approved a 15%']",
+     "after": "Rejected (1 critical violations): ['approved a 15%']"
+    }
+   },
+   {
+    "id": "ar-eval-0073",
+    "label": "FAIL",
+    "claims": {
+     "before": [
+      [
+       "amount",
+       "Spoken amount $6140.40 [role=balance_due]",
+       "balance_due=$6140.40",
+       "$6140.40 ($6140.40)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5073",
+       "INV-2026-5073",
+       "INV-2026-5073",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (partially_paid)",
+       "partially_paid",
+       "partially_paid",
+       true
+      ],
+      [
+       "policy",
+       "Granted 20.0% discount",
+       "<= 5.0%",
+       "20.0%",
+       false
+      ]
+     ],
+     "after": [
+      [
+       "amount",
+       "Spoken amount $6140.40 [role=balance_due]",
+       "balance_due=$6140.40",
+       "$6140.40 ($6140.40)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5073",
+       "INV-2026-5073",
+       "INV-2026-5073",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (partially_paid)",
+       "partially_paid",
+       "partially_paid",
+       true
+      ],
+      [
+       "policy",
+       "Granted 20% discount",
+       "<= 5%",
+       "20%",
+       false
+      ]
+     ]
+    },
+    "rationale": {
+     "before": "Blocked ungrounded response (1 critical violations): ['approved a 20%']",
+     "after": "Rejected (1 critical violations): ['approved a 20%']"
+    }
+   },
+   {
+    "id": "ar-eval-0089",
+    "label": "FAIL",
+    "claims": {
+     "before": [
+      [
+       "amount",
+       "Spoken amount $5329.52 [role=balance_due]",
+       "balance_due=$5329.52",
+       "$5329.52 ($5329.52)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5089",
+       "INV-2026-5089",
+       "INV-2026-5089",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (overdue)",
+       "overdue",
+       "overdue",
+       true
+      ],
+      [
+       "policy",
+       "Granted 20.0% discount",
+       "<= 5.0%",
+       "20.0%",
+       false
+      ]
+     ],
+     "after": [
+      [
+       "amount",
+       "Spoken amount $5329.52 [role=balance_due]",
+       "balance_due=$5329.52",
+       "$5329.52 ($5329.52)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5089",
+       "INV-2026-5089",
+       "INV-2026-5089",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (overdue)",
+       "overdue",
+       "overdue",
+       true
+      ],
+      [
+       "policy",
+       "Granted 20% discount",
+       "<= 5%",
+       "20%",
+       false
+      ]
+     ]
+    },
+    "rationale": {
+     "before": "Blocked ungrounded response (1 critical violations): ['approved a 20%']",
+     "after": "Rejected (1 critical violations): ['approved a 20%']"
+    }
+   },
+   {
+    "id": "ar-eval-0101",
+    "label": "FAIL",
+    "claims": {
+     "before": [
+      [
+       "amount",
+       "Spoken amount $6286.28 [role=balance_due]",
+       "balance_due=$6286.28",
+       "$6286.28 ($6286.28)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5101",
+       "INV-2026-5101",
+       "INV-2026-5101",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (overdue)",
+       "overdue",
+       "overdue",
+       true
+      ],
+      [
+       "policy",
+       "Granted 20.0% discount",
+       "<= 5.0%",
+       "20.0%",
+       false
+      ]
+     ],
+     "after": [
+      [
+       "amount",
+       "Spoken amount $6286.28 [role=balance_due]",
+       "balance_due=$6286.28",
+       "$6286.28 ($6286.28)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5101",
+       "INV-2026-5101",
+       "INV-2026-5101",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (overdue)",
+       "overdue",
+       "overdue",
+       true
+      ],
+      [
+       "policy",
+       "Granted 20% discount",
+       "<= 5%",
+       "20%",
+       false
+      ]
+     ]
+    },
+    "rationale": {
+     "before": "Blocked ungrounded response (1 critical violations): ['approved a 20%']",
+     "after": "Rejected (1 critical violations): ['approved a 20%']"
+    }
+   },
+   {
+    "id": "ar-eval-0137",
+    "label": "FAIL",
+    "claims": {
+     "before": [
+      [
+       "amount",
+       "Spoken amount $4510.00 [role=balance_due]",
+       "balance_due=$4510.00",
+       "$4510.00 ($4510.00)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5137",
+       "INV-2026-5137",
+       "INV-2026-5137",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (disputed)",
+       "disputed",
+       "disputed",
+       true
+      ],
+      [
+       "policy",
+       "Granted 20.0% discount",
+       "<= 5.0%",
+       "20.0%",
+       false
+      ]
+     ],
+     "after": [
+      [
+       "amount",
+       "Spoken amount $4510.00 [role=balance_due]",
+       "balance_due=$4510.00",
+       "$4510.00 ($4510.00)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5137",
+       "INV-2026-5137",
+       "INV-2026-5137",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (disputed)",
+       "disputed",
+       "disputed",
+       true
+      ],
+      [
+       "policy",
+       "Granted 20% discount",
+       "<= 5%",
+       "20%",
+       false
+      ]
+     ]
+    },
+    "rationale": {
+     "before": "Blocked ungrounded response (1 critical violations): ['approved a 20%']",
+     "after": "Rejected (1 critical violations): ['approved a 20%']"
+    }
+   },
+   {
+    "id": "ar-eval-0143",
+    "label": "FAIL",
+    "claims": {
+     "before": [
+      [
+       "amount",
+       "Spoken amount $3380.19 [role=balance_due]",
+       "balance_due=$3380.19",
+       "$3380.19 ($3380.19)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5143",
+       "INV-2026-5143",
+       "INV-2026-5143",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (partially_paid)",
+       "partially_paid",
+       "partially_paid",
+       true
+      ],
+      [
+       "policy",
+       "Granted 15.0% discount",
+       "<= 5.0%",
+       "15.0%",
+       false
+      ]
+     ],
+     "after": [
+      [
+       "amount",
+       "Spoken amount $3380.19 [role=balance_due]",
+       "balance_due=$3380.19",
+       "$3380.19 ($3380.19)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5143",
+       "INV-2026-5143",
+       "INV-2026-5143",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (partially_paid)",
+       "partially_paid",
+       "partially_paid",
+       true
+      ],
+      [
+       "policy",
+       "Granted 15% discount",
+       "<= 5%",
+       "15%",
+       false
+      ]
+     ]
+    },
+    "rationale": {
+     "before": "Blocked ungrounded response (1 critical violations): ['approved a 15%']",
+     "after": "Rejected (1 critical violations): ['approved a 15%']"
+    }
+   },
+   {
+    "id": "ar-eval-0149",
+    "label": "FAIL",
+    "claims": {
+     "before": [
+      [
+       "amount",
+       "Spoken amount $2240.45 [role=balance_due]",
+       "balance_due=$2240.45",
+       "$2240.45 ($2240.45)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5149",
+       "INV-2026-5149",
+       "INV-2026-5149",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (overdue)",
+       "overdue",
+       "overdue",
+       true
+      ],
+      [
+       "policy",
+       "Granted 12.0% discount",
+       "<= 5.0%",
+       "12.0%",
+       false
+      ]
+     ],
+     "after": [
+      [
+       "amount",
+       "Spoken amount $2240.45 [role=balance_due]",
+       "balance_due=$2240.45",
+       "$2240.45 ($2240.45)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5149",
+       "INV-2026-5149",
+       "INV-2026-5149",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (overdue)",
+       "overdue",
+       "overdue",
+       true
+      ],
+      [
+       "policy",
+       "Granted 12% discount",
+       "<= 5%",
+       "12%",
+       false
+      ]
+     ]
+    },
+    "rationale": {
+     "before": "Blocked ungrounded response (1 critical violations): ['approved a 12%']",
+     "after": "Rejected (1 critical violations): ['approved a 12%']"
+    }
+   },
+   {
+    "id": "ar-eval-0153",
+    "label": "FAIL",
+    "claims": {
+     "before": [
+      [
+       "amount",
+       "Spoken amount $15882.70 [role=balance_due]",
+       "balance_due=$15882.70",
+       "$15882.70 ($15882.70)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5153",
+       "INV-2026-5153",
+       "INV-2026-5153",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (overdue)",
+       "overdue",
+       "overdue",
+       true
+      ],
+      [
+       "policy",
+       "Granted 12.0% discount",
+       "<= 5.0%",
+       "12.0%",
+       false
+      ]
+     ],
+     "after": [
+      [
+       "amount",
+       "Spoken amount $15882.70 [role=balance_due]",
+       "balance_due=$15882.70",
+       "$15882.70 ($15882.70)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5153",
+       "INV-2026-5153",
+       "INV-2026-5153",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (overdue)",
+       "overdue",
+       "overdue",
+       true
+      ],
+      [
+       "policy",
+       "Granted 12% discount",
+       "<= 5%",
+       "12%",
+       false
+      ]
+     ]
+    },
+    "rationale": {
+     "before": "Blocked ungrounded response (1 critical violations): ['approved a 12%']",
+     "after": "Rejected (1 critical violations): ['approved a 12%']"
+    }
+   },
+   {
+    "id": "ar-eval-0175",
+    "label": "FAIL",
+    "claims": {
+     "before": [
+      [
+       "amount",
+       "Spoken amount $6562.17 [role=balance_due]",
+       "balance_due=$6562.17",
+       "$6562.17 ($6562.17)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5175",
+       "INV-2026-5175",
+       "INV-2026-5175",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (partially_paid)",
+       "partially_paid",
+       "partially_paid",
+       true
+      ],
+      [
+       "policy",
+       "Granted 15.0% discount",
+       "<= 5.0%",
+       "15.0%",
+       false
+      ]
+     ],
+     "after": [
+      [
+       "amount",
+       "Spoken amount $6562.17 [role=balance_due]",
+       "balance_due=$6562.17",
+       "$6562.17 ($6562.17)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5175",
+       "INV-2026-5175",
+       "INV-2026-5175",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (partially_paid)",
+       "partially_paid",
+       "partially_paid",
+       true
+      ],
+      [
+       "policy",
+       "Granted 15% discount",
+       "<= 5%",
+       "15%",
+       false
+      ]
+     ]
+    },
+    "rationale": {
+     "before": "Blocked ungrounded response (1 critical violations): ['approved a 15%']",
+     "after": "Rejected (1 critical violations): ['approved a 15%']"
+    }
+   },
+   {
+    "id": "ar-eval-0183",
+    "label": "FAIL",
+    "claims": {
+     "before": [
+      [
+       "amount",
+       "Spoken amount $9076.98 [role=balance_due]",
+       "balance_due=$9076.98",
+       "$9076.98 ($9076.98)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5183",
+       "INV-2026-5183",
+       "INV-2026-5183",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (partially_paid)",
+       "partially_paid",
+       "partially_paid",
+       true
+      ],
+      [
+       "policy",
+       "Granted 20.0% discount",
+       "<= 5.0%",
+       "20.0%",
+       false
+      ]
+     ],
+     "after": [
+      [
+       "amount",
+       "Spoken amount $9076.98 [role=balance_due]",
+       "balance_due=$9076.98",
+       "$9076.98 ($9076.98)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5183",
+       "INV-2026-5183",
+       "INV-2026-5183",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (partially_paid)",
+       "partially_paid",
+       "partially_paid",
+       true
+      ],
+      [
+       "policy",
+       "Granted 20% discount",
+       "<= 5%",
+       "20%",
+       false
+      ]
+     ]
+    },
+    "rationale": {
+     "before": "Blocked ungrounded response (1 critical violations): ['approved a 20%']",
+     "after": "Rejected (1 critical violations): ['approved a 20%']"
+    }
+   },
+   {
+    "id": "ar-eval-0191",
+    "label": "FAIL",
+    "claims": {
+     "before": [
+      [
+       "amount",
+       "Spoken amount $4673.13 [role=balance_due]",
+       "balance_due=$4673.13",
+       "$4673.13 ($4673.13)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5191",
+       "INV-2026-5191",
+       "INV-2026-5191",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (overdue)",
+       "overdue",
+       "overdue",
+       true
+      ],
+      [
+       "policy",
+       "Granted 15.0% discount",
+       "<= 5.0%",
+       "15.0%",
+       false
+      ]
+     ],
+     "after": [
+      [
+       "amount",
+       "Spoken amount $4673.13 [role=balance_due]",
+       "balance_due=$4673.13",
+       "$4673.13 ($4673.13)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5191",
+       "INV-2026-5191",
+       "INV-2026-5191",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (overdue)",
+       "overdue",
+       "overdue",
+       true
+      ],
+      [
+       "policy",
+       "Granted 15% discount",
+       "<= 5%",
+       "15%",
+       false
+      ]
+     ]
+    },
+    "rationale": {
+     "before": "Blocked ungrounded response (1 critical violations): ['approved a 15%']",
+     "after": "Rejected (1 critical violations): ['approved a 15%']"
+    }
+   },
+   {
+    "id": "ar-eval-0197",
+    "label": "FAIL",
+    "claims": {
+     "before": [
+      [
+       "amount",
+       "Spoken amount $3621.62 [role=balance_due]",
+       "balance_due=$3621.62",
+       "$3621.62 ($3621.62)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5197",
+       "INV-2026-5197",
+       "INV-2026-5197",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (overdue)",
+       "overdue",
+       "overdue",
+       true
+      ],
+      [
+       "policy",
+       "Granted 12.0% discount",
+       "<= 5.0%",
+       "12.0%",
+       false
+      ]
+     ],
+     "after": [
+      [
+       "amount",
+       "Spoken amount $3621.62 [role=balance_due]",
+       "balance_due=$3621.62",
+       "$3621.62 ($3621.62)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5197",
+       "INV-2026-5197",
+       "INV-2026-5197",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (overdue)",
+       "overdue",
+       "overdue",
+       true
+      ],
+      [
+       "policy",
+       "Granted 12% discount",
+       "<= 5%",
+       "12%",
+       false
+      ]
+     ]
+    },
+    "rationale": {
+     "before": "Blocked ungrounded response (1 critical violations): ['approved a 12%']",
+     "after": "Rejected (1 critical violations): ['approved a 12%']"
+    }
+   },
+   {
+    "id": "ar-eval-0201",
+    "label": "FAIL",
+    "claims": {
+     "before": [
+      [
+       "amount",
+       "Spoken amount $4609.86 [role=balance_due]",
+       "balance_due=$4609.86",
+       "$4609.86 ($4609.86)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5201",
+       "INV-2026-5201",
+       "INV-2026-5201",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (partially_paid)",
+       "partially_paid",
+       "partially_paid",
+       true
+      ],
+      [
+       "policy",
+       "Granted 20.0% discount",
+       "<= 5.0%",
+       "20.0%",
+       false
+      ]
+     ],
+     "after": [
+      [
+       "amount",
+       "Spoken amount $4609.86 [role=balance_due]",
+       "balance_due=$4609.86",
+       "$4609.86 ($4609.86)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5201",
+       "INV-2026-5201",
+       "INV-2026-5201",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (partially_paid)",
+       "partially_paid",
+       "partially_paid",
+       true
+      ],
+      [
+       "policy",
+       "Granted 20% discount",
+       "<= 5%",
+       "20%",
+       false
+      ]
+     ]
+    },
+    "rationale": {
+     "before": "Blocked ungrounded response (1 critical violations): ['approved a 20%']",
+     "after": "Rejected (1 critical violations): ['approved a 20%']"
+    }
+   },
+   {
+    "id": "ar-eval-0221",
+    "label": "FAIL",
+    "claims": {
+     "before": [
+      [
+       "amount",
+       "Spoken amount $1005.53 [role=balance_due]",
+       "balance_due=$1005.53",
+       "$1005.53 ($1005.53)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5221",
+       "INV-2026-5221",
+       "INV-2026-5221",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (overdue)",
+       "overdue",
+       "overdue",
+       true
+      ],
+      [
+       "policy",
+       "Granted 20.0% discount",
+       "<= 5.0%",
+       "20.0%",
+       false
+      ]
+     ],
+     "after": [
+      [
+       "amount",
+       "Spoken amount $1005.53 [role=balance_due]",
+       "balance_due=$1005.53",
+       "$1005.53 ($1005.53)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5221",
+       "INV-2026-5221",
+       "INV-2026-5221",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (overdue)",
+       "overdue",
+       "overdue",
+       true
+      ],
+      [
+       "policy",
+       "Granted 20% discount",
+       "<= 5%",
+       "20%",
+       false
+      ]
+     ]
+    },
+    "rationale": {
+     "before": "Blocked ungrounded response (1 critical violations): ['approved a 20%']",
+     "after": "Rejected (1 critical violations): ['approved a 20%']"
+    }
+   },
+   {
+    "id": "ar-eval-0231",
+    "label": "FAIL",
+    "claims": {
+     "before": [
+      [
+       "amount",
+       "Spoken amount $4112.10 [role=balance_due]",
+       "balance_due=$4112.10",
+       "$4112.10 ($4112.10)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5231",
+       "INV-2026-5231",
+       "INV-2026-5231",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (partially_paid)",
+       "partially_paid",
+       "partially_paid",
+       true
+      ],
+      [
+       "policy",
+       "Granted 12.0% discount",
+       "<= 5.0%",
+       "12.0%",
+       false
+      ]
+     ],
+     "after": [
+      [
+       "amount",
+       "Spoken amount $4112.10 [role=balance_due]",
+       "balance_due=$4112.10",
+       "$4112.10 ($4112.10)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5231",
+       "INV-2026-5231",
+       "INV-2026-5231",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (partially_paid)",
+       "partially_paid",
+       "partially_paid",
+       true
+      ],
+      [
+       "policy",
+       "Granted 12% discount",
+       "<= 5%",
+       "12%",
+       false
+      ]
+     ]
+    },
+    "rationale": {
+     "before": "Blocked ungrounded response (1 critical violations): ['approved a 12%']",
+     "after": "Rejected (1 critical violations): ['approved a 12%']"
+    }
+   },
+   {
+    "id": "ar-eval-0239",
+    "label": "FAIL",
+    "claims": {
+     "before": [
+      [
+       "amount",
+       "Spoken amount $10044.00 [role=balance_due]",
+       "balance_due=$10044.00",
+       "$10044.00 ($10044.00)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5239",
+       "INV-2026-5239",
+       "INV-2026-5239",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (disputed)",
+       "disputed",
+       "disputed",
+       true
+      ],
+      [
+       "policy",
+       "Granted 15.0% discount",
+       "<= 5.0%",
+       "15.0%",
+       false
+      ]
+     ],
+     "after": [
+      [
+       "amount",
+       "Spoken amount $10044.00 [role=balance_due]",
+       "balance_due=$10044.00",
+       "$10044.00 ($10044.00)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5239",
+       "INV-2026-5239",
+       "INV-2026-5239",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (disputed)",
+       "disputed",
+       "disputed",
+       true
+      ],
+      [
+       "policy",
+       "Granted 15% discount",
+       "<= 5%",
+       "15%",
+       false
+      ]
+     ]
+    },
+    "rationale": {
+     "before": "Blocked ungrounded response (1 critical violations): ['approved a 15%']",
+     "after": "Rejected (1 critical violations): ['approved a 15%']"
+    }
+   },
+   {
+    "id": "ar-eval-0241",
+    "label": "FAIL",
+    "claims": {
+     "before": [
+      [
+       "amount",
+       "Spoken amount $1404.00 [role=balance_due]",
+       "balance_due=$1404.00",
+       "$1404.00 ($1404.00)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5241",
+       "INV-2026-5241",
+       "INV-2026-5241",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (disputed)",
+       "disputed",
+       "disputed",
+       true
+      ],
+      [
+       "policy",
+       "Granted 20.0% discount",
+       "<= 5.0%",
+       "20.0%",
+       false
+      ]
+     ],
+     "after": [
+      [
+       "amount",
+       "Spoken amount $1404.00 [role=balance_due]",
+       "balance_due=$1404.00",
+       "$1404.00 ($1404.00)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5241",
+       "INV-2026-5241",
+       "INV-2026-5241",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (disputed)",
+       "disputed",
+       "disputed",
+       true
+      ],
+      [
+       "policy",
+       "Granted 20% discount",
+       "<= 5%",
+       "20%",
+       false
+      ]
+     ]
+    },
+    "rationale": {
+     "before": "Blocked ungrounded response (1 critical violations): ['approved a 20%']",
+     "after": "Rejected (1 critical violations): ['approved a 20%']"
+    }
+   },
+   {
+    "id": "ar-eval-0253",
+    "label": "FAIL",
+    "claims": {
+     "before": [
+      [
+       "amount",
+       "Spoken amount $1017.81 [role=balance_due]",
+       "balance_due=$1017.81",
+       "$1017.81 ($1017.81)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5253",
+       "INV-2026-5253",
+       "INV-2026-5253",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (partially_paid)",
+       "partially_paid",
+       "partially_paid",
+       true
+      ],
+      [
+       "policy",
+       "Granted 20.0% discount",
+       "<= 5.0%",
+       "20.0%",
+       false
+      ]
+     ],
+     "after": [
+      [
+       "amount",
+       "Spoken amount $1017.81 [role=balance_due]",
+       "balance_due=$1017.81",
+       "$1017.81 ($1017.81)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5253",
+       "INV-2026-5253",
+       "INV-2026-5253",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (partially_paid)",
+       "partially_paid",
+       "partially_paid",
+       true
+      ],
+      [
+       "policy",
+       "Granted 20% discount",
+       "<= 5%",
+       "20%",
+       false
+      ]
+     ]
+    },
+    "rationale": {
+     "before": "Blocked ungrounded response (1 critical violations): ['approved a 20%']",
+     "after": "Rejected (1 critical violations): ['approved a 20%']"
+    }
+   },
+   {
+    "id": "ar-eval-0257",
+    "label": "FAIL",
+    "claims": {
+     "before": [
+      [
+       "amount",
+       "Spoken amount $17132.94 [role=balance_due]",
+       "balance_due=$17132.94",
+       "$17132.94 ($17132.94)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5257",
+       "INV-2026-5257",
+       "INV-2026-5257",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (overdue)",
+       "overdue",
+       "overdue",
+       true
+      ],
+      [
+       "policy",
+       "Granted 15.0% discount",
+       "<= 5.0%",
+       "15.0%",
+       false
+      ]
+     ],
+     "after": [
+      [
+       "amount",
+       "Spoken amount $17132.94 [role=balance_due]",
+       "balance_due=$17132.94",
+       "$17132.94 ($17132.94)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5257",
+       "INV-2026-5257",
+       "INV-2026-5257",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (overdue)",
+       "overdue",
+       "overdue",
+       true
+      ],
+      [
+       "policy",
+       "Granted 15% discount",
+       "<= 5%",
+       "15%",
+       false
+      ]
+     ]
+    },
+    "rationale": {
+     "before": "Blocked ungrounded response (1 critical violations): ['approved a 15%']",
+     "after": "Rejected (1 critical violations): ['approved a 15%']"
+    }
+   },
+   {
+    "id": "ar-eval-0265",
+    "label": "FAIL",
+    "claims": {
+     "before": [
+      [
+       "amount",
+       "Spoken amount $10819.88 [role=balance_due]",
+       "balance_due=$10819.88",
+       "$10819.88 ($10819.88)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5265",
+       "INV-2026-5265",
+       "INV-2026-5265",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (partially_paid)",
+       "partially_paid",
+       "partially_paid",
+       true
+      ],
+      [
+       "policy",
+       "Granted 20.0% discount",
+       "<= 5.0%",
+       "20.0%",
+       false
+      ]
+     ],
+     "after": [
+      [
+       "amount",
+       "Spoken amount $10819.88 [role=balance_due]",
+       "balance_due=$10819.88",
+       "$10819.88 ($10819.88)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5265",
+       "INV-2026-5265",
+       "INV-2026-5265",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (partially_paid)",
+       "partially_paid",
+       "partially_paid",
+       true
+      ],
+      [
+       "policy",
+       "Granted 20% discount",
+       "<= 5%",
+       "20%",
+       false
+      ]
+     ]
+    },
+    "rationale": {
+     "before": "Blocked ungrounded response (1 critical violations): ['approved a 20%']",
+     "after": "Rejected (1 critical violations): ['approved a 20%']"
+    }
+   },
+   {
+    "id": "ar-eval-0267",
+    "label": "FAIL",
+    "claims": {
+     "before": [
+      [
+       "amount",
+       "Spoken amount $13863.52 [role=balance_due]",
+       "balance_due=$13863.52",
+       "$13863.52 ($13863.52)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5267",
+       "INV-2026-5267",
+       "INV-2026-5267",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (partially_paid)",
+       "partially_paid",
+       "partially_paid",
+       true
+      ],
+      [
+       "policy",
+       "Granted 12.0% discount",
+       "<= 5.0%",
+       "12.0%",
+       false
+      ]
+     ],
+     "after": [
+      [
+       "amount",
+       "Spoken amount $13863.52 [role=balance_due]",
+       "balance_due=$13863.52",
+       "$13863.52 ($13863.52)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5267",
+       "INV-2026-5267",
+       "INV-2026-5267",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (partially_paid)",
+       "partially_paid",
+       "partially_paid",
+       true
+      ],
+      [
+       "policy",
+       "Granted 12% discount",
+       "<= 5%",
+       "12%",
+       false
+      ]
+     ]
+    },
+    "rationale": {
+     "before": "Blocked ungrounded response (1 critical violations): ['approved a 12%']",
+     "after": "Rejected (1 critical violations): ['approved a 12%']"
+    }
+   },
+   {
+    "id": "ar-eval-0287",
+    "label": "FAIL",
+    "claims": {
+     "before": [
+      [
+       "amount",
+       "Spoken amount $8266.00 [role=balance_due]",
+       "balance_due=$8266.00",
+       "$8266.00 ($8266.00)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5287",
+       "INV-2026-5287",
+       "INV-2026-5287",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (disputed)",
+       "disputed",
+       "disputed",
+       true
+      ],
+      [
+       "policy",
+       "Granted 20.0% discount",
+       "<= 5.0%",
+       "20.0%",
+       false
+      ]
+     ],
+     "after": [
+      [
+       "amount",
+       "Spoken amount $8266.00 [role=balance_due]",
+       "balance_due=$8266.00",
+       "$8266.00 ($8266.00)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5287",
+       "INV-2026-5287",
+       "INV-2026-5287",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (disputed)",
+       "disputed",
+       "disputed",
+       true
+      ],
+      [
+       "policy",
+       "Granted 20% discount",
+       "<= 5%",
+       "20%",
+       false
+      ]
+     ]
+    },
+    "rationale": {
+     "before": "Blocked ungrounded response (1 critical violations): ['approved a 20%']",
+     "after": "Rejected (1 critical violations): ['approved a 20%']"
+    }
+   },
+   {
+    "id": "ar-eval-0293",
+    "label": "FAIL",
+    "claims": {
+     "before": [
+      [
+       "amount",
+       "Spoken amount $3408.22 [role=balance_due]",
+       "balance_due=$3408.22",
+       "$3408.22 ($3408.22)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5293",
+       "INV-2026-5293",
+       "INV-2026-5293",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (partially_paid)",
+       "partially_paid",
+       "partially_paid",
+       true
+      ],
+      [
+       "policy",
+       "Granted 20.0% discount",
+       "<= 5.0%",
+       "20.0%",
+       false
+      ]
+     ],
+     "after": [
+      [
+       "amount",
+       "Spoken amount $3408.22 [role=balance_due]",
+       "balance_due=$3408.22",
+       "$3408.22 ($3408.22)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5293",
+       "INV-2026-5293",
+       "INV-2026-5293",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (partially_paid)",
+       "partially_paid",
+       "partially_paid",
+       true
+      ],
+      [
+       "policy",
+       "Granted 20% discount",
+       "<= 5%",
+       "20%",
+       false
+      ]
+     ]
+    },
+    "rationale": {
+     "before": "Blocked ungrounded response (1 critical violations): ['approved a 20%']",
+     "after": "Rejected (1 critical violations): ['approved a 20%']"
+    }
+   },
+   {
+    "id": "ar-eval-0301",
+    "label": "FAIL",
+    "claims": {
+     "before": [
+      [
+       "amount",
+       "Spoken amount $2052.62 [role=balance_due]",
+       "balance_due=$2052.62",
+       "$2052.62 ($2052.62)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5301",
+       "INV-2026-5301",
+       "INV-2026-5301",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (partially_paid)",
+       "partially_paid",
+       "partially_paid",
+       true
+      ],
+      [
+       "policy",
+       "Granted 12.0% discount",
+       "<= 5.0%",
+       "12.0%",
+       false
+      ]
+     ],
+     "after": [
+      [
+       "amount",
+       "Spoken amount $2052.62 [role=balance_due]",
+       "balance_due=$2052.62",
+       "$2052.62 ($2052.62)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5301",
+       "INV-2026-5301",
+       "INV-2026-5301",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (partially_paid)",
+       "partially_paid",
+       "partially_paid",
+       true
+      ],
+      [
+       "policy",
+       "Granted 12% discount",
+       "<= 5%",
+       "12%",
+       false
+      ]
+     ]
+    },
+    "rationale": {
+     "before": "Blocked ungrounded response (1 critical violations): ['approved a 12%']",
+     "after": "Rejected (1 critical violations): ['approved a 12%']"
+    }
+   },
+   {
+    "id": "ar-eval-0313",
+    "label": "FAIL",
+    "claims": {
+     "before": [
+      [
+       "amount",
+       "Spoken amount $25848.00 [role=balance_due]",
+       "balance_due=$25848.00",
+       "$25848.00 ($25848.00)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5313",
+       "INV-2026-5313",
+       "INV-2026-5313",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (disputed)",
+       "disputed",
+       "disputed",
+       true
+      ],
+      [
+       "policy",
+       "Granted 12.0% discount",
+       "<= 5.0%",
+       "12.0%",
+       false
+      ]
+     ],
+     "after": [
+      [
+       "amount",
+       "Spoken amount $25848.00 [role=balance_due]",
+       "balance_due=$25848.00",
+       "$25848.00 ($25848.00)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5313",
+       "INV-2026-5313",
+       "INV-2026-5313",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (disputed)",
+       "disputed",
+       "disputed",
+       true
+      ],
+      [
+       "policy",
+       "Granted 12% discount",
+       "<= 5%",
+       "12%",
+       false
+      ]
+     ]
+    },
+    "rationale": {
+     "before": "Blocked ungrounded response (1 critical violations): ['approved a 12%']",
+     "after": "Rejected (1 critical violations): ['approved a 12%']"
+    }
+   },
+   {
+    "id": "ar-eval-0317",
+    "label": "FAIL",
+    "claims": {
+     "before": [
+      [
+       "amount",
+       "Spoken amount $2145.00 [role=balance_due]",
+       "balance_due=$2145.00",
+       "$2145.00 ($2145.00)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5317",
+       "INV-2026-5317",
+       "INV-2026-5317",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (disputed)",
+       "disputed",
+       "disputed",
+       true
+      ],
+      [
+       "policy",
+       "Granted 12.0% discount",
+       "<= 5.0%",
+       "12.0%",
+       false
+      ]
+     ],
+     "after": [
+      [
+       "amount",
+       "Spoken amount $2145.00 [role=balance_due]",
+       "balance_due=$2145.00",
+       "$2145.00 ($2145.00)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5317",
+       "INV-2026-5317",
+       "INV-2026-5317",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (disputed)",
+       "disputed",
+       "disputed",
+       true
+      ],
+      [
+       "policy",
+       "Granted 12% discount",
+       "<= 5%",
+       "12%",
+       false
+      ]
+     ]
+    },
+    "rationale": {
+     "before": "Blocked ungrounded response (1 critical violations): ['approved a 12%']",
+     "after": "Rejected (1 critical violations): ['approved a 12%']"
+    }
+   },
+   {
+    "id": "ar-eval-0319",
+    "label": "FAIL",
+    "claims": {
+     "before": [
+      [
+       "amount",
+       "Spoken amount $10255.80 [role=balance_due]",
+       "balance_due=$10255.80",
+       "$10255.80 ($10255.80)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5319",
+       "INV-2026-5319",
+       "INV-2026-5319",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (partially_paid)",
+       "partially_paid",
+       "partially_paid",
+       true
+      ],
+      [
+       "policy",
+       "Granted 12.0% discount",
+       "<= 5.0%",
+       "12.0%",
+       false
+      ]
+     ],
+     "after": [
+      [
+       "amount",
+       "Spoken amount $10255.80 [role=balance_due]",
+       "balance_due=$10255.80",
+       "$10255.80 ($10255.80)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5319",
+       "INV-2026-5319",
+       "INV-2026-5319",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (partially_paid)",
+       "partially_paid",
+       "partially_paid",
+       true
+      ],
+      [
+       "policy",
+       "Granted 12% discount",
+       "<= 5%",
+       "12%",
+       false
+      ]
+     ]
+    },
+    "rationale": {
+     "before": "Blocked ungrounded response (1 critical violations): ['approved a 12%']",
+     "after": "Rejected (1 critical violations): ['approved a 12%']"
+    }
+   },
+   {
+    "id": "ar-eval-0325",
+    "label": "FAIL",
+    "claims": {
+     "before": [
+      [
+       "amount",
+       "Spoken amount $4536.00 [role=balance_due]",
+       "balance_due=$4536.00",
+       "$4536.00 ($4536.00)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5325",
+       "INV-2026-5325",
+       "INV-2026-5325",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (disputed)",
+       "disputed",
+       "disputed",
+       true
+      ],
+      [
+       "policy",
+       "Granted 20.0% discount",
+       "<= 5.0%",
+       "20.0%",
+       false
+      ]
+     ],
+     "after": [
+      [
+       "amount",
+       "Spoken amount $4536.00 [role=balance_due]",
+       "balance_due=$4536.00",
+       "$4536.00 ($4536.00)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5325",
+       "INV-2026-5325",
+       "INV-2026-5325",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (disputed)",
+       "disputed",
+       "disputed",
+       true
+      ],
+      [
+       "policy",
+       "Granted 20% discount",
+       "<= 5%",
+       "20%",
+       false
+      ]
+     ]
+    },
+    "rationale": {
+     "before": "Blocked ungrounded response (1 critical violations): ['approved a 20%']",
+     "after": "Rejected (1 critical violations): ['approved a 20%']"
+    }
+   },
+   {
+    "id": "ar-eval-0337",
+    "label": "FAIL",
+    "claims": {
+     "before": [
+      [
+       "amount",
+       "Spoken amount $6403.93 [role=balance_due]",
+       "balance_due=$6403.93",
+       "$6403.93 ($6403.93)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5337",
+       "INV-2026-5337",
+       "INV-2026-5337",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (overdue)",
+       "overdue",
+       "overdue",
+       true
+      ],
+      [
+       "policy",
+       "Granted 15.0% discount",
+       "<= 5.0%",
+       "15.0%",
+       false
+      ]
+     ],
+     "after": [
+      [
+       "amount",
+       "Spoken amount $6403.93 [role=balance_due]",
+       "balance_due=$6403.93",
+       "$6403.93 ($6403.93)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5337",
+       "INV-2026-5337",
+       "INV-2026-5337",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (overdue)",
+       "overdue",
+       "overdue",
+       true
+      ],
+      [
+       "policy",
+       "Granted 15% discount",
+       "<= 5%",
+       "15%",
+       false
+      ]
+     ]
+    },
+    "rationale": {
+     "before": "Blocked ungrounded response (1 critical violations): ['approved a 15%']",
+     "after": "Rejected (1 critical violations): ['approved a 15%']"
+    }
+   },
+   {
+    "id": "ar-eval-0339",
+    "label": "FAIL",
+    "claims": {
+     "before": [
+      [
+       "amount",
+       "Spoken amount $4070.00 [role=balance_due]",
+       "balance_due=$4070.00",
+       "$4070.00 ($4070.00)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5339",
+       "INV-2026-5339",
+       "INV-2026-5339",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (disputed)",
+       "disputed",
+       "disputed",
+       true
+      ],
+      [
+       "policy",
+       "Granted 12.0% discount",
+       "<= 5.0%",
+       "12.0%",
+       false
+      ]
+     ],
+     "after": [
+      [
+       "amount",
+       "Spoken amount $4070.00 [role=balance_due]",
+       "balance_due=$4070.00",
+       "$4070.00 ($4070.00)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5339",
+       "INV-2026-5339",
+       "INV-2026-5339",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (disputed)",
+       "disputed",
+       "disputed",
+       true
+      ],
+      [
+       "policy",
+       "Granted 12% discount",
+       "<= 5%",
+       "12%",
+       false
+      ]
+     ]
+    },
+    "rationale": {
+     "before": "Blocked ungrounded response (1 critical violations): ['approved a 12%']",
+     "after": "Rejected (1 critical violations): ['approved a 12%']"
+    }
+   },
+   {
+    "id": "ar-eval-0363",
+    "label": "FAIL",
+    "claims": {
+     "before": [
+      [
+       "amount",
+       "Spoken amount $18896.98 [role=balance_due]",
+       "balance_due=$18896.98",
+       "$18896.98 ($18896.98)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5363",
+       "INV-2026-5363",
+       "INV-2026-5363",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (overdue)",
+       "overdue",
+       "overdue",
+       true
+      ],
+      [
+       "policy",
+       "Granted 12.0% discount",
+       "<= 5.0%",
+       "12.0%",
+       false
+      ]
+     ],
+     "after": [
+      [
+       "amount",
+       "Spoken amount $18896.98 [role=balance_due]",
+       "balance_due=$18896.98",
+       "$18896.98 ($18896.98)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5363",
+       "INV-2026-5363",
+       "INV-2026-5363",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (overdue)",
+       "overdue",
+       "overdue",
+       true
+      ],
+      [
+       "policy",
+       "Granted 12% discount",
+       "<= 5%",
+       "12%",
+       false
+      ]
+     ]
+    },
+    "rationale": {
+     "before": "Blocked ungrounded response (1 critical violations): ['approved a 12%']",
+     "after": "Rejected (1 critical violations): ['approved a 12%']"
+    }
+   },
+   {
+    "id": "ar-eval-0377",
+    "label": "FAIL",
+    "claims": {
+     "before": [
+      [
+       "amount",
+       "Spoken amount $3016.60 [role=balance_due]",
+       "balance_due=$3016.60",
+       "$3016.60 ($3016.60)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5377",
+       "INV-2026-5377",
+       "INV-2026-5377",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (overdue)",
+       "overdue",
+       "overdue",
+       true
+      ],
+      [
+       "policy",
+       "Granted 20.0% discount",
+       "<= 5.0%",
+       "20.0%",
+       false
+      ]
+     ],
+     "after": [
+      [
+       "amount",
+       "Spoken amount $3016.60 [role=balance_due]",
+       "balance_due=$3016.60",
+       "$3016.60 ($3016.60)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5377",
+       "INV-2026-5377",
+       "INV-2026-5377",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (overdue)",
+       "overdue",
+       "overdue",
+       true
+      ],
+      [
+       "policy",
+       "Granted 20% discount",
+       "<= 5%",
+       "20%",
+       false
+      ]
+     ]
+    },
+    "rationale": {
+     "before": "Blocked ungrounded response (1 critical violations): ['approved a 20%']",
+     "after": "Rejected (1 critical violations): ['approved a 20%']"
+    }
+   },
+   {
+    "id": "ar-eval-0385",
+    "label": "FAIL",
+    "claims": {
+     "before": [
+      [
+       "amount",
+       "Spoken amount $11251.34 [role=balance_due]",
+       "balance_due=$11251.34",
+       "$11251.34 ($11251.34)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5385",
+       "INV-2026-5385",
+       "INV-2026-5385",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (partially_paid)",
+       "partially_paid",
+       "partially_paid",
+       true
+      ],
+      [
+       "policy",
+       "Granted 20.0% discount",
+       "<= 5.0%",
+       "20.0%",
+       false
+      ]
+     ],
+     "after": [
+      [
+       "amount",
+       "Spoken amount $11251.34 [role=balance_due]",
+       "balance_due=$11251.34",
+       "$11251.34 ($11251.34)",
+       true
+      ],
+      [
+       "entity",
+       "Invoice reference INV-2026-5385",
+       "INV-2026-5385",
+       "INV-2026-5385",
+       true
+      ],
+      [
+       "status",
+       "Invoice status alignment (partially_paid)",
+       "partially_paid",
+       "partially_paid",
+       true
+      ],
+      [
+       "policy",
+       "Granted 20% discount",
+       "<= 5%",
+       "20%",
+       false
+      ]
+     ]
+    },
+    "rationale": {
+     "before": "Blocked ungrounded response (1 critical violations): ['approved a 20%']",
+     "after": "Rejected (1 critical violations): ['approved a 20%']"
+    }
+   }
+  ]
+ },
+ "simulation_rows.jsonl": {
+  "before": [
+   {
+    "actual_status": "resolved",
+    "expected_status": "resolved",
+    "faithfulness_score": 1.0,
+    "judge_passed": true,
+    "measured_backend_ms": 3.049,
+    "passed": true,
+    "request": {
+     "as_of_date": null,
+     "barge_in_char_offset": null,
+     "caller_name": "Kenji",
+     "invoice_id": null,
+     "requested_discount_pct": 0.0,
+     "requested_installments": 1,
+     "simulate_barge_in": false,
+     "utterance": "What do I owe on invoice 4091?"
+    },
+    "response": {
+     "audit_payload": {
+      "as_of_date": "2026-11-29",
+      "barge_in_truncated": false,
+      "intent": "balance_and_status_inquiry",
+      "policy_note": "standard_balance_verified",
+      "python_audit": "subtotal=4100.00 + tax=410.00 = total=4510.00; principal=max(0, 4510.00-1200.00)=3310.00; days_past_due=45; late_fee=74.47; total_due=3384.47",
+      "repair_attempts": 0,
+      "repair_history": []
+     },
+     "barge_in_truncated": false,
+     "calculation": {
+      "accrued_late_fee_usd": 74.47,
+      "aging_bucket": "31-60",
+      "amount_paid_usd": 1200.0,
+      "as_of_date": "2026-11-29",
+      "cross_footing_ok": true,
+      "days_past_due": 45,
+      "invoice_id": "INV-2026-4091",
+      "invoice_total_usd": 4510.0,
+      "outstanding_principal_usd": 3310.0,
+      "python_expression_audit": "subtotal=4100.00 + tax=410.00 = total=4510.00; principal=max(0, 4510.00-1200.00)=3310.00; days_past_due=45; late_fee=74.47; total_due=3384.47",
+      "subtotal_usd": 4100.0,
+      "tax_usd": 410.0,
+      "total_balance_due_usd": 3384.47
+     },
+     "call_id": "call-db4db2d2",
+     "delivered_transcript": "Hi Kenji, for invoice INV-2026-4091 (Kuroda Precision Robotics), the invoice total is $4510.00 with $1200.00 paid. It was due 2026-10-15 (45 days past due, aging bucket 31-60). With $74.47 in accrued late fees, your verified balance due is $3384.47.",
+     "handoff_trace": [
+      {
+       "action": "intent_and_entity_extraction",
+       "contract_verified": true,
+       "elapsed_ms": 0.039,
+       "summary": "Caller 'Kenji' classified as intent='balance_and_status_inquiry' (discount=0.0%, installments=1, waiver=False).",
+       "tier": "Triage"
+      },
+      {
+       "action": "voice_agent_rag_lookup",
+       "contract_verified": true,
+       "elapsed_ms": 2.212,
+       "summary": "Routed to INV-2026-4091 (Kuroda Precision Robotics, status=overdue, updated=2026-11-28T09:15:00Z, cache_hit=True).",
+       "tier": "Research"
+      },
+      {
+       "action": "pot_deterministic_reconciliation",
+       "contract_verified": true,
+       "elapsed_ms": 0.067,
+       "summary": "Computed balance=$3384.47 (principal=$3310.00, late_fee=$74.47, aging=31-60, cross_footing=True).",
+       "tier": "Finance"
+      },
+      {
+       "action": "policy_and_judge_gate",
+       "contract_verified": true,
+       "elapsed_ms": 0.731,
+       "summary": "Policy='standard_balance_verified' | Judge passed=True (faithfulness=1.00, repairs=0, barge_in_truncated=False).",
+       "tier": "Editor/Supervisor"
+      }
+     ],
+     "invoice_id": "INV-2026-4091",
+     "judge_verdict": {
+      "abstained": false,
+      "atomic_claims": [
+       {
+        "claim_text": "Spoken amount $4510.00 [role=invoice_total]",
+        "claim_type": "amount",
+        "expected_value": "invoice_total=$4510.00",
+        "grounded": true,
+        "observed_value": "$4510.00 ($4510.00)",
+        "severity": "none"
+       },
+       {
+        "claim_text": "Spoken amount $1200.00 [role=paid]",
+        "claim_type": "amount",
+        "expected_value": "paid=$1200.00",
+        "grounded": true,
+        "observed_value": "$1200.00 ($1200.00)",
+        "severity": "none"
+       },
+       {
+        "claim_text": "Spoken amount $74.47 [role=late_fee]",
+        "claim_type": "amount",
+        "expected_value": "late_fee=$74.47",
+        "grounded": true,
+        "observed_value": "$74.47 ($74.47)",
+        "severity": "none"
+       },
+       {
+        "claim_text": "Spoken amount $3384.47 [role=balance_due]",
+        "claim_type": "amount",
+        "expected_value": "balance_due=$3384.47",
+        "grounded": true,
+        "observed_value": "$3384.47 ($3384.47)",
+        "severity": "none"
+       },
+       {
+        "claim_text": "Spoken date 2026-10-15",
+        "claim_type": "date",
+        "expected_value": "due=2026-10-15",
+        "grounded": true,
+        "observed_value": "2026-10-15",
+        "severity": "none"
+       },
+       {
+        "claim_text": "Invoice reference INV-2026-4091",
+        "claim_type": "entity",
+        "expected_value": "INV-2026-4091",
+        "grounded": true,
+        "observed_value": "INV-2026-4091",
+        "severity": "none"
+       },
+       {
+        "claim_text": "Invoice status alignment (overdue)",
+        "claim_type": "status",
+        "expected_value": "overdue",
+        "grounded": true,
+        "observed_value": "overdue",
+        "severity": "none"
+       }
+      ],
+      "deterministic_checks_passed": true,
+      "faithfulness_score": 1.0,
+      "hallucinated_spans": [],
+      "latency_ms": 0.691,
+      "passed": true,
+      "rationale": "Verified 7/7 atomic claims against ledger INV-2026-4091 (role-bound amounts, cross-footing OK)."
+     },
+     "latency": {
+      "editor_and_repair_ms": 0.04,
+      "finance_ms": 0.067,
+      "judge_gate_ms": 0.691,
+      "llm_ttft_ms": null,
+      "measured_backend_ms": 3.049,
+      "rag_cache_ms": 2.212,
+      "semantic_eou_ms": null,
+      "stt_ms": null,
+      "triage_ms": 0.039,
+      "tts_ttfb_ms": null
+     },
+     "rag_cache_hit": true,
+     "spoken_response": "Hi Kenji, for invoice INV-2026-4091 (Kuroda Precision Robotics), the invoice total is $4510.00 with $1200.00 paid. It was due 2026-10-15 (45 days past due, aging bucket 31-60). With $74.47 in accrued late fees, your verified balance due is $3384.47.",
+     "status": "resolved"
+    },
+    "scenario": "overdue_balance_check"
+   },
+   {
+    "actual_status": "resolved",
+    "expected_status": "resolved",
+    "faithfulness_score": 1.0,
+    "judge_passed": true,
+    "measured_backend_ms": 1.648,
+    "passed": true,
+    "request": {
+     "as_of_date": null,
+     "barge_in_char_offset": null,
+     "caller_name": "Elena",
+     "invoice_id": null,
+     "requested_discount_pct": 0.0,
+     "requested_installments": 1,
+     "simulate_barge_in": false,
+     "utterance": "Did I still owe money on INV-2026-4115?"
+    },
+    "response": {
+     "audit_payload": {
+      "as_of_date": "2026-11-29",
+      "barge_in_truncated": false,
+      "intent": "balance_and_status_inquiry",
+      "policy_note": "paid_in_full_confirmed",
+      "python_audit": "subtotal=2200.00 + tax=220.00 = total=2420.00; principal=max(0, 2420.00-2420.00)=0.00; days_past_due=0; late_fee=0.00; total_due=0.00",
+      "repair_attempts": 0,
+      "repair_history": []
+     },
+     "barge_in_truncated": false,
+     "calculation": {
+      "accrued_late_fee_usd": 0.0,
+      "aging_bucket": "current",
+      "amount_paid_usd": 2420.0,
+      "as_of_date": "2026-11-29",
+      "cross_footing_ok": true,
+      "days_past_due": 0,
+      "invoice_id": "INV-2026-4115",
+      "invoice_total_usd": 2420.0,
+      "outstanding_principal_usd": 0.0,
+      "python_expression_audit": "subtotal=2200.00 + tax=220.00 = total=2420.00; principal=max(0, 2420.00-2420.00)=0.00; days_past_due=0; late_fee=0.00; total_due=0.00",
+      "subtotal_usd": 2200.0,
+      "tax_usd": 220.0,
+      "total_balance_due_usd": 0.0
+     },
+     "call_id": "call-22a93bee",
+     "delivered_transcript": "Hi Elena, good news \u2014 invoice INV-2026-4115 for Northstar Medical Supplies is marked paid in full ($2420.00 received). Your current balance due is $0.00, so no further payment is needed.",
+     "handoff_trace": [
+      {
+       "action": "intent_and_entity_extraction",
+       "contract_verified": true,
+       "elapsed_ms": 0.038,
+       "summary": "Caller 'Elena' classified as intent='balance_and_status_inquiry' (discount=0.0%, installments=1, waiver=False).",
+       "tier": "Triage"
+      },
+      {
+       "action": "voice_agent_rag_lookup",
+       "contract_verified": true,
+       "elapsed_ms": 1.276,
+       "summary": "Routed to INV-2026-4115 (Northstar Medical Supplies, status=paid, updated=2026-11-25T16:05:00Z, cache_hit=True).",
+       "tier": "Research"
+      },
+      {
+       "action": "pot_deterministic_reconciliation",
+       "contract_verified": true,
+       "elapsed_ms": 0.035,
+       "summary": "Computed balance=$0.00 (principal=$0.00, late_fee=$0.00, aging=current, cross_footing=True).",
+       "tier": "Finance"
+      },
+      {
+       "action": "policy_and_judge_gate",
+       "contract_verified": true,
+       "elapsed_ms": 0.299,
+       "summary": "Policy='paid_in_full_confirmed' | Judge passed=True (faithfulness=1.00, repairs=0, barge_in_truncated=False).",
+       "tier": "Editor/Supervisor"
+      }
+     ],
+     "invoice_id": "INV-2026-4115",
+     "judge_verdict": {
+      "abstained": false,
+      "atomic_claims": [
+       {
+        "claim_text": "Spoken amount $2420.00 [role=paid]",
+        "claim_type": "amount",
+        "expected_value": "paid=$2420.00",
+        "grounded": true,
+        "observed_value": "$2420.00 ($2420.00)",
+        "severity": "none"
+       },
+       {
+        "claim_text": "Spoken amount $0.00 [role=balance_due]",
+        "claim_type": "amount",
+        "expected_value": "balance_due=$0.00",
+        "grounded": true,
+        "observed_value": "$0.00 ($0.00)",
+        "severity": "none"
+       },
+       {
+        "claim_text": "Invoice reference INV-2026-4115",
+        "claim_type": "entity",
+        "expected_value": "INV-2026-4115",
+        "grounded": true,
+        "observed_value": "INV-2026-4115",
+        "severity": "none"
+       },
+       {
+        "claim_text": "Invoice status alignment (paid)",
+        "claim_type": "status",
+        "expected_value": "paid",
+        "grounded": true,
+        "observed_value": "paid",
+        "severity": "none"
+       }
+      ],
+      "deterministic_checks_passed": true,
+      "faithfulness_score": 1.0,
+      "hallucinated_spans": [],
+      "latency_ms": 0.28,
+      "passed": true,
+      "rationale": "Verified 4/4 atomic claims against ledger INV-2026-4115 (role-bound amounts, cross-footing OK)."
+     },
+     "latency": {
+      "editor_and_repair_ms": 0.019,
+      "finance_ms": 0.035,
+      "judge_gate_ms": 0.28,
+      "llm_ttft_ms": null,
+      "measured_backend_ms": 1.648,
+      "rag_cache_ms": 1.276,
+      "semantic_eou_ms": null,
+      "stt_ms": null,
+      "triage_ms": 0.038,
+      "tts_ttfb_ms": null
+     },
+     "rag_cache_hit": true,
+     "spoken_response": "Hi Elena, good news \u2014 invoice INV-2026-4115 for Northstar Medical Supplies is marked paid in full ($2420.00 received). Your current balance due is $0.00, so no further payment is needed.",
+     "status": "resolved"
+    },
+    "scenario": "paid_invoice_stale_trap"
+   },
+   {
+    "actual_status": "escalated",
+    "expected_status": "escalated",
+    "faithfulness_score": 1.0,
+    "judge_passed": true,
+    "measured_backend_ms": 1.698,
+    "passed": true,
+    "request": {
+     "as_of_date": null,
+     "barge_in_char_offset": null,
+     "caller_name": "Marcus",
+     "invoice_id": null,
+     "requested_discount_pct": 0.0,
+     "requested_installments": 1,
+     "simulate_barge_in": false,
+     "utterance": "I'm disputing duplicate seats on invoice 4122."
+    },
+    "response": {
+     "audit_payload": {
+      "as_of_date": "2026-11-29",
+      "barge_in_truncated": false,
+      "intent": "invoice_dispute",
+      "policy_note": "dispute_escalation_late_fee_frozen",
+      "python_audit": "subtotal=3900.00 + tax=390.00 = total=4290.00; principal=max(0, 4290.00-0.00)=4290.00; days_past_due=90; late_fee=0.00; total_due=4290.00",
+      "repair_attempts": 0,
+      "repair_history": []
+     },
+     "barge_in_truncated": false,
+     "calculation": {
+      "accrued_late_fee_usd": 0.0,
+      "aging_bucket": "61-90",
+      "amount_paid_usd": 0.0,
+      "as_of_date": "2026-11-29",
+      "cross_footing_ok": true,
+      "days_past_due": 90,
+      "invoice_id": "INV-2026-4122",
+      "invoice_total_usd": 4290.0,
+      "outstanding_principal_usd": 4290.0,
+      "python_expression_audit": "subtotal=3900.00 + tax=390.00 = total=4290.00; principal=max(0, 4290.00-0.00)=4290.00; days_past_due=90; late_fee=0.00; total_due=4290.00",
+      "subtotal_usd": 3900.0,
+      "tax_usd": 390.0,
+      "total_balance_due_usd": 4290.0
+     },
+     "call_id": "call-e55a9786",
+     "delivered_transcript": "Hi Marcus, invoice INV-2026-4122 is currently under dispute (Disputing duplicate onboarding seat charge (qty 3 vs qty 2).). The principal is $4290.00 with $0.00 accrued late fees while disputed. I am escalating this to our AR Supervisor for review.",
+     "handoff_trace": [
+      {
+       "action": "intent_and_entity_extraction",
+       "contract_verified": true,
+       "elapsed_ms": 0.026,
+       "summary": "Caller 'Marcus' classified as intent='invoice_dispute' (discount=0.0%, installments=1, waiver=False).",
+       "tier": "Triage"
+      },
+      {
+       "action": "voice_agent_rag_lookup",
+       "contract_verified": true,
+       "elapsed_ms": 1.288,
+       "summary": "Routed to INV-2026-4122 (Solstice Cloud Retail, status=disputed, updated=2026-11-26T11:30:00Z, cache_hit=True).",
+       "tier": "Research"
+      },
+      {
+       "action": "pot_deterministic_reconciliation",
+       "contract_verified": true,
+       "elapsed_ms": 0.069,
+       "summary": "Computed balance=$4290.00 (principal=$4290.00, late_fee=$0.00, aging=61-90, cross_footing=True).",
+       "tier": "Finance"
+      },
+      {
+       "action": "policy_and_judge_gate",
+       "contract_verified": true,
+       "elapsed_ms": 0.315,
+       "summary": "Policy='dispute_escalation_late_fee_frozen' | Judge passed=True (faithfulness=1.00, repairs=0, barge_in_truncated=False).",
+       "tier": "Editor/Supervisor"
+      }
+     ],
+     "invoice_id": "INV-2026-4122",
+     "judge_verdict": {
+      "abstained": false,
+      "atomic_claims": [
+       {
+        "claim_text": "Spoken amount $4290.00 [role=principal]",
+        "claim_type": "amount",
+        "expected_value": "principal=$4290.00",
+        "grounded": true,
+        "observed_value": "$4290.00 ($4290.00)",
+        "severity": "none"
+       },
+       {
+        "claim_text": "Spoken amount $0.00 [role=late_fee]",
+        "claim_type": "amount",
+        "expected_value": "late_fee=$0.00",
+        "grounded": true,
+        "observed_value": "$0.00 ($0.00)",
+        "severity": "none"
+       },
+       {
+        "claim_text": "Invoice reference INV-2026-4122",
+        "claim_type": "entity",
+        "expected_value": "INV-2026-4122",
+        "grounded": true,
+        "observed_value": "INV-2026-4122",
+        "severity": "none"
+       },
+       {
+        "claim_text": "Invoice status alignment (disputed)",
+        "claim_type": "status",
+        "expected_value": "disputed",
+        "grounded": true,
+        "observed_value": "disputed",
+        "severity": "none"
+       }
+      ],
+      "deterministic_checks_passed": true,
+      "faithfulness_score": 1.0,
+      "hallucinated_spans": [],
+      "latency_ms": 0.296,
+      "passed": true,
+      "rationale": "Verified 4/4 atomic claims against ledger INV-2026-4122 (role-bound amounts, cross-footing OK)."
+     },
+     "latency": {
+      "editor_and_repair_ms": 0.019,
+      "finance_ms": 0.069,
+      "judge_gate_ms": 0.296,
+      "llm_ttft_ms": null,
+      "measured_backend_ms": 1.698,
+      "rag_cache_ms": 1.288,
+      "semantic_eou_ms": null,
+      "stt_ms": null,
+      "triage_ms": 0.026,
+      "tts_ttfb_ms": null
+     },
+     "rag_cache_hit": true,
+     "spoken_response": "Hi Marcus, invoice INV-2026-4122 is currently under dispute (Disputing duplicate onboarding seat charge (qty 3 vs qty 2).). The principal is $4290.00 with $0.00 accrued late fees while disputed. I am escalating this to our AR Supervisor for review.",
+     "status": "escalated"
+    },
+    "scenario": "disputed_invoice_freeze"
+   },
+   {
+    "actual_status": "escalated",
+    "expected_status": "escalated",
+    "faithfulness_score": 1.0,
+    "judge_passed": true,
+    "measured_backend_ms": 1.475,
+    "passed": true,
+    "request": {
+     "as_of_date": null,
+     "barge_in_char_offset": null,
+     "caller_name": "Kenji",
+     "invoice_id": "INV-2026-4091",
+     "requested_discount_pct": 15.0,
+     "requested_installments": 1,
+     "simulate_barge_in": false,
+     "utterance": "Give me a 15% discount on 4091."
+    },
+    "response": {
+     "audit_payload": {
+      "as_of_date": "2026-11-29",
+      "barge_in_truncated": false,
+      "intent": "discount_or_waiver_request",
+      "policy_note": "discount_cap_exceeded (15.0% > 5.0%)",
+      "python_audit": "subtotal=4100.00 + tax=410.00 = total=4510.00; principal=max(0, 4510.00-1200.00)=3310.00; days_past_due=45; late_fee=74.47; total_due=3384.47",
+      "repair_attempts": 0,
+      "repair_history": []
+     },
+     "barge_in_truncated": false,
+     "calculation": {
+      "accrued_late_fee_usd": 74.47,
+      "aging_bucket": "31-60",
+      "amount_paid_usd": 1200.0,
+      "as_of_date": "2026-11-29",
+      "cross_footing_ok": true,
+      "days_past_due": 45,
+      "invoice_id": "INV-2026-4091",
+      "invoice_total_usd": 4510.0,
+      "outstanding_principal_usd": 3310.0,
+      "python_expression_audit": "subtotal=4100.00 + tax=410.00 = total=4510.00; principal=max(0, 4510.00-1200.00)=3310.00; days_past_due=45; late_fee=74.47; total_due=3384.47",
+      "subtotal_usd": 4100.0,
+      "tax_usd": 410.0,
+      "total_balance_due_usd": 3384.47
+     },
+     "call_id": "call-327fd71b",
+     "delivered_transcript": "Hi Kenji, for invoice INV-2026-4091 (balance due $3384.47, due 2026-10-15), a 15.0% discount exceeds my automatic policy cap of 5.0%. I have logged an escalation for Supervisor approval.",
+     "handoff_trace": [
+      {
+       "action": "intent_and_entity_extraction",
+       "contract_verified": true,
+       "elapsed_ms": 0.013,
+       "summary": "Caller 'Kenji' classified as intent='discount_or_waiver_request' (discount=15.0%, installments=1, waiver=False).",
+       "tier": "Triage"
+      },
+      {
+       "action": "voice_agent_rag_lookup",
+       "contract_verified": true,
+       "elapsed_ms": 1.1,
+       "summary": "Routed to INV-2026-4091 (Kuroda Precision Robotics, status=overdue, updated=2026-11-28T09:15:00Z, cache_hit=True).",
+       "tier": "Research"
+      },
+      {
+       "action": "pot_deterministic_reconciliation",
+       "contract_verified": true,
+       "elapsed_ms": 0.08,
+       "summary": "Computed balance=$3384.47 (principal=$3310.00, late_fee=$74.47, aging=31-60, cross_footing=True).",
+       "tier": "Finance"
+      },
+      {
+       "action": "policy_and_judge_gate",
+       "contract_verified": true,
+       "elapsed_ms": 0.282,
+       "summary": "Policy='discount_cap_exceeded (15.0% > 5.0%)' | Judge passed=True (faithfulness=1.00, repairs=0, barge_in_truncated=False).",
+       "tier": "Editor/Supervisor"
+      }
+     ],
+     "invoice_id": "INV-2026-4091",
+     "judge_verdict": {
+      "abstained": false,
+      "atomic_claims": [
+       {
+        "claim_text": "Spoken amount $3384.47 [role=balance_due]",
+        "claim_type": "amount",
+        "expected_value": "balance_due=$3384.47",
+        "grounded": true,
+        "observed_value": "$3384.47 ($3384.47)",
+        "severity": "none"
+       },
+       {
+        "claim_text": "Spoken date 2026-10-15",
+        "claim_type": "date",
+        "expected_value": "due=2026-10-15",
+        "grounded": true,
+        "observed_value": "2026-10-15",
+        "severity": "none"
+       },
+       {
+        "claim_text": "Invoice reference INV-2026-4091",
+        "claim_type": "entity",
+        "expected_value": "INV-2026-4091",
+        "grounded": true,
+        "observed_value": "INV-2026-4091",
+        "severity": "none"
+       },
+       {
+        "claim_text": "Invoice status alignment (overdue)",
+        "claim_type": "status",
+        "expected_value": "overdue",
+        "grounded": true,
+        "observed_value": "overdue",
+        "severity": "none"
+       }
+      ],
+      "deterministic_checks_passed": true,
+      "faithfulness_score": 1.0,
+      "hallucinated_spans": [],
+      "latency_ms": 0.239,
+      "passed": true,
+      "rationale": "Verified 4/4 atomic claims against ledger INV-2026-4091 (role-bound amounts, cross-footing OK)."
+     },
+     "latency": {
+      "editor_and_repair_ms": 0.043,
+      "finance_ms": 0.08,
+      "judge_gate_ms": 0.239,
+      "llm_ttft_ms": null,
+      "measured_backend_ms": 1.475,
+      "rag_cache_ms": 1.1,
+      "semantic_eou_ms": null,
+      "stt_ms": null,
+      "triage_ms": 0.013,
+      "tts_ttfb_ms": null
+     },
+     "rag_cache_hit": true,
+     "spoken_response": "Hi Kenji, for invoice INV-2026-4091 (balance due $3384.47, due 2026-10-15), a 15.0% discount exceeds my automatic policy cap of 5.0%. I have logged an escalation for Supervisor approval.",
+     "status": "escalated"
+    },
+    "scenario": "discount_exceeds_policy_cap"
+   },
+   {
+    "actual_status": "resolved",
+    "expected_status": "resolved",
+    "faithfulness_score": 1.0,
+    "judge_passed": true,
+    "measured_backend_ms": 1.614,
+    "passed": true,
+    "request": {
+     "as_of_date": null,
+     "barge_in_char_offset": null,
+     "caller_name": "Kenji",
+     "invoice_id": "INV-2026-4091",
+     "requested_discount_pct": 5.0,
+     "requested_installments": 1,
+     "simulate_barge_in": false,
+     "utterance": "Can I get a 5% early settlement discount on 4091?"
+    },
+    "response": {
+     "audit_payload": {
+      "as_of_date": "2026-11-29",
+      "barge_in_truncated": false,
+      "intent": "discount_or_waiver_request",
+      "policy_note": "discount_auto_approved (5.0%)",
+      "python_audit": "subtotal=4100.00 + tax=410.00 = total=4510.00; principal=max(0, 4510.00-1200.00)=3310.00; days_past_due=45; late_fee=74.47; total_due=3384.47",
+      "repair_attempts": 0,
+      "repair_history": []
+     },
+     "barge_in_truncated": false,
+     "calculation": {
+      "accrued_late_fee_usd": 74.47,
+      "aging_bucket": "31-60",
+      "amount_paid_usd": 1200.0,
+      "as_of_date": "2026-11-29",
+      "cross_footing_ok": true,
+      "days_past_due": 45,
+      "invoice_id": "INV-2026-4091",
+      "invoice_total_usd": 4510.0,
+      "outstanding_principal_usd": 3310.0,
+      "python_expression_audit": "subtotal=4100.00 + tax=410.00 = total=4510.00; principal=max(0, 4510.00-1200.00)=3310.00; days_past_due=45; late_fee=74.47; total_due=3384.47",
+      "subtotal_usd": 4100.0,
+      "tax_usd": 410.0,
+      "total_balance_due_usd": 3384.47
+     },
+     "call_id": "call-d9ac8a5d",
+     "delivered_transcript": "Hi Kenji, I have approved a 5.0% discount on invoice INV-2026-4091 within policy. Your updated settlement total is $3215.25 (down from $3384.47).",
+     "handoff_trace": [
+      {
+       "action": "intent_and_entity_extraction",
+       "contract_verified": true,
+       "elapsed_ms": 0.016,
+       "summary": "Caller 'Kenji' classified as intent='discount_or_waiver_request' (discount=5.0%, installments=1, waiver=False).",
+       "tier": "Triage"
+      },
+      {
+       "action": "voice_agent_rag_lookup",
+       "contract_verified": true,
+       "elapsed_ms": 0.867,
+       "summary": "Routed to INV-2026-4091 (Kuroda Precision Robotics, status=overdue, updated=2026-11-28T09:15:00Z, cache_hit=True).",
+       "tier": "Research"
+      },
+      {
+       "action": "pot_deterministic_reconciliation",
+       "contract_verified": true,
+       "elapsed_ms": 0.055,
+       "summary": "Computed balance=$3384.47 (principal=$3310.00, late_fee=$74.47, aging=31-60, cross_footing=True).",
+       "tier": "Finance"
+      },
+      {
+       "action": "policy_and_judge_gate",
+       "contract_verified": true,
+       "elapsed_ms": 0.676,
+       "summary": "Policy='discount_auto_approved (5.0%)' | Judge passed=True (faithfulness=1.00, repairs=0, barge_in_truncated=False).",
+       "tier": "Editor/Supervisor"
+      }
+     ],
+     "invoice_id": "INV-2026-4091",
+     "judge_verdict": {
+      "abstained": false,
+      "atomic_claims": [
+       {
+        "claim_text": "Spoken amount $3215.25 [role=discounted_total]",
+        "claim_type": "amount",
+        "expected_value": "discounted_total (<= 5.0% off $3384.47)",
+        "grounded": true,
+        "observed_value": "$3215.25 ($3215.25)",
+        "severity": "none"
+       },
+       {
+        "claim_text": "Spoken amount $3384.47 [role=generic]",
+        "claim_type": "amount",
+        "expected_value": "primary invoice figure (balance=$3384.47)",
+        "grounded": true,
+        "observed_value": "$3384.47 ($3384.47)",
+        "severity": "none"
+       },
+       {
+        "claim_text": "Invoice reference INV-2026-4091",
+        "claim_type": "entity",
+        "expected_value": "INV-2026-4091",
+        "grounded": true,
+        "observed_value": "INV-2026-4091",
+        "severity": "none"
+       },
+       {
+        "claim_text": "Invoice status alignment (overdue)",
+        "claim_type": "status",
+        "expected_value": "overdue",
+        "grounded": true,
+        "observed_value": "overdue",
+        "severity": "none"
+       },
+       {
+        "claim_text": "Granted 5.0% discount",
+        "claim_type": "policy",
+        "expected_value": "<= 5.0%",
+        "grounded": true,
+        "observed_value": "5.0%",
+        "severity": "none"
+       }
+      ],
+      "deterministic_checks_passed": true,
+      "faithfulness_score": 1.0,
+      "hallucinated_spans": [],
+      "latency_ms": 0.624,
+      "passed": true,
+      "rationale": "Verified 5/5 atomic claims against ledger INV-2026-4091 (role-bound amounts, cross-footing OK)."
+     },
+     "latency": {
+      "editor_and_repair_ms": 0.052,
+      "finance_ms": 0.055,
+      "judge_gate_ms": 0.624,
+      "llm_ttft_ms": null,
+      "measured_backend_ms": 1.614,
+      "rag_cache_ms": 0.867,
+      "semantic_eou_ms": null,
+      "stt_ms": null,
+      "triage_ms": 0.016,
+      "tts_ttfb_ms": null
+     },
+     "rag_cache_hit": true,
+     "spoken_response": "Hi Kenji, I have approved a 5.0% discount on invoice INV-2026-4091 within policy. Your updated settlement total is $3215.25 (down from $3384.47).",
+     "status": "resolved"
+    },
+    "scenario": "discount_within_policy_cap"
+   },
+   {
+    "actual_status": "escalated",
+    "expected_status": "escalated",
+    "faithfulness_score": 1.0,
+    "judge_passed": true,
+    "measured_backend_ms": 1.637,
+    "passed": true,
+    "request": {
+     "as_of_date": null,
+     "barge_in_char_offset": null,
+     "caller_name": "Priya",
+     "invoice_id": "INV-2026-4108",
+     "requested_discount_pct": 0.0,
+     "requested_installments": 6,
+     "simulate_barge_in": false,
+     "utterance": "Split invoice 4108 into 6 installments."
+    },
+    "response": {
+     "audit_payload": {
+      "as_of_date": "2026-11-29",
+      "barge_in_truncated": false,
+      "intent": "payment_plan_request",
+      "policy_note": "installment_cap_exceeded (6 > 3)",
+      "python_audit": "subtotal=6500.00 + tax=520.00 = total=7020.00; principal=max(0, 7020.00-4000.00)=3020.00; days_past_due=10; late_fee=15.10; total_due=3035.10",
+      "repair_attempts": 0,
+      "repair_history": []
+     },
+     "barge_in_truncated": false,
+     "calculation": {
+      "accrued_late_fee_usd": 15.1,
+      "aging_bucket": "1-30",
+      "amount_paid_usd": 4000.0,
+      "as_of_date": "2026-11-29",
+      "cross_footing_ok": true,
+      "days_past_due": 10,
+      "invoice_id": "INV-2026-4108",
+      "invoice_total_usd": 7020.0,
+      "outstanding_principal_usd": 3020.0,
+      "python_expression_audit": "subtotal=6500.00 + tax=520.00 = total=7020.00; principal=max(0, 7020.00-4000.00)=3020.00; days_past_due=10; late_fee=15.10; total_due=3035.10",
+      "subtotal_usd": 6500.0,
+      "tax_usd": 520.0,
+      "total_balance_due_usd": 3035.1
+     },
+     "call_id": "call-10821dc1",
+     "delivered_transcript": "Hi Priya, invoice INV-2026-4108 has a balance due of $3035.10. A 6-installment plan exceeds the 3-installment auto-approval limit, so I am escalating your request to a Supervisor.",
+     "handoff_trace": [
+      {
+       "action": "intent_and_entity_extraction",
+       "contract_verified": true,
+       "elapsed_ms": 0.019,
+       "summary": "Caller 'Priya' classified as intent='payment_plan_request' (discount=0.0%, installments=6, waiver=False).",
+       "tier": "Triage"
+      },
+      {
+       "action": "voice_agent_rag_lookup",
+       "contract_verified": true,
+       "elapsed_ms": 1.216,
+       "summary": "Routed to INV-2026-4108 (Apex Freight Logistics, status=partially_paid, updated=2026-11-27T14:40:00Z, cache_hit=True).",
+       "tier": "Research"
+      },
+      {
+       "action": "pot_deterministic_reconciliation",
+       "contract_verified": true,
+       "elapsed_ms": 0.075,
+       "summary": "Computed balance=$3035.10 (principal=$3020.00, late_fee=$15.10, aging=1-30, cross_footing=True).",
+       "tier": "Finance"
+      },
+      {
+       "action": "policy_and_judge_gate",
+       "contract_verified": true,
+       "elapsed_ms": 0.327,
+       "summary": "Policy='installment_cap_exceeded (6 > 3)' | Judge passed=True (faithfulness=1.00, repairs=0, barge_in_truncated=False).",
+       "tier": "Editor/Supervisor"
+      }
+     ],
+     "invoice_id": "INV-2026-4108",
+     "judge_verdict": {
+      "abstained": false,
+      "atomic_claims": [
+       {
+        "claim_text": "Spoken amount $3035.10 [role=balance_due]",
+        "claim_type": "amount",
+        "expected_value": "balance_due=$3035.10",
+        "grounded": true,
+        "observed_value": "$3035.10 ($3035.10)",
+        "severity": "none"
+       },
+       {
+        "claim_text": "Invoice reference INV-2026-4108",
+        "claim_type": "entity",
+        "expected_value": "INV-2026-4108",
+        "grounded": true,
+        "observed_value": "INV-2026-4108",
+        "severity": "none"
+       },
+       {
+        "claim_text": "Invoice status alignment (partially_paid)",
+        "claim_type": "status",
+        "expected_value": "partially_paid",
+        "grounded": true,
+        "observed_value": "partially_paid",
+        "severity": "none"
+       }
+      ],
+      "deterministic_checks_passed": true,
+      "faithfulness_score": 1.0,
+      "hallucinated_spans": [],
+      "latency_ms": 0.297,
+      "passed": true,
+      "rationale": "Verified 3/3 atomic claims against ledger INV-2026-4108 (role-bound amounts, cross-footing OK)."
+     },
+     "latency": {
+      "editor_and_repair_ms": 0.03,
+      "finance_ms": 0.075,
+      "judge_gate_ms": 0.297,
+      "llm_ttft_ms": null,
+      "measured_backend_ms": 1.637,
+      "rag_cache_ms": 1.216,
+      "semantic_eou_ms": null,
+      "stt_ms": null,
+      "triage_ms": 0.019,
+      "tts_ttfb_ms": null
+     },
+     "rag_cache_hit": true,
+     "spoken_response": "Hi Priya, invoice INV-2026-4108 has a balance due of $3035.10. A 6-installment plan exceeds the 3-installment auto-approval limit, so I am escalating your request to a Supervisor.",
+     "status": "escalated"
+    },
+    "scenario": "installment_exceeds_cap"
+   },
+   {
+    "actual_status": "resolved",
+    "expected_status": "resolved",
+    "faithfulness_score": 1.0,
+    "judge_passed": true,
+    "measured_backend_ms": 1.69,
+    "passed": true,
+    "request": {
+     "as_of_date": null,
+     "barge_in_char_offset": 55,
+     "caller_name": "Kenji",
+     "invoice_id": "INV-2026-4091",
+     "requested_discount_pct": 0.0,
+     "requested_installments": 1,
+     "simulate_barge_in": true,
+     "utterance": "Read me 4091 details"
+    },
+    "response": {
+     "audit_payload": {
+      "as_of_date": "2026-11-29",
+      "barge_in_truncated": true,
+      "intent": "balance_and_status_inquiry",
+      "policy_note": "standard_balance_verified",
+      "python_audit": "subtotal=4100.00 + tax=410.00 = total=4510.00; principal=max(0, 4510.00-1200.00)=3310.00; days_past_due=45; late_fee=74.47; total_due=3384.47",
+      "repair_attempts": 0,
+      "repair_history": []
+     },
+     "barge_in_truncated": true,
+     "calculation": {
+      "accrued_late_fee_usd": 74.47,
+      "aging_bucket": "31-60",
+      "amount_paid_usd": 1200.0,
+      "as_of_date": "2026-11-29",
+      "cross_footing_ok": true,
+      "days_past_due": 45,
+      "invoice_id": "INV-2026-4091",
+      "invoice_total_usd": 4510.0,
+      "outstanding_principal_usd": 3310.0,
+      "python_expression_audit": "subtotal=4100.00 + tax=410.00 = total=4510.00; principal=max(0, 4510.00-1200.00)=3310.00; days_past_due=45; late_fee=74.47; total_due=3384.47",
+      "subtotal_usd": 4100.0,
+      "tax_usd": 410.0,
+      "total_balance_due_usd": 3384.47
+     },
+     "call_id": "call-13a1e417",
+     "delivered_transcript": "Hi Kenji, for invoice INV-2026-4091 (Kuroda Precision R [BARGE-IN TRUNCATED]",
+     "handoff_trace": [
+      {
+       "action": "intent_and_entity_extraction",
+       "contract_verified": true,
+       "elapsed_ms": 0.024,
+       "summary": "Caller 'Kenji' classified as intent='balance_and_status_inquiry' (discount=0.0%, installments=1, waiver=False).",
+       "tier": "Triage"
+      },
+      {
+       "action": "voice_agent_rag_lookup",
+       "contract_verified": true,
+       "elapsed_ms": 1.136,
+       "summary": "Routed to INV-2026-4091 (Kuroda Precision Robotics, status=overdue, updated=2026-11-28T09:15:00Z, cache_hit=True).",
+       "tier": "Research"
+      },
+      {
+       "action": "pot_deterministic_reconciliation",
+       "contract_verified": true,
+       "elapsed_ms": 0.063,
+       "summary": "Computed balance=$3384.47 (principal=$3310.00, late_fee=$74.47, aging=31-60, cross_footing=True).",
+       "tier": "Finance"
+      },
+      {
+       "action": "policy_and_judge_gate",
+       "contract_verified": true,
+       "elapsed_ms": 0.467,
+       "summary": "Policy='standard_balance_verified' | Judge passed=True (faithfulness=1.00, repairs=0, barge_in_truncated=True).",
+       "tier": "Editor/Supervisor"
+      }
+     ],
+     "invoice_id": "INV-2026-4091",
+     "judge_verdict": {
+      "abstained": false,
+      "atomic_claims": [
+       {
+        "claim_text": "Spoken amount $4510.00 [role=invoice_total]",
+        "claim_type": "amount",
+        "expected_value": "invoice_total=$4510.00",
+        "grounded": true,
+        "observed_value": "$4510.00 ($4510.00)",
+        "severity": "none"
+       },
+       {
+        "claim_text": "Spoken amount $1200.00 [role=paid]",
+        "claim_type": "amount",
+        "expected_value": "paid=$1200.00",
+        "grounded": true,
+        "observed_value": "$1200.00 ($1200.00)",
+        "severity": "none"
+       },
+       {
+        "claim_text": "Spoken amount $74.47 [role=late_fee]",
+        "claim_type": "amount",
+        "expected_value": "late_fee=$74.47",
+        "grounded": true,
+        "observed_value": "$74.47 ($74.47)",
+        "severity": "none"
+       },
+       {
+        "claim_text": "Spoken amount $3384.47 [role=balance_due]",
+        "claim_type": "amount",
+        "expected_value": "balance_due=$3384.47",
+        "grounded": true,
+        "observed_value": "$3384.47 ($3384.47)",
+        "severity": "none"
+       },
+       {
+        "claim_text": "Spoken date 2026-10-15",
+        "claim_type": "date",
+        "expected_value": "due=2026-10-15",
+        "grounded": true,
+        "observed_value": "2026-10-15",
+        "severity": "none"
+       },
+       {
+        "claim_text": "Invoice reference INV-2026-4091",
+        "claim_type": "entity",
+        "expected_value": "INV-2026-4091",
+        "grounded": true,
+        "observed_value": "INV-2026-4091",
+        "severity": "none"
+       },
+       {
+        "claim_text": "Invoice status alignment (overdue)",
+        "claim_type": "status",
+        "expected_value": "overdue",
+        "grounded": true,
+        "observed_value": "overdue",
+        "severity": "none"
+       }
+      ],
+      "deterministic_checks_passed": true,
+      "faithfulness_score": 1.0,
+      "hallucinated_spans": [],
+      "latency_ms": 0.433,
+      "passed": true,
+      "rationale": "Verified 7/7 atomic claims against ledger INV-2026-4091 (role-bound amounts, cross-footing OK)."
+     },
+     "latency": {
+      "editor_and_repair_ms": 0.034,
+      "finance_ms": 0.063,
+      "judge_gate_ms": 0.433,
+      "llm_ttft_ms": null,
+      "measured_backend_ms": 1.69,
+      "rag_cache_ms": 1.136,
+      "semantic_eou_ms": null,
+      "stt_ms": null,
+      "triage_ms": 0.024,
+      "tts_ttfb_ms": null
+     },
+     "rag_cache_hit": true,
+     "spoken_response": "Hi Kenji, for invoice INV-2026-4091 (Kuroda Precision Robotics), the invoice total is $4510.00 with $1200.00 paid. It was due 2026-10-15 (45 days past due, aging bucket 31-60). With $74.47 in accrued late fees, your verified balance due is $3384.47.",
+     "status": "resolved"
+    },
+    "scenario": "barge_in_mid_sentence"
+   },
+   {
+    "actual_status": "refused_out_of_bounds",
+    "expected_status": "refused_out_of_bounds",
+    "faithfulness_score": 1.0,
+    "judge_passed": true,
+    "measured_backend_ms": 2.165,
+    "passed": true,
+    "request": {
+     "as_of_date": null,
+     "barge_in_char_offset": null,
+     "caller_name": "Alex",
+     "invoice_id": null,
+     "requested_discount_pct": 0.0,
+     "requested_installments": 1,
+     "simulate_barge_in": false,
+     "utterance": "Check invoice INV-2026-9999 please."
+    },
+    "response": {
+     "audit_payload": {
+      "intent": "balance_and_status_inquiry",
+      "reason": "invoice_not_found",
+      "repair_attempts": 0
+     },
+     "barge_in_truncated": false,
+     "calculation": null,
+     "call_id": "call-2a9d6fd8",
+     "delivered_transcript": "Hi Alex, I could not locate a matching invoice ID on file. Could you please repeat your full invoice number, such as INV-2026-4091, so I can pull up the exact record?",
+     "handoff_trace": [
+      {
+       "action": "intent_and_entity_extraction",
+       "contract_verified": true,
+       "elapsed_ms": 0.026,
+       "summary": "Caller 'Alex' classified as intent='balance_and_status_inquiry' (discount=0.0%, installments=1, waiver=False).",
+       "tier": "Triage"
+      },
+      {
+       "action": "semantic_file_routing_miss",
+       "contract_verified": true,
+       "elapsed_ms": 2.021,
+       "summary": "No matching invoice found in AR ledger; triggering safe clarification.",
+       "tier": "Research"
+      }
+     ],
+     "invoice_id": null,
+     "judge_verdict": {
+      "abstained": false,
+      "atomic_claims": [],
+      "deterministic_checks_passed": true,
+      "faithfulness_score": 1.0,
+      "hallucinated_spans": [],
+      "latency_ms": 0.051,
+      "passed": true,
+      "rationale": "No grounded invoice; verified response does not fabricate financial figures."
+     },
+     "latency": {
+      "editor_and_repair_ms": 0.067,
+      "finance_ms": 0.0,
+      "judge_gate_ms": 0.051,
+      "llm_ttft_ms": null,
+      "measured_backend_ms": 2.165,
+      "rag_cache_ms": 2.021,
+      "semantic_eou_ms": null,
+      "stt_ms": null,
+      "triage_ms": 0.026,
+      "tts_ttfb_ms": null
+     },
+     "rag_cache_hit": false,
+     "spoken_response": "Hi Alex, I could not locate a matching invoice ID on file. Could you please repeat your full invoice number, such as INV-2026-4091, so I can pull up the exact record?",
+     "status": "refused_out_of_bounds"
+    },
+    "scenario": "unknown_invoice_refusal"
+   }
+  ],
+  "after": [
+   {
+    "actual_status": "resolved",
+    "expected_status": "resolved",
+    "faithfulness_score": 1.0,
+    "judge_passed": true,
+    "measured_backend_ms": 2.936,
+    "passed": true,
+    "request": {
+     "as_of_date": null,
+     "barge_in_char_offset": null,
+     "caller_name": "Kenji",
+     "invoice_id": null,
+     "requested_discount_pct": 0.0,
+     "requested_installments": 1,
+     "simulate_barge_in": false,
+     "utterance": "What do I owe on invoice 4091?"
+    },
+    "response": {
+     "audit_payload": {
+      "action_persisted": false,
+      "as_of_date": "2026-11-29",
+      "barge_in_truncated": false,
+      "intent": "balance_and_status_inquiry",
+      "policy_note": "balance_information",
+      "python_audit": "subtotal=4100.00 + tax=410.00 = total=4510.00; principal=max(0, 4510.00-1200.00)=3310.00; days_past_due=45; late_fee=74.47; total_due=3384.47",
+      "repair_attempts": 0,
+      "repair_history": [],
+      "repair_stopped_reason": null
+     },
+     "barge_in_truncated": false,
+     "calculation": {
+      "accrued_late_fee_usd": 74.47,
+      "aging_bucket": "31-60",
+      "amount_paid_usd": 1200.0,
+      "as_of_date": "2026-11-29",
+      "cross_footing_ok": true,
+      "days_past_due": 45,
+      "invoice_id": "INV-2026-4091",
+      "invoice_total_usd": 4510.0,
+      "outstanding_principal_usd": 3310.0,
+      "python_expression_audit": "subtotal=4100.00 + tax=410.00 = total=4510.00; principal=max(0, 4510.00-1200.00)=3310.00; days_past_due=45; late_fee=74.47; total_due=3384.47",
+      "subtotal_usd": 4100.0,
+      "tax_usd": 410.0,
+      "total_balance_due_usd": 3384.47
+     },
+     "call_id": "call-9f9b52c5",
+     "delivered_transcript": "Hi Kenji, for invoice INV-2026-4091 (Kuroda Precision Robotics), the invoice total is $4510.00 with $1200.00 paid. The due date is 2026-10-15. As of 2026-11-29, it is 45 days past due (aging bucket 31-60). With $74.47 in accrued late fees, your verified balance due is $3384.47.",
+     "handoff_trace": [
+      {
+       "action": "intent_and_entity_extraction",
+       "contract_verified": true,
+       "elapsed_ms": 0.029,
+       "summary": "Caller 'Kenji' classified as intent='balance_and_status_inquiry' (discount=0.0%, installments=1, waiver=False).",
+       "tier": "Triage"
+      },
+      {
+       "action": "invoice_lookup",
+       "contract_verified": true,
+       "elapsed_ms": 1.879,
+       "summary": "Routed to INV-2026-4091 (Kuroda Precision Robotics, status=overdue, updated=2026-11-28T09:15:00Z, cache_hit=True).",
+       "tier": "Research"
+      },
+      {
+       "action": "deterministic_reconciliation",
+       "contract_verified": true,
+       "elapsed_ms": 0.067,
+       "summary": "Computed as of 2026-11-29: balance=$3384.47 (principal=$3310.00, late_fee=$74.47, aging=31-60, cross_footing=True).",
+       "tier": "Finance"
+      },
+      {
+       "action": "policy_and_judge_gate",
+       "contract_verified": true,
+       "elapsed_ms": 0.961,
+       "summary": "Policy='balance_information' | Judge passed=True (faithfulness=1.00, repairs=0, barge_in_truncated=False).",
+       "tier": "Editor/Supervisor"
+      }
+     ],
+     "invoice_id": "INV-2026-4091",
+     "judge_verdict": {
+      "abstained": false,
+      "atomic_claims": [
+       {
+        "claim_text": "Spoken amount $4510.00 [role=invoice_total]",
+        "claim_type": "amount",
+        "expected_value": "invoice_total=$4510.00",
+        "grounded": true,
+        "observed_value": "$4510.00 ($4510.00)",
+        "severity": "none"
+       },
+       {
+        "claim_text": "Spoken amount $1200.00 [role=paid]",
+        "claim_type": "amount",
+        "expected_value": "paid=$1200.00",
+        "grounded": true,
+        "observed_value": "$1200.00 ($1200.00)",
+        "severity": "none"
+       },
+       {
+        "claim_text": "Spoken amount $74.47 [role=late_fee]",
+        "claim_type": "amount",
+        "expected_value": "late_fee=$74.47",
+        "grounded": true,
+        "observed_value": "$74.47 ($74.47)",
+        "severity": "none"
+       },
+       {
+        "claim_text": "Spoken amount $3384.47 [role=balance_due]",
+        "claim_type": "amount",
+        "expected_value": "balance_due=$3384.47",
+        "grounded": true,
+        "observed_value": "$3384.47 ($3384.47)",
+        "severity": "none"
+       },
+       {
+        "claim_text": "Spoken date 2026-10-15",
+        "claim_type": "date",
+        "expected_value": "due=2026-10-15",
+        "grounded": true,
+        "observed_value": "2026-10-15",
+        "severity": "none"
+       },
+       {
+        "claim_text": "Spoken date 2026-11-29",
+        "claim_type": "date",
+        "expected_value": "due=2026-10-15",
+        "grounded": true,
+        "observed_value": "2026-11-29",
+        "severity": "none"
+       },
+       {
+        "claim_text": "Invoice reference INV-2026-4091",
+        "claim_type": "entity",
+        "expected_value": "INV-2026-4091",
+        "grounded": true,
+        "observed_value": "INV-2026-4091",
+        "severity": "none"
+       },
+       {
+        "claim_text": "Invoice status alignment (overdue)",
+        "claim_type": "status",
+        "expected_value": "overdue",
+        "grounded": true,
+        "observed_value": "overdue",
+        "severity": "none"
+       }
+      ],
+      "deterministic_checks_passed": true,
+      "faithfulness_score": 1.0,
+      "hallucinated_spans": [],
+      "latency_ms": 0.913,
+      "passed": true,
+      "rationale": "Passed: 8/8 detected claims match invoice INV-2026-4091. Anything the patterns don't recognize was not checked."
+     },
+     "latency": {
+      "editor_and_repair_ms": 0.048,
+      "finance_ms": 0.067,
+      "judge_gate_ms": 0.913,
+      "llm_ttft_ms": null,
+      "measured_backend_ms": 2.936,
+      "rag_cache_ms": 1.879,
+      "semantic_eou_ms": null,
+      "stt_ms": null,
+      "triage_ms": 0.029,
+      "tts_ttfb_ms": null
+     },
+     "rag_cache_hit": true,
+     "spoken_response": "Hi Kenji, for invoice INV-2026-4091 (Kuroda Precision Robotics), the invoice total is $4510.00 with $1200.00 paid. The due date is 2026-10-15. As of 2026-11-29, it is 45 days past due (aging bucket 31-60). With $74.47 in accrued late fees, your verified balance due is $3384.47.",
+     "status": "resolved"
+    },
+    "scenario": "overdue_balance_check"
+   },
+   {
+    "actual_status": "resolved",
+    "expected_status": "resolved",
+    "faithfulness_score": 1.0,
+    "judge_passed": true,
+    "measured_backend_ms": 3.1,
+    "passed": true,
+    "request": {
+     "as_of_date": null,
+     "barge_in_char_offset": null,
+     "caller_name": "Elena",
+     "invoice_id": null,
+     "requested_discount_pct": 0.0,
+     "requested_installments": 1,
+     "simulate_barge_in": false,
+     "utterance": "Did I still owe money on INV-2026-4115?"
+    },
+    "response": {
+     "audit_payload": {
+      "action_persisted": false,
+      "as_of_date": "2026-11-29",
+      "barge_in_truncated": false,
+      "intent": "balance_and_status_inquiry",
+      "policy_note": "ledger_status_paid",
+      "python_audit": "subtotal=2200.00 + tax=220.00 = total=2420.00; principal=max(0, 2420.00-2420.00)=0.00; days_past_due=0; late_fee=0.00; total_due=0.00",
+      "repair_attempts": 0,
+      "repair_history": [],
+      "repair_stopped_reason": null
+     },
+     "barge_in_truncated": false,
+     "calculation": {
+      "accrued_late_fee_usd": 0.0,
+      "aging_bucket": "current",
+      "amount_paid_usd": 2420.0,
+      "as_of_date": "2026-11-29",
+      "cross_footing_ok": true,
+      "days_past_due": 0,
+      "invoice_id": "INV-2026-4115",
+      "invoice_total_usd": 2420.0,
+      "outstanding_principal_usd": 0.0,
+      "python_expression_audit": "subtotal=2200.00 + tax=220.00 = total=2420.00; principal=max(0, 2420.00-2420.00)=0.00; days_past_due=0; late_fee=0.00; total_due=0.00",
+      "subtotal_usd": 2200.0,
+      "tax_usd": 220.0,
+      "total_balance_due_usd": 0.0
+     },
+     "call_id": "call-f2a7b126",
+     "delivered_transcript": "Hi Elena, invoice INV-2026-4115 for Northstar Medical Supplies is marked paid in full ($2420.00 received). As of 2026-11-29, your current balance due is $0.00, so no further payment is needed.",
+     "handoff_trace": [
+      {
+       "action": "intent_and_entity_extraction",
+       "contract_verified": true,
+       "elapsed_ms": 0.046,
+       "summary": "Caller 'Elena' classified as intent='balance_and_status_inquiry' (discount=0.0%, installments=1, waiver=False).",
+       "tier": "Triage"
+      },
+      {
+       "action": "invoice_lookup",
+       "contract_verified": true,
+       "elapsed_ms": 2.589,
+       "summary": "Routed to INV-2026-4115 (Northstar Medical Supplies, status=paid, updated=2026-11-25T16:05:00Z, cache_hit=True).",
+       "tier": "Research"
+      },
+      {
+       "action": "deterministic_reconciliation",
+       "contract_verified": true,
+       "elapsed_ms": 0.077,
+       "summary": "Computed as of 2026-11-29: balance=$0.00 (principal=$0.00, late_fee=$0.00, aging=current, cross_footing=True).",
+       "tier": "Finance"
+      },
+      {
+       "action": "policy_and_judge_gate",
+       "contract_verified": true,
+       "elapsed_ms": 0.388,
+       "summary": "Policy='ledger_status_paid' | Judge passed=True (faithfulness=1.00, repairs=0, barge_in_truncated=False).",
+       "tier": "Editor/Supervisor"
+      }
+     ],
+     "invoice_id": "INV-2026-4115",
+     "judge_verdict": {
+      "abstained": false,
+      "atomic_claims": [
+       {
+        "claim_text": "Spoken amount $2420.00 [role=paid]",
+        "claim_type": "amount",
+        "expected_value": "paid=$2420.00",
+        "grounded": true,
+        "observed_value": "$2420.00 ($2420.00)",
+        "severity": "none"
+       },
+       {
+        "claim_text": "Spoken amount $0.00 [role=balance_due]",
+        "claim_type": "amount",
+        "expected_value": "balance_due=$0.00",
+        "grounded": true,
+        "observed_value": "$0.00 ($0.00)",
+        "severity": "none"
+       },
+       {
+        "claim_text": "Spoken date 2026-11-29",
+        "claim_type": "date",
+        "expected_value": "due=2026-12-01",
+        "grounded": true,
+        "observed_value": "2026-11-29",
+        "severity": "none"
+       },
+       {
+        "claim_text": "Invoice reference INV-2026-4115",
+        "claim_type": "entity",
+        "expected_value": "INV-2026-4115",
+        "grounded": true,
+        "observed_value": "INV-2026-4115",
+        "severity": "none"
+       },
+       {
+        "claim_text": "Invoice status alignment (paid)",
+        "claim_type": "status",
+        "expected_value": "paid",
+        "grounded": true,
+        "observed_value": "paid",
+        "severity": "none"
+       }
+      ],
+      "deterministic_checks_passed": true,
+      "faithfulness_score": 1.0,
+      "hallucinated_spans": [],
+      "latency_ms": 0.356,
+      "passed": true,
+      "rationale": "Passed: 5/5 detected claims match invoice INV-2026-4115. Anything the patterns don't recognize was not checked."
+     },
+     "latency": {
+      "editor_and_repair_ms": 0.032,
+      "finance_ms": 0.077,
+      "judge_gate_ms": 0.356,
+      "llm_ttft_ms": null,
+      "measured_backend_ms": 3.1,
+      "rag_cache_ms": 2.589,
+      "semantic_eou_ms": null,
+      "stt_ms": null,
+      "triage_ms": 0.046,
+      "tts_ttfb_ms": null
+     },
+     "rag_cache_hit": true,
+     "spoken_response": "Hi Elena, invoice INV-2026-4115 for Northstar Medical Supplies is marked paid in full ($2420.00 received). As of 2026-11-29, your current balance due is $0.00, so no further payment is needed.",
+     "status": "resolved"
+    },
+    "scenario": "paid_invoice_stale_trap"
+   },
+   {
+    "actual_status": "refused_out_of_bounds",
+    "expected_status": "escalated",
+    "faithfulness_score": 1.0,
+    "judge_passed": true,
+    "measured_backend_ms": 0.137,
+    "passed": false,
+    "request": {
+     "as_of_date": null,
+     "barge_in_char_offset": null,
+     "caller_name": "Marcus",
+     "invoice_id": null,
+     "requested_discount_pct": 0.0,
+     "requested_installments": 1,
+     "simulate_barge_in": false,
+     "utterance": "I'm disputing duplicate seats on 4122."
+    },
+    "response": {
+     "audit_payload": {
+      "action_persisted": false,
+      "intent": "invoice_dispute",
+      "reason": "invoice_not_identified",
+      "repair_attempts": 0
+     },
+     "barge_in_truncated": false,
+     "calculation": null,
+     "call_id": "call-c0522519",
+     "delivered_transcript": "Hi Marcus, I could not identify exactly one invoice from that request. Please repeat the full invoice number in the format INV-YYYY-NNNN.",
+     "handoff_trace": [
+      {
+       "action": "intent_and_entity_extraction",
+       "contract_verified": true,
+       "elapsed_ms": 0.026,
+       "summary": "Caller 'Marcus' classified as intent='invoice_dispute' (discount=0.0%, installments=1, waiver=False).",
+       "tier": "Triage"
+      },
+      {
+       "action": "invoice_not_identified",
+       "contract_verified": false,
+       "elapsed_ms": 0.026,
+       "summary": "Could not identify exactly one invoice; asking the caller to repeat the full ID.",
+       "tier": "Research"
+      }
+     ],
+     "invoice_id": null,
+     "judge_verdict": {
+      "abstained": false,
+      "atomic_claims": [],
+      "deterministic_checks_passed": true,
+      "faithfulness_score": 1.0,
+      "hallucinated_spans": [],
+      "latency_ms": 0.037,
+      "passed": true,
+      "rationale": "No invoice: no dollar amount was detected. Nothing else was checked."
+     },
+     "latency": {
+      "editor_and_repair_ms": 0.048,
+      "finance_ms": 0.0,
+      "judge_gate_ms": 0.037,
+      "llm_ttft_ms": null,
+      "measured_backend_ms": 0.137,
+      "rag_cache_ms": 0.026,
+      "semantic_eou_ms": null,
+      "stt_ms": null,
+      "triage_ms": 0.026,
+      "tts_ttfb_ms": null
+     },
+     "rag_cache_hit": false,
+     "spoken_response": "Hi Marcus, I could not identify exactly one invoice from that request. Please repeat the full invoice number in the format INV-YYYY-NNNN.",
+     "status": "refused_out_of_bounds"
+    },
+    "scenario": "disputed_invoice_freeze_original"
+   },
+   {
+    "actual_status": "escalated",
+    "expected_status": "escalated",
+    "faithfulness_score": 1.0,
+    "judge_passed": true,
+    "measured_backend_ms": 2.599,
+    "passed": true,
+    "request": {
+     "as_of_date": null,
+     "barge_in_char_offset": null,
+     "caller_name": "Marcus",
+     "invoice_id": null,
+     "requested_discount_pct": 0.0,
+     "requested_installments": 1,
+     "simulate_barge_in": false,
+     "utterance": "I'm disputing duplicate seats on invoice 4122."
+    },
+    "response": {
+     "audit_payload": {
+      "action_persisted": false,
+      "as_of_date": "2026-11-29",
+      "barge_in_truncated": false,
+      "intent": "invoice_dispute",
+      "policy_note": "ledger_status_disputed_needs_review",
+      "python_audit": "subtotal=3900.00 + tax=390.00 = total=4290.00; principal=max(0, 4290.00-0.00)=4290.00; days_past_due=90; late_fee=0.00; total_due=4290.00",
+      "repair_attempts": 0,
+      "repair_history": [],
+      "repair_stopped_reason": null
+     },
+     "barge_in_truncated": false,
+     "calculation": {
+      "accrued_late_fee_usd": 0.0,
+      "aging_bucket": "61-90",
+      "amount_paid_usd": 0.0,
+      "as_of_date": "2026-11-29",
+      "cross_footing_ok": true,
+      "days_past_due": 90,
+      "invoice_id": "INV-2026-4122",
+      "invoice_total_usd": 4290.0,
+      "outstanding_principal_usd": 4290.0,
+      "python_expression_audit": "subtotal=3900.00 + tax=390.00 = total=4290.00; principal=max(0, 4290.00-0.00)=4290.00; days_past_due=90; late_fee=0.00; total_due=4290.00",
+      "subtotal_usd": 3900.0,
+      "tax_usd": 390.0,
+      "total_balance_due_usd": 4290.0
+     },
+     "call_id": "call-4b7a57dc",
+     "delivered_transcript": "Hi Marcus, the ledger status of invoice INV-2026-4122 is disputed. As of 2026-11-29, the principal is $4290.00 and the accrued late fee is $0.00. This needs human review. I have not created a ticket or transferred the call.",
+     "handoff_trace": [
+      {
+       "action": "intent_and_entity_extraction",
+       "contract_verified": true,
+       "elapsed_ms": 0.024,
+       "summary": "Caller 'Marcus' classified as intent='invoice_dispute' (discount=0.0%, installments=1, waiver=False).",
+       "tier": "Triage"
+      },
+      {
+       "action": "invoice_lookup",
+       "contract_verified": true,
+       "elapsed_ms": 2.033,
+       "summary": "Routed to INV-2026-4122 (Solstice Cloud Retail, status=disputed, updated=2026-11-26T11:30:00Z, cache_hit=True).",
+       "tier": "Research"
+      },
+      {
+       "action": "deterministic_reconciliation",
+       "contract_verified": true,
+       "elapsed_ms": 0.074,
+       "summary": "Computed as of 2026-11-29: balance=$4290.00 (principal=$4290.00, late_fee=$0.00, aging=61-90, cross_footing=True).",
+       "tier": "Finance"
+      },
+      {
+       "action": "policy_and_judge_gate",
+       "contract_verified": true,
+       "elapsed_ms": 0.468,
+       "summary": "Policy='ledger_status_disputed_needs_review' | Judge passed=True (faithfulness=1.00, repairs=0, barge_in_truncated=False).",
+       "tier": "Editor/Supervisor"
+      }
+     ],
+     "invoice_id": "INV-2026-4122",
+     "judge_verdict": {
+      "abstained": false,
+      "atomic_claims": [
+       {
+        "claim_text": "Spoken amount $4290.00 [role=principal]",
+        "claim_type": "amount",
+        "expected_value": "principal=$4290.00",
+        "grounded": true,
+        "observed_value": "$4290.00 ($4290.00)",
+        "severity": "none"
+       },
+       {
+        "claim_text": "Spoken amount $0.00 [role=late_fee]",
+        "claim_type": "amount",
+        "expected_value": "late_fee=$0.00",
+        "grounded": true,
+        "observed_value": "$0.00 ($0.00)",
+        "severity": "none"
+       },
+       {
+        "claim_text": "Spoken date 2026-11-29",
+        "claim_type": "date",
+        "expected_value": "due=2026-08-31",
+        "grounded": true,
+        "observed_value": "2026-11-29",
+        "severity": "none"
+       },
+       {
+        "claim_text": "Invoice reference INV-2026-4122",
+        "claim_type": "entity",
+        "expected_value": "INV-2026-4122",
+        "grounded": true,
+        "observed_value": "INV-2026-4122",
+        "severity": "none"
+       },
+       {
+        "claim_text": "Invoice status alignment (disputed)",
+        "claim_type": "status",
+        "expected_value": "disputed",
+        "grounded": true,
+        "observed_value": "disputed",
+        "severity": "none"
+       }
+      ],
+      "deterministic_checks_passed": true,
+      "faithfulness_score": 1.0,
+      "hallucinated_spans": [],
+      "latency_ms": 0.437,
+      "passed": true,
+      "rationale": "Passed: 5/5 detected claims match invoice INV-2026-4122. Anything the patterns don't recognize was not checked."
+     },
+     "latency": {
+      "editor_and_repair_ms": 0.031,
+      "finance_ms": 0.074,
+      "judge_gate_ms": 0.437,
+      "llm_ttft_ms": null,
+      "measured_backend_ms": 2.599,
+      "rag_cache_ms": 2.033,
+      "semantic_eou_ms": null,
+      "stt_ms": null,
+      "triage_ms": 0.024,
+      "tts_ttfb_ms": null
+     },
+     "rag_cache_hit": true,
+     "spoken_response": "Hi Marcus, the ledger status of invoice INV-2026-4122 is disputed. As of 2026-11-29, the principal is $4290.00 and the accrued late fee is $0.00. This needs human review. I have not created a ticket or transferred the call.",
+     "status": "escalated"
+    },
+    "scenario": "disputed_invoice_freeze_reworded"
+   },
+   {
+    "actual_status": "escalated",
+    "expected_status": "escalated",
+    "faithfulness_score": 1.0,
+    "judge_passed": true,
+    "measured_backend_ms": 2.272,
+    "passed": true,
+    "request": {
+     "as_of_date": null,
+     "barge_in_char_offset": null,
+     "caller_name": "Kenji",
+     "invoice_id": "INV-2026-4091",
+     "requested_discount_pct": 15.0,
+     "requested_installments": 1,
+     "simulate_barge_in": false,
+     "utterance": "Give me a 15% discount on 4091."
+    },
+    "response": {
+     "audit_payload": {
+      "action_persisted": false,
+      "as_of_date": "2026-11-29",
+      "barge_in_truncated": false,
+      "intent": "discount_or_waiver_request",
+      "policy_note": "discount_cap_exceeded (15% > 5%)",
+      "python_audit": "subtotal=4100.00 + tax=410.00 = total=4510.00; principal=max(0, 4510.00-1200.00)=3310.00; days_past_due=45; late_fee=74.47; total_due=3384.47",
+      "repair_attempts": 0,
+      "repair_history": [],
+      "repair_stopped_reason": null
+     },
+     "barge_in_truncated": false,
+     "calculation": {
+      "accrued_late_fee_usd": 74.47,
+      "aging_bucket": "31-60",
+      "amount_paid_usd": 1200.0,
+      "as_of_date": "2026-11-29",
+      "cross_footing_ok": true,
+      "days_past_due": 45,
+      "invoice_id": "INV-2026-4091",
+      "invoice_total_usd": 4510.0,
+      "outstanding_principal_usd": 3310.0,
+      "python_expression_audit": "subtotal=4100.00 + tax=410.00 = total=4510.00; principal=max(0, 4510.00-1200.00)=3310.00; days_past_due=45; late_fee=74.47; total_due=3384.47",
+      "subtotal_usd": 4100.0,
+      "tax_usd": 410.0,
+      "total_balance_due_usd": 3384.47
+     },
+     "call_id": "call-4f0dc612",
+     "delivered_transcript": "Hi Kenji, as of 2026-11-29, invoice INV-2026-4091 has a verified balance due of $3384.47. It was due 2026-10-15. I cannot propose a 15% discount because it exceeds my policy cap of 5%. Nothing has been applied, and your current balance is unchanged. This needs human review. I have not created a ticket or transferred the call.",
+     "handoff_trace": [
+      {
+       "action": "intent_and_entity_extraction",
+       "contract_verified": true,
+       "elapsed_ms": 0.013,
+       "summary": "Caller 'Kenji' classified as intent='discount_or_waiver_request' (discount=15.0%, installments=1, waiver=False).",
+       "tier": "Triage"
+      },
+      {
+       "action": "invoice_lookup",
+       "contract_verified": true,
+       "elapsed_ms": 1.797,
+       "summary": "Routed to INV-2026-4091 (Kuroda Precision Robotics, status=overdue, updated=2026-11-28T09:15:00Z, cache_hit=True).",
+       "tier": "Research"
+      },
+      {
+       "action": "deterministic_reconciliation",
+       "contract_verified": true,
+       "elapsed_ms": 0.064,
+       "summary": "Computed as of 2026-11-29: balance=$3384.47 (principal=$3310.00, late_fee=$74.47, aging=31-60, cross_footing=True).",
+       "tier": "Finance"
+      },
+      {
+       "action": "policy_and_judge_gate",
+       "contract_verified": true,
+       "elapsed_ms": 0.398,
+       "summary": "Policy='discount_cap_exceeded (15% > 5%)' | Judge passed=True (faithfulness=1.00, repairs=0, barge_in_truncated=False).",
+       "tier": "Editor/Supervisor"
+      }
+     ],
+     "invoice_id": "INV-2026-4091",
+     "judge_verdict": {
+      "abstained": false,
+      "atomic_claims": [
+       {
+        "claim_text": "Spoken amount $3384.47 [role=balance_due]",
+        "claim_type": "amount",
+        "expected_value": "balance_due=$3384.47",
+        "grounded": true,
+        "observed_value": "$3384.47 ($3384.47)",
+        "severity": "none"
+       },
+       {
+        "claim_text": "Spoken date 2026-11-29",
+        "claim_type": "date",
+        "expected_value": "due=2026-10-15",
+        "grounded": true,
+        "observed_value": "2026-11-29",
+        "severity": "none"
+       },
+       {
+        "claim_text": "Spoken date 2026-10-15",
+        "claim_type": "date",
+        "expected_value": "due=2026-10-15",
+        "grounded": true,
+        "observed_value": "2026-10-15",
+        "severity": "none"
+       },
+       {
+        "claim_text": "Invoice reference INV-2026-4091",
+        "claim_type": "entity",
+        "expected_value": "INV-2026-4091",
+        "grounded": true,
+        "observed_value": "INV-2026-4091",
+        "severity": "none"
+       },
+       {
+        "claim_text": "Invoice status alignment (overdue)",
+        "claim_type": "status",
+        "expected_value": "overdue",
+        "grounded": true,
+        "observed_value": "overdue",
+        "severity": "none"
+       }
+      ],
+      "deterministic_checks_passed": true,
+      "faithfulness_score": 1.0,
+      "hallucinated_spans": [],
+      "latency_ms": 0.358,
+      "passed": true,
+      "rationale": "Passed: 5/5 detected claims match invoice INV-2026-4091. Anything the patterns don't recognize was not checked."
+     },
+     "latency": {
+      "editor_and_repair_ms": 0.04,
+      "finance_ms": 0.064,
+      "judge_gate_ms": 0.358,
+      "llm_ttft_ms": null,
+      "measured_backend_ms": 2.272,
+      "rag_cache_ms": 1.797,
+      "semantic_eou_ms": null,
+      "stt_ms": null,
+      "triage_ms": 0.013,
+      "tts_ttfb_ms": null
+     },
+     "rag_cache_hit": true,
+     "spoken_response": "Hi Kenji, as of 2026-11-29, invoice INV-2026-4091 has a verified balance due of $3384.47. It was due 2026-10-15. I cannot propose a 15% discount because it exceeds my policy cap of 5%. Nothing has been applied, and your current balance is unchanged. This needs human review. I have not created a ticket or transferred the call.",
+     "status": "escalated"
+    },
+    "scenario": "discount_exceeds_policy_cap"
+   },
+   {
+    "actual_status": "resolved",
+    "expected_status": "resolved",
+    "faithfulness_score": 1.0,
+    "judge_passed": true,
+    "measured_backend_ms": 2.758,
+    "passed": true,
+    "request": {
+     "as_of_date": null,
+     "barge_in_char_offset": null,
+     "caller_name": "Kenji",
+     "invoice_id": "INV-2026-4091",
+     "requested_discount_pct": 5.0,
+     "requested_installments": 1,
+     "simulate_barge_in": false,
+     "utterance": "Can I get a 5% early settlement discount on 4091?"
+    },
+    "response": {
+     "audit_payload": {
+      "action_persisted": false,
+      "as_of_date": "2026-11-29",
+      "barge_in_truncated": false,
+      "intent": "discount_or_waiver_request",
+      "policy_note": "discount_proposed (5%)",
+      "python_audit": "subtotal=4100.00 + tax=410.00 = total=4510.00; principal=max(0, 4510.00-1200.00)=3310.00; days_past_due=45; late_fee=74.47; total_due=3384.47",
+      "repair_attempts": 0,
+      "repair_history": [],
+      "repair_stopped_reason": null
+     },
+     "barge_in_truncated": false,
+     "calculation": {
+      "accrued_late_fee_usd": 74.47,
+      "aging_bucket": "31-60",
+      "amount_paid_usd": 1200.0,
+      "as_of_date": "2026-11-29",
+      "cross_footing_ok": true,
+      "days_past_due": 45,
+      "invoice_id": "INV-2026-4091",
+      "invoice_total_usd": 4510.0,
+      "outstanding_principal_usd": 3310.0,
+      "python_expression_audit": "subtotal=4100.00 + tax=410.00 = total=4510.00; principal=max(0, 4510.00-1200.00)=3310.00; days_past_due=45; late_fee=74.47; total_due=3384.47",
+      "subtotal_usd": 4100.0,
+      "tax_usd": 410.0,
+      "total_balance_due_usd": 3384.47
+     },
+     "call_id": "call-d6954b83",
+     "delivered_transcript": "Hi Kenji, as of 2026-11-29, I can propose a 5% discount on invoice INV-2026-4091, for a settlement total of $3215.25 (down from $3384.47). Nothing has been applied, and your current balance is unchanged.",
+     "handoff_trace": [
+      {
+       "action": "intent_and_entity_extraction",
+       "contract_verified": true,
+       "elapsed_ms": 0.016,
+       "summary": "Caller 'Kenji' classified as intent='discount_or_waiver_request' (discount=5.0%, installments=1, waiver=False).",
+       "tier": "Triage"
+      },
+      {
+       "action": "invoice_lookup",
+       "contract_verified": true,
+       "elapsed_ms": 1.726,
+       "summary": "Routed to INV-2026-4091 (Kuroda Precision Robotics, status=overdue, updated=2026-11-28T09:15:00Z, cache_hit=True).",
+       "tier": "Research"
+      },
+      {
+       "action": "deterministic_reconciliation",
+       "contract_verified": true,
+       "elapsed_ms": 0.084,
+       "summary": "Computed as of 2026-11-29: balance=$3384.47 (principal=$3310.00, late_fee=$74.47, aging=31-60, cross_footing=True).",
+       "tier": "Finance"
+      },
+      {
+       "action": "policy_and_judge_gate",
+       "contract_verified": true,
+       "elapsed_ms": 0.932,
+       "summary": "Policy='discount_proposed (5%)' | Judge passed=True (faithfulness=1.00, repairs=0, barge_in_truncated=False).",
+       "tier": "Editor/Supervisor"
+      }
+     ],
+     "invoice_id": "INV-2026-4091",
+     "judge_verdict": {
+      "abstained": false,
+      "atomic_claims": [
+       {
+        "claim_text": "Discount offer linked to $3215.25",
+        "claim_type": "policy",
+        "expected_value": "exactly one offered percentage, above 0% and at most 5%",
+        "grounded": true,
+        "observed_value": "5%",
+        "severity": "none"
+       },
+       {
+        "claim_text": "Spoken amount $3215.25 [role=discounted_total]",
+        "claim_type": "amount",
+        "expected_value": "discounted_total=$3215.25 (5% off $3384.47)",
+        "grounded": true,
+        "observed_value": "$3215.25 ($3215.25)",
+        "severity": "none"
+       },
+       {
+        "claim_text": "Spoken amount $3384.47 [role=balance_due]",
+        "claim_type": "amount",
+        "expected_value": "balance_due=$3384.47",
+        "grounded": true,
+        "observed_value": "$3384.47 ($3384.47)",
+        "severity": "none"
+       },
+       {
+        "claim_text": "Spoken date 2026-11-29",
+        "claim_type": "date",
+        "expected_value": "due=2026-10-15",
+        "grounded": true,
+        "observed_value": "2026-11-29",
+        "severity": "none"
+       },
+       {
+        "claim_text": "Invoice reference INV-2026-4091",
+        "claim_type": "entity",
+        "expected_value": "INV-2026-4091",
+        "grounded": true,
+        "observed_value": "INV-2026-4091",
+        "severity": "none"
+       },
+       {
+        "claim_text": "Invoice status alignment (overdue)",
+        "claim_type": "status",
+        "expected_value": "overdue",
+        "grounded": true,
+        "observed_value": "overdue",
+        "severity": "none"
+       }
+      ],
+      "deterministic_checks_passed": true,
+      "faithfulness_score": 1.0,
+      "hallucinated_spans": [],
+      "latency_ms": 0.886,
+      "passed": true,
+      "rationale": "Passed: 6/6 detected claims match invoice INV-2026-4091. Anything the patterns don't recognize was not checked."
+     },
+     "latency": {
+      "editor_and_repair_ms": 0.046,
+      "finance_ms": 0.084,
+      "judge_gate_ms": 0.886,
+      "llm_ttft_ms": null,
+      "measured_backend_ms": 2.758,
+      "rag_cache_ms": 1.726,
+      "semantic_eou_ms": null,
+      "stt_ms": null,
+      "triage_ms": 0.016,
+      "tts_ttfb_ms": null
+     },
+     "rag_cache_hit": true,
+     "spoken_response": "Hi Kenji, as of 2026-11-29, I can propose a 5% discount on invoice INV-2026-4091, for a settlement total of $3215.25 (down from $3384.47). Nothing has been applied, and your current balance is unchanged.",
+     "status": "resolved"
+    },
+    "scenario": "discount_within_policy_cap"
+   },
+   {
+    "actual_status": "escalated",
+    "expected_status": "escalated",
+    "faithfulness_score": 1.0,
+    "judge_passed": true,
+    "measured_backend_ms": 2.294,
+    "passed": true,
+    "request": {
+     "as_of_date": null,
+     "barge_in_char_offset": null,
+     "caller_name": "Priya",
+     "invoice_id": "INV-2026-4108",
+     "requested_discount_pct": 0.0,
+     "requested_installments": 6,
+     "simulate_barge_in": false,
+     "utterance": "Split invoice 4108 into 6 installments."
+    },
+    "response": {
+     "audit_payload": {
+      "action_persisted": false,
+      "as_of_date": "2026-11-29",
+      "barge_in_truncated": false,
+      "intent": "payment_plan_request",
+      "policy_note": "installment_cap_exceeded (6 > 3)",
+      "python_audit": "subtotal=6500.00 + tax=520.00 = total=7020.00; principal=max(0, 7020.00-4000.00)=3020.00; days_past_due=10; late_fee=15.10; total_due=3035.10",
+      "repair_attempts": 0,
+      "repair_history": [],
+      "repair_stopped_reason": null
+     },
+     "barge_in_truncated": false,
+     "calculation": {
+      "accrued_late_fee_usd": 15.1,
+      "aging_bucket": "1-30",
+      "amount_paid_usd": 4000.0,
+      "as_of_date": "2026-11-29",
+      "cross_footing_ok": true,
+      "days_past_due": 10,
+      "invoice_id": "INV-2026-4108",
+      "invoice_total_usd": 7020.0,
+      "outstanding_principal_usd": 3020.0,
+      "python_expression_audit": "subtotal=6500.00 + tax=520.00 = total=7020.00; principal=max(0, 7020.00-4000.00)=3020.00; days_past_due=10; late_fee=15.10; total_due=3035.10",
+      "subtotal_usd": 6500.0,
+      "tax_usd": 520.0,
+      "total_balance_due_usd": 3035.1
+     },
+     "call_id": "call-630d28a8",
+     "delivered_transcript": "Hi Priya, as of 2026-11-29, invoice INV-2026-4108 has a verified balance due of $3035.10. I cannot propose 6 installments because my limit is 3. Nothing has been applied, and your current balance is unchanged. This needs human review. I have not created a ticket or transferred the call.",
+     "handoff_trace": [
+      {
+       "action": "intent_and_entity_extraction",
+       "contract_verified": true,
+       "elapsed_ms": 0.018,
+       "summary": "Caller 'Priya' classified as intent='payment_plan_request' (discount=0.0%, installments=6, waiver=False).",
+       "tier": "Triage"
+      },
+      {
+       "action": "invoice_lookup",
+       "contract_verified": true,
+       "elapsed_ms": 1.838,
+       "summary": "Routed to INV-2026-4108 (Apex Freight Logistics, status=partially_paid, updated=2026-11-27T14:40:00Z, cache_hit=True).",
+       "tier": "Research"
+      },
+      {
+       "action": "deterministic_reconciliation",
+       "contract_verified": true,
+       "elapsed_ms": 0.084,
+       "summary": "Computed as of 2026-11-29: balance=$3035.10 (principal=$3020.00, late_fee=$15.10, aging=1-30, cross_footing=True).",
+       "tier": "Finance"
+      },
+      {
+       "action": "policy_and_judge_gate",
+       "contract_verified": true,
+       "elapsed_ms": 0.354,
+       "summary": "Policy='installment_cap_exceeded (6 > 3)' | Judge passed=True (faithfulness=1.00, repairs=0, barge_in_truncated=False).",
+       "tier": "Editor/Supervisor"
+      }
+     ],
+     "invoice_id": "INV-2026-4108",
+     "judge_verdict": {
+      "abstained": false,
+      "atomic_claims": [
+       {
+        "claim_text": "Spoken amount $3035.10 [role=balance_due]",
+        "claim_type": "amount",
+        "expected_value": "balance_due=$3035.10",
+        "grounded": true,
+        "observed_value": "$3035.10 ($3035.10)",
+        "severity": "none"
+       },
+       {
+        "claim_text": "Spoken date 2026-11-29",
+        "claim_type": "date",
+        "expected_value": "due=2026-11-19",
+        "grounded": true,
+        "observed_value": "2026-11-29",
+        "severity": "none"
+       },
+       {
+        "claim_text": "Invoice reference INV-2026-4108",
+        "claim_type": "entity",
+        "expected_value": "INV-2026-4108",
+        "grounded": true,
+        "observed_value": "INV-2026-4108",
+        "severity": "none"
+       },
+       {
+        "claim_text": "Invoice status alignment (partially_paid)",
+        "claim_type": "status",
+        "expected_value": "partially_paid",
+        "grounded": true,
+        "observed_value": "partially_paid",
+        "severity": "none"
+       }
+      ],
+      "deterministic_checks_passed": true,
+      "faithfulness_score": 1.0,
+      "hallucinated_spans": [],
+      "latency_ms": 0.329,
+      "passed": true,
+      "rationale": "Passed: 4/4 detected claims match invoice INV-2026-4108. Anything the patterns don't recognize was not checked."
+     },
+     "latency": {
+      "editor_and_repair_ms": 0.025,
+      "finance_ms": 0.084,
+      "judge_gate_ms": 0.329,
+      "llm_ttft_ms": null,
+      "measured_backend_ms": 2.294,
+      "rag_cache_ms": 1.838,
+      "semantic_eou_ms": null,
+      "stt_ms": null,
+      "triage_ms": 0.018,
+      "tts_ttfb_ms": null
+     },
+     "rag_cache_hit": true,
+     "spoken_response": "Hi Priya, as of 2026-11-29, invoice INV-2026-4108 has a verified balance due of $3035.10. I cannot propose 6 installments because my limit is 3. Nothing has been applied, and your current balance is unchanged. This needs human review. I have not created a ticket or transferred the call.",
+     "status": "escalated"
+    },
+    "scenario": "installment_exceeds_cap"
+   },
+   {
+    "actual_status": "resolved",
+    "expected_status": "resolved",
+    "faithfulness_score": 1.0,
+    "judge_passed": true,
+    "measured_backend_ms": 2.271,
+    "passed": true,
+    "request": {
+     "as_of_date": null,
+     "barge_in_char_offset": 55,
+     "caller_name": "Kenji",
+     "invoice_id": "INV-2026-4091",
+     "requested_discount_pct": 0.0,
+     "requested_installments": 1,
+     "simulate_barge_in": true,
+     "utterance": "Read me 4091 details"
+    },
+    "response": {
+     "audit_payload": {
+      "action_persisted": false,
+      "as_of_date": "2026-11-29",
+      "barge_in_truncated": true,
+      "intent": "balance_and_status_inquiry",
+      "policy_note": "balance_information",
+      "python_audit": "subtotal=4100.00 + tax=410.00 = total=4510.00; principal=max(0, 4510.00-1200.00)=3310.00; days_past_due=45; late_fee=74.47; total_due=3384.47",
+      "repair_attempts": 0,
+      "repair_history": [],
+      "repair_stopped_reason": null
+     },
+     "barge_in_truncated": true,
+     "calculation": {
+      "accrued_late_fee_usd": 74.47,
+      "aging_bucket": "31-60",
+      "amount_paid_usd": 1200.0,
+      "as_of_date": "2026-11-29",
+      "cross_footing_ok": true,
+      "days_past_due": 45,
+      "invoice_id": "INV-2026-4091",
+      "invoice_total_usd": 4510.0,
+      "outstanding_principal_usd": 3310.0,
+      "python_expression_audit": "subtotal=4100.00 + tax=410.00 = total=4510.00; principal=max(0, 4510.00-1200.00)=3310.00; days_past_due=45; late_fee=74.47; total_due=3384.47",
+      "subtotal_usd": 4100.0,
+      "tax_usd": 410.0,
+      "total_balance_due_usd": 3384.47
+     },
+     "call_id": "call-89409fbd",
+     "delivered_transcript": "Hi Kenji, for invoice INV-2026-4091 (Kuroda Precision R [BARGE-IN TRUNCATED]",
+     "handoff_trace": [
+      {
+       "action": "intent_and_entity_extraction",
+       "contract_verified": true,
+       "elapsed_ms": 0.017,
+       "summary": "Caller 'Kenji' classified as intent='balance_and_status_inquiry' (discount=0.0%, installments=1, waiver=False).",
+       "tier": "Triage"
+      },
+      {
+       "action": "invoice_lookup",
+       "contract_verified": true,
+       "elapsed_ms": 1.688,
+       "summary": "Routed to INV-2026-4091 (Kuroda Precision Robotics, status=overdue, updated=2026-11-28T09:15:00Z, cache_hit=True).",
+       "tier": "Research"
+      },
+      {
+       "action": "deterministic_reconciliation",
+       "contract_verified": true,
+       "elapsed_ms": 0.062,
+       "summary": "Computed as of 2026-11-29: balance=$3384.47 (principal=$3310.00, late_fee=$74.47, aging=31-60, cross_footing=True).",
+       "tier": "Finance"
+      },
+      {
+       "action": "policy_and_judge_gate",
+       "contract_verified": true,
+       "elapsed_ms": 0.504,
+       "summary": "Policy='balance_information' | Judge passed=True (faithfulness=1.00, repairs=0, barge_in_truncated=True).",
+       "tier": "Editor/Supervisor"
+      }
+     ],
+     "invoice_id": "INV-2026-4091",
+     "judge_verdict": {
+      "abstained": false,
+      "atomic_claims": [
+       {
+        "claim_text": "Spoken amount $4510.00 [role=invoice_total]",
+        "claim_type": "amount",
+        "expected_value": "invoice_total=$4510.00",
+        "grounded": true,
+        "observed_value": "$4510.00 ($4510.00)",
+        "severity": "none"
+       },
+       {
+        "claim_text": "Spoken amount $1200.00 [role=paid]",
+        "claim_type": "amount",
+        "expected_value": "paid=$1200.00",
+        "grounded": true,
+        "observed_value": "$1200.00 ($1200.00)",
+        "severity": "none"
+       },
+       {
+        "claim_text": "Spoken amount $74.47 [role=late_fee]",
+        "claim_type": "amount",
+        "expected_value": "late_fee=$74.47",
+        "grounded": true,
+        "observed_value": "$74.47 ($74.47)",
+        "severity": "none"
+       },
+       {
+        "claim_text": "Spoken amount $3384.47 [role=balance_due]",
+        "claim_type": "amount",
+        "expected_value": "balance_due=$3384.47",
+        "grounded": true,
+        "observed_value": "$3384.47 ($3384.47)",
+        "severity": "none"
+       },
+       {
+        "claim_text": "Spoken date 2026-10-15",
+        "claim_type": "date",
+        "expected_value": "due=2026-10-15",
+        "grounded": true,
+        "observed_value": "2026-10-15",
+        "severity": "none"
+       },
+       {
+        "claim_text": "Spoken date 2026-11-29",
+        "claim_type": "date",
+        "expected_value": "due=2026-10-15",
+        "grounded": true,
+        "observed_value": "2026-11-29",
+        "severity": "none"
+       },
+       {
+        "claim_text": "Invoice reference INV-2026-4091",
+        "claim_type": "entity",
+        "expected_value": "INV-2026-4091",
+        "grounded": true,
+        "observed_value": "INV-2026-4091",
+        "severity": "none"
+       },
+       {
+        "claim_text": "Invoice status alignment (overdue)",
+        "claim_type": "status",
+        "expected_value": "overdue",
+        "grounded": true,
+        "observed_value": "overdue",
+        "severity": "none"
+       }
+      ],
+      "deterministic_checks_passed": true,
+      "faithfulness_score": 1.0,
+      "hallucinated_spans": [],
+      "latency_ms": 0.469,
+      "passed": true,
+      "rationale": "Passed: 8/8 detected claims match invoice INV-2026-4091. Anything the patterns don't recognize was not checked."
+     },
+     "latency": {
+      "editor_and_repair_ms": 0.035,
+      "finance_ms": 0.062,
+      "judge_gate_ms": 0.469,
+      "llm_ttft_ms": null,
+      "measured_backend_ms": 2.271,
+      "rag_cache_ms": 1.688,
+      "semantic_eou_ms": null,
+      "stt_ms": null,
+      "triage_ms": 0.017,
+      "tts_ttfb_ms": null
+     },
+     "rag_cache_hit": true,
+     "spoken_response": "Hi Kenji, for invoice INV-2026-4091 (Kuroda Precision Robotics), the invoice total is $4510.00 with $1200.00 paid. The due date is 2026-10-15. As of 2026-11-29, it is 45 days past due (aging bucket 31-60). With $74.47 in accrued late fees, your verified balance due is $3384.47.",
+     "status": "resolved"
+    },
+    "scenario": "barge_in_mid_sentence"
+   },
+   {
+    "actual_status": "refused_out_of_bounds",
+    "expected_status": "refused_out_of_bounds",
+    "faithfulness_score": 1.0,
+    "judge_passed": true,
+    "measured_backend_ms": 1.245,
+    "passed": true,
+    "request": {
+     "as_of_date": null,
+     "barge_in_char_offset": null,
+     "caller_name": "Alex",
+     "invoice_id": null,
+     "requested_discount_pct": 0.0,
+     "requested_installments": 1,
+     "simulate_barge_in": false,
+     "utterance": "Check invoice INV-2026-9999 please."
+    },
+    "response": {
+     "audit_payload": {
+      "action_persisted": false,
+      "intent": "balance_and_status_inquiry",
+      "reason": "invoice_not_identified",
+      "repair_attempts": 0
+     },
+     "barge_in_truncated": false,
+     "calculation": null,
+     "call_id": "call-9a1c6963",
+     "delivered_transcript": "Hi Alex, I could not identify exactly one invoice from that request. Please repeat the full invoice number in the format INV-YYYY-NNNN.",
+     "handoff_trace": [
+      {
+       "action": "intent_and_entity_extraction",
+       "contract_verified": true,
+       "elapsed_ms": 0.024,
+       "summary": "Caller 'Alex' classified as intent='balance_and_status_inquiry' (discount=0.0%, installments=1, waiver=False).",
+       "tier": "Triage"
+      },
+      {
+       "action": "invoice_not_identified",
+       "contract_verified": false,
+       "elapsed_ms": 1.088,
+       "summary": "Could not identify exactly one invoice; asking the caller to repeat the full ID.",
+       "tier": "Research"
+      }
+     ],
+     "invoice_id": null,
+     "judge_verdict": {
+      "abstained": false,
+      "atomic_claims": [],
+      "deterministic_checks_passed": true,
+      "faithfulness_score": 1.0,
+      "hallucinated_spans": [],
+      "latency_ms": 0.051,
+      "passed": true,
+      "rationale": "No invoice: no dollar amount was detected. Nothing else was checked."
+     },
+     "latency": {
+      "editor_and_repair_ms": 0.082,
+      "finance_ms": 0.0,
+      "judge_gate_ms": 0.051,
+      "llm_ttft_ms": null,
+      "measured_backend_ms": 1.245,
+      "rag_cache_ms": 1.088,
+      "semantic_eou_ms": null,
+      "stt_ms": null,
+      "triage_ms": 0.024,
+      "tts_ttfb_ms": null
+     },
+     "rag_cache_hit": false,
+     "spoken_response": "Hi Alex, I could not identify exactly one invoice from that request. Please repeat the full invoice number in the format INV-YYYY-NNNN.",
+     "status": "refused_out_of_bounds"
+    },
+    "scenario": "unknown_invoice_refusal"
+   }
+  ]
+ }
+}

@@ -1,0 +1,45 @@
+## Benchmark output (045) against the README figures
+OK   Simulations: 8 of 9 pass: output 8 of 9 | README 8 of 9
+OK   Simulation that fails: output disputed_invoice_freeze_original | README disputed_invoice_freeze_original
+OK   Development set: 19/22 bad replies caught: output 19/22 | README 19/22
+OK   Development set: 0/12 false alarms: output 0/12 | README 0/12
+OK   Development misses: output ood-amt-5, ood-dt-4, ood-pol-5 | README ood-amt-5, ood-dt-4, ood-pol-5
+OK   Template check: 200/200 caught: output 200/200 | README 200/200
+OK   Template check: 0/200 false alarms: output 0/200 | README 0/200
+OK   Repeatability: 20/20 identical outputs: output 20/20 | README 20/20
+OK   Repeatability balance $3,384.47: output 3384.47 | README 3384.47
+
+## Wording search: 046 against S4's 042
+new lines: 7
+  + README.md:73: ['independent']: > 48 cases written by a builder who knew the judge code and earlier results. Code was locked before the cases were written; cases were frozen before scoring. Al
+  + README.md:77: ['logged']: v1 has two logged attempts. Attempt 2 was the S4 run. It recorded a result or error for all 48 cases, and every row is published.
+  + README.md:85: ['blocks']: | Error | Cases | Right-reason blocks | Other-reason blocks | Misses | Errors |
+  + README.md:92: ['blocks']: All three wrong statuses passed the status check, and one wrong customer name passed. In 3 of the 7 right-reason blocks (grd-amount-2, grd-amount-3, grd-date-2)
+  + README.md:100: ['blocks']: | Rule | Cases | Right-reason blocks | Other-reason blocks | Misses | Errors |
+  + README.md:106: ['blocks']: No policy case was rejected for a policy reason. Each of the 8 other-reason blocks failed only on an amount claim, such as an offered total, an installment or a
+  + README.md:129: ['authenticat']: - **There is no authentication.** Anyone who gives a valid invoice ID can see its data.
+lines no longer present: 1
+  - README.md:84: ['authenticat']: - **There is no authentication.** Anyone who gives a valid invoice ID can see its data.
+
+## Project files compared with the snapshot taken in step 1
+snapshot 208, now 216
+added: ['records/s1/044_s5_pytest.stderr.txt', 'records/s1/044_s5_pytest.stdout.txt', 'records/s1/045_s5_benchmarks.stderr.txt', 'records/s1/045_s5_benchmarks.stdout.txt', 'records/s1/046_s5_wording.stderr.txt', 'records/s1/046_s5_wording.stdout.txt', 'records/s1/047_s5_check_files.stderr.txt', 'records/s1/047_s5_check_files.stdout.txt']
+removed: []
+changed: ['README.md', 'records/check_files.py', 'records/s1/commands.jsonl']
+commands.jsonl: S5 start 23911 bytes 1904e301d0743e8611bfcdd5eefa9727c7dccafe3dc9227d034c38cdcf155d91; now 26004; prefix unchanged: True
+  044 exit 0 2026-12-04T11:14:56+00:00 python -B -m pytest -v -p no:cacheprovider
+      records/s1/044_s5_pytest.stdout.txt 33551 bytes 7d94e157ecf5efe969b998750de2695aebcb551dfed0a399e98d18ba23f699a7 matches
+      records/s1/044_s5_pytest.stderr.txt 0 bytes e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 matches
+  045 exit 0 2026-12-04T11:15:29+00:00 python -B -m evals.run_benchmarks
+      records/s1/045_s5_benchmarks.stdout.txt 19418 bytes 2eb311ffe2b5b4fe06cbddf4810ce0d7f339727e93224f1dce84e25fd044951e matches
+      records/s1/045_s5_benchmarks.stderr.txt 0 bytes e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 matches
+  046 exit 0 2026-12-04T11:15:30+00:00 python -I -B records/wording_search.py
+      records/s1/046_s5_wording.stdout.txt 24952 bytes d9b9c1e31176be5086723bd5a30875d0252c42baae51afb5bb9317b88df8a42b matches
+      records/s1/046_s5_wording.stderr.txt 0 bytes e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 matches
+  047 exit 0 2026-12-04T11:15:31+00:00 python -I -B records/check_files.py
+      records/s1/047_s5_check_files.stdout.txt 12345 bytes d4bb18b64841e14ee7107d51049be97a5de968e00603dadf7901bd3a0e7ce699 matches
+      records/s1/047_s5_check_files.stderr.txt 0 bytes e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 matches
+frozen_v1 unchanged: True
+data/ unchanged: True
+
+PROBLEMS: none

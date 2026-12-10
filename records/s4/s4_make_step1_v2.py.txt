@@ -1,0 +1,60 @@
+"""Make s4_step1_start_v2.py from s4_step1_start.py, changing only the version check, as the Judge's
+"S4 step 1 clarification" allows. Usage: s4_make_step1_v2.py <scratchpad>"""
+import sys
+from pathlib import Path
+
+scratch = Path(sys.argv[1])
+src = (scratch / "s4_step1_start.py").read_text(encoding="utf-8")
+OLD = '''# 6. Versions equal the manifest's.
+versions = {
+    "python": platform.python_version(),
+    "implementation": platform.python_implementation(),
+    "pydantic": importlib.metadata.version("pydantic"),
+    "pydantic_core": importlib.metadata.version("pydantic_core"),
+}
+print("versions:", versions)
+check("versions equal the manifest's", versions == {"python": "3.13.7", "implementation": "CPython",
+                                                    "pydantic": "2.12.2", "pydantic_core": "2.41.4"})
+'''
+NEW = '''# 6. Versions: the Judge's "S4 step 1 clarification" replaces the python -I version line with its exact
+#    `python -B -P -c` command, run once in the project folder after the other checks pass. The command and the
+#    expected six lines are taken from the verdict's bytes by script.
+if problems:
+    print("START STATE DOES NOT MATCH before the version line: stop before creating the approval file")
+    sys.exit(1)
+import shlex
+import subprocess
+verdict = Path(sys.argv[4]).read_bytes()
+check("verdict is 110692 bytes, 66eb0e0a...", len(verdict) == 110692
+      and sha(verdict) == "66eb0e0a670e89a035dd67262c99eb694f46d6b500ce6c3b327c4a64120b8535")
+section = verdict[107208:].decode("utf-8")
+command_lines = [line for line in section.splitlines() if line.startswith("`python -B -P -c ")]
+assert len(command_lines) == 1, command_lines
+command_text = command_lines[0][1:-1]
+blocks = section.split("\\n```\\n")
+assert len(blocks) == 3, len(blocks)
+expected_lines = blocks[1].split("\\n")
+assert len(expected_lines) == 6, expected_lines
+argv = shlex.split(command_text)
+assert argv[:4] == ["python", "-B", "-P", "-c"] and len(argv) == 5, argv
+print("version command (from the verdict):", command_text)
+done = subprocess.run(argv, cwd=root, capture_output=True, text=True, check=False)
+print(f"version command exit code: {done.returncode}")
+print("version command stdout:")
+print(done.stdout, end="")
+print(f"version command stderr: {done.stderr!r}")
+got = done.stdout.splitlines()
+allowed = [expected_lines, expected_lines[:3] + ["[]"] + expected_lines[4:]]
+check("version command exits 0 and prints exactly the six expected lines (line 4 may be [])",
+      done.returncode == 0 and not done.stderr and got in allowed)
+'''
+assert src.count(OLD) == 1
+out = src.replace(OLD, NEW)
+out = out.replace(
+    "Usage: s4_step1_start.py <project root> <master S3 list> <snapshot dir>",
+    "Usage: s4_step1_start_v2.py <project root> <master S3 list> <snapshot dir> <judge_verdict.md>",
+)
+assert out.count("<judge_verdict.md>") == 1
+compile(out, "s4_step1_start_v2.py", "exec")
+(scratch / "s4_step1_start_v2.py").write_text(out, encoding="utf-8", newline="\n")
+print("s4_step1_start_v2.py written")

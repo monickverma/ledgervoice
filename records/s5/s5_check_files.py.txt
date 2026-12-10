@@ -1,0 +1,57 @@
+"""S5 step 3: the check_files.py changes in the "S4 review", section 6, step 3, with the verdict length and hash
+from the master (0-130776, 9df15d74...). Standard library only. Usage: s5_check_files.py <root>"""
+import hashlib
+import sys
+from pathlib import Path
+
+path = Path(sys.argv[1]) / "records/check_files.py"
+before = path.read_bytes()
+assert hashlib.sha256(before).hexdigest() == "45659c3536d62d9be4b7b125128a195c0a5abcec9d9e22eb59fdcd41ee4f0af7"
+text = before.decode("utf-8")
+assert "\r" not in text
+pairs = [
+    (
+        '''    ("verdict including the S4 step 1 clarification", 0, 110692, "66eb0e0a670e89a035dd67262c99eb694f46d6b500ce6c3b327c4a64120b8535"),
+]
+''',
+        '''    ("verdict including the S4 step 1 clarification", 0, 110692, "66eb0e0a670e89a035dd67262c99eb694f46d6b500ce6c3b327c4a64120b8535"),
+    ("verdict including the S4 review", 0, 130776, "9df15d747f2fa733ad3b6cc1167584c3cb98716263f40f6f306013f1dfb030d3"),
+]
+''',
+    ),
+    (
+        '''RULING = "76e2379a8e8d756f670440c968e0a39897fde09adff0c7d68a5ba3d3b464675c"
+''',
+        '''# Recorded at S4 approval ("S4 review", sections 1 and 6).
+S5_FILES = {
+    "evals/frozen_v1/attempts.jsonl": "95ff67f578429b70eb6e0494f600d1a9f3a93a17165406ad026e563addfd184c",
+    "evals/frozen_v1/results_attempt_2.jsonl": "a5f9f8960a8e84d89f78a7a3af7fad82043232d0a7a1ab27e6ff8a4511b30465",
+    "evals/frozen_v1/summary_attempt_2.json": "12159eb14a90f97ae4ab4903eb8b7bb686fef7cd34f745b6082015fd878e9a31",
+    "records/s4/S4_REPORT.md": "58161f405f248a208434f1ceeb4ab54804802f26c1d5f0de8982489f72233cf8",
+}
+RULING = "76e2379a8e8d756f670440c968e0a39897fde09adff0c7d68a5ba3d3b464675c"
+''',
+    ),
+    (
+        '''    for name, expected in S4_FILES.items():
+        check(f"S4 file {name}", (ROOT / name).is_file() and sha((ROOT / name).read_bytes()) == expected)
+''',
+        '''    for name, expected in S4_FILES.items():
+        check(f"S4 file {name}", (ROOT / name).is_file() and sha((ROOT / name).read_bytes()) == expected)
+    for name, expected in S5_FILES.items():
+        check(f"S5 file {name}", (ROOT / name).is_file() and sha((ROOT / name).read_bytes()) == expected)
+''',
+    ),
+    (
+        '''    print(f"INFO bytes in the verdict after the S4 step 1 clarification: {len(verdict) - 110692}")
+''',
+        '''    print(f"INFO bytes in the verdict after the S4 review: {len(verdict) - 130776}")
+''',
+    ),
+]
+for old, new in pairs:
+    assert text.count(old) == 1, old
+    text = text.replace(old, new)
+compile(text, str(path), "exec")
+path.write_bytes(text.encode("utf-8"))
+print("check_files.py updated", hashlib.sha256(text.encode("utf-8")).hexdigest())

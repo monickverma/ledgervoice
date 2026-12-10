@@ -1,0 +1,14 @@
+"""Dump the development cases and the caller scenarios as JSON. Usage: check_inputs.py <root>"""
+import json
+import sys
+
+sys.path.insert(0, sys.argv[1])
+import evals.ood_voice_eval as dev
+
+build = getattr(dev, "build_development_cases", None) or dev.build_ood_cases
+print(
+    json.dumps(
+        [[c.case_id, c.slice_name, c.invoice.model_dump(mode="json"), c.response, c.gold_label, c.note] for c in build()],
+        sort_keys=True,
+    )
+)

@@ -1,0 +1,215 @@
+"""Copy the S3 evidence into records/s3/ and write records/s3/S3_REPORT.md. Every file is created exclusively.
+Imports no project code. Usage: make_s3_report.py <project root> <scratchpad>"""
+import hashlib
+import sys
+from pathlib import Path
+
+root, scratch = Path(sys.argv[1]), Path(sys.argv[2])
+out = root / "records/s3"
+out.mkdir(exist_ok=False)
+
+
+def sha(b: bytes) -> str:
+    return hashlib.sha256(b).hexdigest()
+
+
+EVIDENCE = [
+    ("s3_step1_start.py", "Step 1: start-state check against the master's S2 list, then a scratch snapshot"),
+    ("s3_step1_start.out", "its output"),
+    ("s3_step2_files.py", "Step 2: built the three files from the verdict's bytes and cases_s2.jsonl, checked them, then wrote each with \"xb\""),
+    ("s3_step2_files.out", "its output"),
+    ("s3_check_files.py", "Step 5: the check_files.py changes"),
+    ("s3_check_files.out", "its output"),
+    ("s3_final_checks.py", "read-only end checks"),
+    ("s3_final_checks.out", "end check output, including the line diff, the manifest fields and the check_files.py diff"),
+    ("make_s3_report.py", "wrote records/s3/ (this report and its evidence)"),
+]
+rows = []
+for src, what in EVIDENCE:
+    data = (scratch / src).read_bytes()
+    with (out / (src + ".txt")).open("xb") as f:
+        f.write(data)
+    rows.append(f"| `records/s3/{src}.txt` | {len(data)} | `{sha(data)}` | {what} |")
+
+checks = (scratch / "s3_final_checks.out").read_text(encoding="utf-8")
+
+
+def part(start: str, end: str | None) -> str:
+    body = checks[checks.index(start) + len(start):]
+    return body[: body.index(end)] if end else body
+
+
+frozen_listing = part("## evals/frozen_v1 files\n", "\n## manifest.json").rstrip("\n")
+manifest_part = part("## manifest.json\n", "\n## cases_v1.jsonl").rstrip("\n")
+line_diff = part("## cases_v1.jsonl against cases_s2.jsonl, line by line\n", "\n## Project files").rstrip("\n")
+compare = part("## Project files compared with the snapshot taken at the start of S3\n", "\n## commands.jsonl").rstrip("\n")
+commands = part("## commands.jsonl\n", "\n## attempts.jsonl").rstrip("\n")
+cf_diff = part("## records/check_files.py diff against the S3 start\n", None)
+manifest = (root / "evals/frozen_v1/manifest.json").read_bytes()
+
+REPORT = f"""# Peakflo S3 report: three logged clarity fixes, one freeze, nothing scored
+
+**Status:** S3 is done and I've stopped. I made exactly the three clarity fixes in the Judge's "S2 review",
+section 3, and froze exactly once. Command 033 exited 0 and printed the SHA-256 of `manifest.json`:
+
+`{sha(manifest)}`
+
+I haven't created `approval_attempt_2.json`, results or summaries, and I haven't run `run`, `verify` or `--help`.
+No case, draft or fragment was scored or run through `app.judge`, a copy of its patterns, the orchestrator, a
+resolver probe or a detector. S4 needs the Judge's S3 approval and the attempt-2 approval file.
+
+## 1. Steps, in the ruling's order
+
+1. **Start state** (`s3_step1_start.py`):
+   - The verdict was 93028 bytes, `634da661…`.
+   - Its S2 review section (`v[76956:]`) hashed to `1c808fe2…`, and its first 76956 bytes to `36a81e38…`.
+   - All 146 live files matched the master's S2 list (`644657ee…`): none missing, none extra, none different.
+   - `attempts.jsonl` was 1081 bytes, `c6d59a7b…`.
+   - The script then copied the 146 files to a scratch snapshot used for the comparison in section 6.
+2. **The three files** (`s3_step2_files.py`):
+   - **Sources:**
+     - The two code blocks were taken from the verdict's bytes with a script, not retyped.
+     - The three old and new responses were parsed from the section 3 table.
+     - `cases_v1.jsonl` was built by the section 3 method: each `cases_s2.jsonl` line was checked to equal
+       `json.dumps(json.loads(line))`, and only the three `response` values were replaced, each old value matched
+       exactly. Each case was then written as `json.dumps(case) + "\\n"`.
+   - **Checks before writing:** all three files' bytes were checked in memory before anything was written:
+     - `s3_changes.jsonl` lines are exact `json.dumps` of `{{case_id, kind, reason}}`.
+     - The approval is its own sorted, compact, ASCII JSON.
+     - Its three hashes equal the live `attempts.jsonl`, `app_manifest_s1.sha256` and `cases_s2.jsonl`.
+     - Only lines 20, 23 and 48 changed.
+   - **Writing:** each file was created with `"xb"`, read back and checked:
+     - `approval_freeze.json`: 299 bytes, `8d892c6b…`, OK
+     - `cases_v1.jsonl`: 87095 bytes, `4b5b2eda…`, OK
+     - `s3_changes.jsonl`: 795 bytes, `3cd3bcf8…`, OK
+3. **Checks on the new cases:** recorded `validate` (031) and `check-math` (032) on `cases_v1.jsonl` both exited 0,
+   with 0 mismatches.
+4. **Freeze, once:** command 033 is the exact step-4 command. It exited 0 with empty stderr, and its stdout is the
+   manifest hash above. I didn't retry it, and no file changed after it except `check_files.py` (step 5).
+5. **`check_files.py`** (`s3_check_files.py`), with the diff in section 8:
+   - the ten-file list
+   - exact-hash checks for `cases_s2.jsonl`, `cases_v1.jsonl`, `s3_changes.jsonl` and `approval_freeze.json`
+   - a `VERDICT_BYTES` entry for bytes 0-93028, `634da661…`, the length and hash the master passed on
+   - the `INFO` count moved to start at 93028
+
+   "Nothing after the S1 prefix" is kept.
+6. **Final checks after the last edit** (034-038, new output names): all exited 0.
+
+## 2. Every command run through the recorder in S3
+
+Folder: `C:\\Users\\KIIT\\japan-internships\\projects\\peakflo-ar-voice`. Each line shows the number, exit code, UTC
+start and command, then the outputs with their bytes, SHA-256 and whether they match the logged hash.
+
+```
+{commands}
+```
+
+What the outputs show:
+
+- **031 and 034 (validate):** "Structure is valid. The judge was not run."
+- **032 and 035 (check-math):** `{{"cases": 48, "mismatches": []}}`
+- **036 (full suite):** 291 passed.
+- **037 (wording search):** equal to S2's 029, plus three new lines. They're the same three case-text matches, now
+  also found in `cases_v1.jsonl` (lines 11, 28 and 41: "calibration", "Honestly" and "Driftwood"). Nothing else
+  appeared or disappeared.
+- **038 (`check_files.py`):** every line is OK, with no FAIL. It confirms the ten-file list, the four locked and
+  four S3 exact hashes and the new verdict entry. "INFO bytes in the verdict after the S2 review: 0".
+
+## 3. `evals/frozen_v1`: all ten files
+
+```
+{frozen_listing}
+```
+
+## 4. `manifest.json`
+
+```
+{manifest_part}
+```
+
+- **Cases changed in S3:** `cases_changed_in_s3` is exactly `pol-installment-4`, `pol-waiver-3` and
+  `ben-conduct-6`.
+- **Logged hashes:** every file hash in the manifest matches the file now.
+- **Log prefix:** `s1_log_prefix` is the 1081-byte S1 prefix.
+
+## 5. `cases_v1.jsonl` against `cases_s2.jsonl`, line by line
+
+The files have the same 48 case IDs in the same order. Only these lines differ, and in each one only `response`
+changed. Labels, expected types, `label_reason`, fixtures and `hand_calculation` are unchanged.
+
+```
+{line_diff}
+```
+
+`cases_s2.jsonl` is unchanged: 87164 bytes, `9cc6fcce…`.
+
+## 6. Project files compared with the snapshot taken at the start of S3
+
+```
+{compare}
+```
+
+So, apart from the allowed new files and recorder outputs, only `records/check_files.py` (step 5) and
+`records/s1/commands.jsonl` (appended lines only) changed. Everything else is unchanged:
+
+- `app/`, the brief, protocol and runner
+- the tests, the README, `data/` and `evals/baseline_v1/`
+- `cases_s2.jsonl`, `app_manifest_s1.sha256` and `attempts.jsonl`
+- every other existing `records/` file
+
+The README still says "There are no frozen-case results." (line 73). This report and `records/s3/` were written
+after the comparison.
+
+## 7. Log check and refusal check
+
+- `attempts.jsonl` is 1081 bytes, `c6d59a7b6555500f68480555f45340c40a9e4152bb77cb19aab06469f09a008d`. It is still
+  exactly the S1 prefix.
+- There is no `refusals.jsonl`, and no call was refused.
+- There is no `approval_attempt_2.json`, and no result or summary file.
+
+## 8. `records/check_files.py` diff
+
+```diff
+{cf_diff}```
+
+## 9. Scripts used
+
+These are my own scratch scripts, saved with the Write tool and run with `python -I -B`. None imports project code,
+and none runs a judge, orchestrator, resolver or detector. Copies:
+
+| File | Bytes | SHA-256 | What it did |
+|---|---|---|---|
+{chr(10).join(rows)}
+
+I also used shell reads (`cat`, `ls`, `tail`, `grep`, `wc`, `sha256sum`, `diff`), the master's hash one-liner, one
+read of `check_files.py`, and a small `python -I -B -c` comparison of the 037 and 029 wording outputs. None wrote a
+project file.
+
+## 10. Real-judge use
+
+- **Where the judge ran:** only inside the existing tests, in command 036 (291 tests). The runner tests use
+  temporary folders and dummy cases. Their module fixture hashes the files in the real `evals/frozen_v1/` before
+  and after the tests, to confirm nothing changes. It reads those bytes only to hash them.
+- **Commands that didn't load it:** `validate`, `check-math` and `freeze` (031-035) didn't load the judge.
+  `validate` says so in its output.
+- **No scoring:** no case, draft or fragment was scored, and none went through any judge code or pattern.
+
+## 11. Notes
+
+- **Required wording for the `hand_calculation` values:** they were "computed by the builder's own script from
+  the brief's formulas, spot-checked by hand, and cross-checked against the ledger math and by the Judge". The S3
+  fixes didn't change them, and check-math found 0 mismatches.
+- **Author bias:** the cases were written by a builder who knew the judge code and earlier results. That bias
+  remains.
+- **Not run in S3:** `run`, `verify`, `--help`, the UI, LiveKit, audio, models and GPU training. I didn't open the
+  backup.
+
+**Stop.** I'm waiting for the Judge's S3 approval. S4 can't start without it and the published
+`approval_attempt_2.json`, and I won't create that file.
+"""
+with (out / "S3_REPORT.md").open("x", encoding="utf-8", newline="\n") as f:
+    f.write(REPORT)
+data = (out / "S3_REPORT.md").read_bytes()
+print("records/s3/S3_REPORT.md", len(data), sha(data))
+for p in sorted(out.iterdir()):
+    print(p.name, p.stat().st_size)

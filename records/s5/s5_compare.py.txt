@@ -1,0 +1,81 @@
+"""S5: compare the recorded benchmark output (045) with every README benchmark figure, list the new wording-search
+hits (046 against S4's 042), and compare the project with the snapshot taken in step 1. Standard library only.
+Usage: s5_compare.py <project root> <snap_s5_start dir>"""
+import difflib
+import hashlib
+import json
+import re
+import sys
+from pathlib import Path
+
+root, snap = Path(sys.argv[1]), Path(sys.argv[2])
+problems = []
+
+
+def sha(b: bytes) -> str:
+    return hashlib.sha256(b).hexdigest()
+
+
+print("## Benchmark output (045) against the README figures")
+d = json.loads((root / "records/s1/045_s5_benchmarks.stdout.txt").read_text(encoding="utf-8"))
+sim, tpl, dev, rep = (d["caller_simulations"], d["in_distribution_regression"],
+                      d["development_set_used_for_tuning"], d["deterministic_regression_check"])
+failed_sims = [s["scenario"] for s in sim["scenarios"] if not s["passed"]]
+rows = [
+    ("Simulations: 8 of 9 pass", f"{sim['passed']} of {sim['total_scenarios']}", "8 of 9"),
+    ("Simulation that fails", ", ".join(failed_sims), "disputed_invoice_freeze_original"),
+    ("Development set: 19/22 bad replies caught", f"{dev['caught']}/{dev['bad_cases']}", "19/22"),
+    ("Development set: 0/12 false alarms", f"{dev['false_alarms']}/{dev['benign_cases']}", "0/12"),
+    ("Development misses", ", ".join(dev["missed_ids"]), "ood-amt-5, ood-dt-4, ood-pol-5"),
+    ("Template check: 200/200 caught", f"{tpl['hallucinations_caught_tp']}/{tpl['hallucinations_caught_tp'] + tpl['hallucinations_missed_fn']}", "200/200"),
+    ("Template check: 0/200 false alarms", f"{tpl['false_alarms_fp']}/{tpl['false_alarms_fp'] + tpl['true_passes_tn']}", "0/200"),
+    ("Repeatability: 20/20 identical outputs", f"{rep['runs'] if rep['unique_responses'] == 1 else 'not identical'}/{rep['runs']}", "20/20"),
+    ("Repeatability balance $3,384.47", f"{rep['verified_balance_usd']:.2f}", "3384.47"),
+]
+for name, got, want in rows:
+    ok = got == want
+    print(f"{'OK  ' if ok else 'DIFF'} {name}: output {got} | README {want}")
+    if not ok:
+        problems.append(name)
+print()
+
+print("## Wording search: 046 against S4's 042")
+new = (root / "records/s1/046_s5_wording.stdout.txt").read_bytes().split(b"\n")
+old = (root / "records/s1/042_s4_final_wording.stdout.txt").read_bytes().split(b"\n")
+added = [x.decode().rstrip("\r") for x in new if x not in old]
+gone = [x.decode().rstrip("\r") for x in old if x not in new]
+print(f"new lines: {len(added)}")
+for x in added:
+    print("  +", x)
+print(f"lines no longer present: {len(gone)}")
+for x in gone:
+    print("  -", x)
+print()
+
+print("## Project files compared with the snapshot taken in step 1")
+
+
+def files(base: Path) -> dict[str, bytes]:
+    return {p.relative_to(base).as_posix(): p.read_bytes() for p in sorted(base.rglob("*"))
+            if p.is_file() and not re.search(r"__pycache__|\.pytest_cache", p.relative_to(base).as_posix())}
+
+
+now, before = files(root), files(snap)
+print(f"snapshot {len(before)}, now {len(now)}")
+print("added:", sorted(set(now) - set(before)))
+print("removed:", sorted(set(before) - set(now)))
+print("changed:", sorted(k for k in set(now) & set(before) if now[k] != before[k]))
+clog, oldlog = now["records/s1/commands.jsonl"], before["records/s1/commands.jsonl"]
+print(f"commands.jsonl: S5 start {len(oldlog)} bytes {sha(oldlog)}; now {len(clog)}; prefix unchanged: {clog[:len(oldlog)] == oldlog}")
+for line in clog[len(oldlog):].decode().splitlines():
+    e = json.loads(line)
+    print(f"  {e['number']:03d} exit {e['exit_code']} {e['started_utc']} {' '.join(e['command'])}")
+    for kind in ("stdout", "stderr"):
+        path = e[f"{kind}_path"]
+        actual = sha(now[path])
+        print(f"      {path} {len(now[path])} bytes {actual} {'matches' if actual == e[f'{kind}_sha256'] else 'MISMATCH'}")
+print("frozen_v1 unchanged:", all(now[k] == before[k] for k in before if k.startswith("evals/frozen_v1/")))
+print("data/ unchanged:", all(now[k] == before[k] for k in before if k.startswith("data/")))
+print()
+print("PROBLEMS:", problems or "none")
+sys.exit(1 if problems else 0)
