@@ -12,3 +12,7 @@ dist/
 build/
 .DS_Store
 Thumbs.db
+*.wav
+*.gguf
+*.safetensors
+models/

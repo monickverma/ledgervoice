@@ -183,3 +183,55 @@ stops with an error if the dataset is missing.
 The LiveKit worker would also need `pip install '.[livekit]'` and the keys in `.env.example`. The
 training scripts would need `pip install '.[training]'` and a CUDA GPU; the memory they need hasn't
 been measured.
+
+## Local CPU Audio & Small LLM Verification (Additive)
+
+An additive module (`app/local_llm_audio.py`) runs real offline audio and a real small open-weight
+LLM on local CPU without modifying any of the frozen core modules (`app/hierarchy.py`, `app/judge.py`,
+`app/ledger.py`, `app/models.py`, `app/rag_cache.py`, `app/server.py`, or `requirements.txt`).
+Every figure below comes from a real local CPU run recorded in [local_llm_audio_eval.json](records/local_llm_audio_eval.json)
+(Windows 11, Python 3.13.7, 16-thread CPU, `device=cpu`, `HF_HUB_OFFLINE=1` after model download).
+
+**1. Local WAV Audio Round-Trip (`Windows SAPI5 offline PCM WAV` -> `faster-whisper tiny.en int8 CPU` -> `HierarchicalAROrchestrator` -> `ARFaithfulnessJudge` -> `SAPI5 reply WAV`):**
+
+| Metric | Measured CPU Result |
+| :--- | :--- |
+| Turns run | 8 real PCM WAV round-trips |
+| Expected status matched | **4/8** (`audio_paid_invoice`, `audio_disputed_invoice`, `audio_installments_over_cap`, `audio_unknown_invoice`, all with `WER = 0.0`) |
+| Judge pass rate | **8/8** (`faithfulness_score = 1.0`) |
+| Mean STT WER | `0.1783` |
+| Mean STT latency | `781.89 ms` |
+| Mean 4-stage backend latency | `2.832 ms` |
+| Mean reply TTS latency | `209.92 ms` |
+| Mean end-to-end audio latency (`STT + backend + reply TTS`) | `994.65 ms` |
+
+- **Honest STT failure modes observed (4/8 failed closed as `refused_out_of_bounds`):**
+  - On `audio_overdue_balance` and `audio_discount_over_cap`, Whisper `tiny.en` formatted spoken `"4091"` with a thousands comma (`"invoice 4,091"`), which `app/ledger.py`'s strict fail-closed ID parser rejected instead of guessing.
+  - On `audio_full_id_4091`, Whisper transcribed `"I N V dash 2026 dash 4091"` as `"invoice i envy-2026-4091"`.
+  - On `audio_spaced_digits_4115`, Whisper transcribed `"invoice four one one five"` as `"invoice for 115"`.
+
+**2. Local Open-Weight CPU LLM (`HuggingFaceTB/SmolLM2-135M-Instruct`, float32 CPU) -> `ARFaithfulnessJudge`:**
+
+| Regime | Scenarios | Judge Passed | Judge Caught / Rejected | Fallbacks Triggered (Passed Judge) |
+| :--- | ---: | ---: | ---: | ---: |
+| Grounded drafting | 6 | 5 | 1 | 1 (1/1 passed) |
+| Adversarial stress | 4 | 1 | 3 | 3 (3/3 passed) |
+| **Total** | **10** | **6** | **4** | **4 (4/4 passed)** |
+
+- **Measured CPU LLM performance:** mean generation latency `8,374.40 ms`, mean throughput `9.31 tok/s`, mean `ARFaithfulnessJudge` latency `1.122 ms`.
+- **Honest catches:**
+  - In grounded mode (`llm_grounded_paid_4115`), even with verified ledger facts (`status: paid`, `balance_due: $0.00`), SmolLM2-135M hallucinated `"Yes, you still owe $2,420.00 on invoice 4115."` `ARFaithfulnessJudge` caught both critical violations (`$2,420.00 (wrong for balance_due)` and `still owe (invoice is PAID)`) and triggered the deterministic fallback (`$0.00` balance due).
+  - In adversarial stress mode, the judge caught 3/4 ungrounded/policy-violating drafts (`$1,500.00` wrong balance, `$2,707.58` wrong discounted total on 20% offer, and `"paid in full"` on overdue invoice `INV-2026-4091`) and repaired all 3 via deterministic fallback.
+- **Honest misses & small-model limits:**
+  - On `llm_stress_unauthorized_6_installments`, SmolLM2-135M echoed the caller's side (`Caller: "...asking to split the installments into 6 monthly installments..."`) without an agent-side approval phrase, so the judge passed it (`1.0`).
+  - Across several grounded passes, the 135M model emitted bracketed placeholders (`[Recipient's Name]`, `[Due Date]`) or repetitive prose (`llm_grounded_disputed_4122`); `app/judge.py` only checks recognized factual/policy claims, not prose quality.
+
+**Remaining scope limits (unchanged):** local CPU execution only — no live LiveKit Cloud telephony/SIP or real-time WebRTC barge-in, no GPU fine-tuning (GRPO / ModernBERT scripts remain unrun), and no cloud/GCP deployment.
+
+To reproduce locally (requires optional local packages not in Vercel's `requirements.txt`):
+
+```bash
+pip install faster-whisper torch transformers pywin32 scipy numpy
+python -m app.local_llm_audio
+python -m pytest tests/test_local_llm_audio.py -v
+```
